@@ -1050,10 +1050,11 @@
           <div class="daily-activity-kicker">ENKEPHALIN RECOVERY LOG</div>
           <div class="daily-activity-title" id="dailyActivityTitle">일일 엔케팔린 획득량</div>
           <div class="daily-activity-desc">최근 7일 동안 일일 지령에서 회수한 엔케팔린입니다.</div>
+          <div class="daily-activity-desc" id="dailyActivityGradeCuts"></div>
           <div class="daily-activity-stats" id="dailyActivityStats"></div>
         </div>
         <div class="activity-board">
-          <div class="activity-chart"><div class="activity-axis" aria-hidden="true"><span>50</span><span>25</span><span>0</span></div><div class="activity-grid" id="dailyActivityGrid" aria-label="최근 7일 일일 엔케팔린 획득량"></div></div>
+          <div class="activity-chart"><div class="activity-axis" id="dailyActivityAxis" aria-hidden="true"><span>50</span><span>25</span><span>0</span></div><div class="activity-grid" id="dailyActivityGrid" aria-label="최근 7일 일일 엔케팔린 획득량"></div></div>
         </div>
       </section>
 
@@ -1062,13 +1063,13 @@
           <div class="home-mode-group-head"><div><div class="home-mode-kicker">TODAY'S DIRECTIVES</div><div class="home-mode-title" id="homeDailyGroupTitle">오늘의 지령</div></div><div class="home-mode-summary">매일 모두에게 같은 문제가 출제됩니다. 세 지령의 활동 기록을 남겨보세요.</div></div>
           <div class="home-mode-grid">
             <div class="mode-card directive-identity" id="homeDailyCard">
-              <div class="mode-card-no" id="homeDailyNo"></div><div class="mode-card-title">오늘의 인격</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeDailyGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeDailyBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeDailyMeter" role="progressbar" aria-label="오늘의 인격 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="10"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 10</span></div><span class="mode-card-cta">지령 수행 →</span>
+              <div class="mode-card-no" id="homeDailyNo"></div><div class="mode-card-title">오늘의 인격</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeDailyGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeDailyBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeDailyMeter" role="progressbar" aria-label="오늘의 인격 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="16"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 16</span></div><span class="mode-card-cta">지령 수행 →</span>
             </div>
             <div class="mode-card directive-ego" id="homeEgoQuizCard">
-              <div class="mode-card-no" id="homeEgoNo"></div><div class="mode-card-title">오늘의 EGO</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeEgoGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeEgoBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeEgoMeter" role="progressbar" aria-label="오늘의 EGO 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="25"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 25</span></div><span class="mode-card-cta">지령 수행 →</span>
+              <div class="mode-card-no" id="homeEgoNo"></div><div class="mode-card-title">오늘의 EGO</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeEgoGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeEgoBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeEgoMeter" role="progressbar" aria-label="오늘의 EGO 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="16"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 16</span></div><span class="mode-card-cta">지령 수행 →</span>
             </div>
             <div class="mode-card directive-gift" id="homeEgoGiftQuizCard">
-              <span class="mode-card-new-badge">NEW</span><div class="mode-card-no" id="homeEgoGiftNo"></div><div class="mode-card-title">오늘의 EGO 기프트</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeEgoGiftGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeEgoGiftBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeEgoGiftMeter" role="progressbar" aria-label="오늘의 EGO 기프트 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="15"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 15</span></div><span class="mode-card-cta">지령 수행 →</span>
+              <span class="mode-card-new-badge">NEW</span><div class="mode-card-no" id="homeEgoGiftNo"></div><div class="mode-card-title">오늘의 EGO 기프트</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeEgoGiftGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeEgoGiftBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeEgoGiftMeter" role="progressbar" aria-label="오늘의 EGO 기프트 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="16"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 16</span></div><span class="mode-card-cta">지령 수행 →</span>
             </div>
           </div>
         </section>
@@ -1334,18 +1335,18 @@
   <dialog id="eqHelpDialog" aria-labelledby="eqHelpTitle">
     <div class="gq-help-heading"><h2 id="eqHelpTitle">EGO 도움말</h2><form method="dialog"><button class="secondary" aria-label="도움말 닫기" autofocus>닫기</button></form></div>
     <section><h3>이름과 수감자를 검색하세요</h3><p>예: 여우비 (이상). 오늘의 EGO는 매일 바뀌고 랜덤은 계속 새 문제를 풀 수 있습니다. 엔케팔린 25를 배정받으며, 전부 소모하면 지령이 종료됩니다.</p></section>
-    <section><h3>필요한 힌트만 열어보세요</h3><p>추측 한 번, 정보 힌트 하나, 각성 스킬 효과 한 줄마다 엔케팔린을 1 소모합니다. 죄악 자원을 한 번 누르면 사용 여부, 다시 누르면 소모 개수가 공개됩니다. 미사용 자원은 추가로 누를 수 없습니다.</p><p>각성 스킬 효과에서 EGO 이름은 항상 가려지고, 수감자와 속성은 해당 힌트를 열어야 드러납니다. 수감자 힌트는 추측을 2회 제출한 뒤부터 열 수 있습니다.</p><p>키워드 힌트는 각성 스킬이 부여·강화·소모하는 키워드를 보여줍니다. 키워드가 없는 EGO는 '없음'으로 표시됩니다.</p><p>이미지는 최후의 힌트입니다. 다음 추측에 바로 맞혀도 ZAYIN인 시점(14 이상 소모)부터 열 수 있습니다. 마지막 엔케팔린 1은 추측용으로 남겨둡니다.</p></section>
+    <section><h3>필요한 힌트만 열어보세요</h3><p>추측 한 번, 정보 힌트 하나, 각성 스킬 효과 한 줄마다 엔케팔린을 1 소모합니다. 죄악 자원을 한 번 누르면 사용 여부, 다시 누르면 소모 개수가 공개됩니다. 미사용 자원은 추가로 누를 수 없습니다.</p><p>각성 스킬 효과에서 EGO 이름은 항상 가려지고, 수감자와 속성은 해당 힌트를 열어야 드러납니다. 수감자 힌트는 추측을 2회 제출한 뒤부터 열 수 있습니다.</p><p>키워드 힌트는 각성 스킬이 부여·강화·소모하는 키워드를 보여줍니다. 키워드가 없는 EGO는 '없음'으로 표시됩니다.</p><p>이미지는 최후의 힌트입니다. 엔케팔린을 14 이상 소모하면 열 수 있습니다. 마지막 엔케팔린 1은 추측용으로 남겨둡니다.</p></section>
     <section><h3>TRY는 제출한 EGO의 기록</h3><p>제출한 EGO의 이미지·수감자·등급·속성·자원 정보를 보여줍니다. 정답과의 일치 여부나 방향은 알려주지 않습니다.</p></section>
-    <section><h3>엔케팔린 회수량에 따른 등급</h3><div id="eqHelpGrades"></div><p>예를 들어 추측 3회와 힌트 3개로 맞히면 19를 획득해 WAW입니다. 포기하거나 엔케팔린 소진 후 오답이면 획득하지 못합니다.</p></section>
+    <section><h3>등급과 엔케팔린 회수량</h3><div id="eqHelpGrades"></div><p>포기하거나 엔케팔린을 모두 써도 정답을 맞히지 못하면 획득량은 0입니다.</p></section>
   </dialog>
 
   <dialog id="gqHelpDialog" aria-labelledby="gqHelpTitle">
     <div class="gq-help-heading"><h2 id="gqHelpTitle">EGO 기프트 도움말</h2><form method="dialog"><button class="secondary" aria-label="도움말 닫기" autofocus>닫기</button></form></div>
     <section><h3>이름을 검색하고 추측하세요</h3><p>오늘의 기프트는 매일 바뀌며, 랜덤은 새 문제를 계속 풀 수 있습니다. 엔케팔린 15를 배정받으며, 전부 소모하면 지령이 종료됩니다.</p></section>
-    <section><h3>필요한 힌트만 열어보세요</h3><p>추측 한 번, 정보 힌트 하나, 효과 기록 한 번마다 엔케팔린을 1 소모합니다. 전용 팩은 별도 힌트이며, 효과에 가려진 키워드와 조건 속성도 해당 힌트로 공개합니다.</p><p>이미지는 최후의 힌트입니다. 다음 추측에 바로 맞혀도 ZAYIN인 시점부터 열 수 있습니다. 마지막 엔케팔린 1은 추측용으로 남겨둡니다.</p></section>
+    <section><h3>필요한 힌트만 열어보세요</h3><p>추측 한 번, 정보 힌트 하나, 효과 기록 한 번마다 엔케팔린을 1 소모합니다. 전용 팩은 별도 힌트이며, 효과에 가려진 키워드와 조건 속성도 해당 힌트로 공개합니다.</p><p>이미지는 최후의 힌트입니다. 엔케팔린을 8 이상 소모하면 열 수 있습니다. 마지막 엔케팔린 1은 추측용으로 남겨둡니다.</p></section>
     <figure><img src="images/help/ego-gift-guide.svg" alt="키워드 힌트만 열어 출혈이 보이는 예시와, 정답 판정 없이 다섯 가지 정보를 보여주는 TRY 기록 예시"><figcaption>설명을 위한 예시입니다. 실제 TRY 기록에는 기프트 이미지도 표시됩니다.</figcaption></figure>
     <section><h3>TRY는 내가 제출한 기프트의 기록</h3><p>기프트 이미지와 등급·키워드·강화 가능·이름 길이·조건 속성을 확인할 수 있습니다. 각 정보가 정답과 일치하는지는 알려주지 않습니다.</p></section>
-    <section><h3>엔케팔린 회수량에 따른 등급</h3><div id="gqHelpGrades"></div><p>예를 들어 추측 3회와 힌트 3개로 맞히면 9를 획득해 HE입니다. 포기하거나 엔케팔린 소진 후 오답이면 획득하지 못합니다.</p></section>
+    <section><h3>등급과 엔케팔린 회수량</h3><div id="gqHelpGrades"></div><p>포기하거나 엔케팔린을 모두 써도 정답을 맞히지 못하면 획득량은 0입니다.</p></section>
   </dialog>
 
   <!-- ══ 업데이트 기록 모달 ═══════════════════════════════════ -->
@@ -1441,14 +1442,26 @@
     const GRADE_CLASS = {'★':'grade-1','★★':'grade-2','★★★':'grade-3'};
     const MAX_TRIES = 7;
     const ENKEPHALIN_ALLOCATION = { daily:10, ego:25, egogift:15 };
-    function enkephalinEarned(mode, spent, success) {
-      return success ? Math.max(0, ENKEPHALIN_ALLOCATION[mode] - Math.max(0, Number(spent) || 0)) : 0;
+    const DIRECTIVE_BALANCE_VERSION = 1;
+    const DIRECTIVE_REWARDS = { ALEPH:16, WAW:12, HE:8, TETH:4, ZAYIN:1 };
+    const DIRECTIVE_GRADE_COSTS = { daily:[2,3,4,6,7], ego:[3,4,5,6,25], egogift:[3,4,5,7,15] };
+    const DAILY_TOTAL_GRADE_MINIMUMS = { ALEPH:36, WAW:29, HE:24, TETH:12, ZAYIN:1 };
+    const LEGACY_DAILY_TOTAL_GRADE_MINIMUMS = { ALEPH:40, WAW:30, HE:20, TETH:10, ZAYIN:1 };
+    function usesDirectiveBalance(record) {
+      return record?.balanceVersion === DIRECTIVE_BALANCE_VERSION;
+    }
+    function enkephalinEarned(mode, spent, success, balanced = false) {
+      if (!success) return 0;
+      if (balanced) return DIRECTIVE_REWARDS[managerGradeFor(spent, true, mode, true)];
+      return Math.max(0, ENKEPHALIN_ALLOCATION[mode] - Math.max(0, Number(spent) || 0));
+    }
+    function directiveRecordCost(record) {
+      return record.mode === 'daily' ? record.tries : (record.cost ?? ((record.tries ?? record.submits ?? 0) + (record.hints ?? 0)));
     }
     function recordEnkephalin(record) {
       if (!record || !ENKEPHALIN_ALLOCATION[record.mode] || !record.success) return 0;
       if (record.mode !== 'daily' && record.daily !== true) return 0;
-      const spent = record.mode === 'daily' ? record.tries : (record.cost ?? ((record.tries ?? record.submits ?? 0) + (record.hints ?? 0)));
-      return enkephalinEarned(record.mode, spent, true);
+      return enkephalinEarned(record.mode, directiveRecordCost(record), true, usesDirectiveBalance(record));
     }
     const RESULT_STORAGE_KEY_V2 = 'limbus_results_v2';
     const DAILY_PLAYED_KEY = 'daily_played_date';
@@ -1576,7 +1589,7 @@
     function saveDailyResult(won) {
       localStorage.setItem(DAILY_PLAYED_KEY, getDailyDateKey());
       localStorage.setItem(DAILY_RESULT_KEY, JSON.stringify({
-        won, attempts: guesses.length, challengeNo: getDailyChallengeNo(),
+        won, attempts: guesses.length, challengeNo: getDailyChallengeNo(), balanceVersion:DIRECTIVE_BALANCE_VERSION,
         answerName: answer['인격명'],
         guesses: guesses.map(g => ({ row: g, hits: FIELDS.map(f => judgeCell(f, g, answer).cls === 'hit') }))
       }));
@@ -1648,7 +1661,8 @@
         tries: guesses.length,
         maxTries: MAX_TRIES,
         success: won,
-        enkephalinEarned: mode === 'daily' ? enkephalinEarned('daily', guesses.length, won) : 0,
+        ...(mode === 'daily' ? { balanceVersion:DIRECTIVE_BALANCE_VERSION } : {}),
+        enkephalinEarned: mode === 'daily' ? enkephalinEarned('daily', guesses.length, won, true) : 0,
         guesses: guesses.map(g => Object.fromEntries(FIELDS.map(f => [f, judgeCell(f, g, answer).cls])))
       };
       records.push(record);
@@ -1847,8 +1861,30 @@
       if (fill) fill.style.width = `${value / allocation * 100}%`;
       if (label) label.textContent = `${value} / ${allocation}`;
       meter.classList.toggle('is-projected', projected);
+      meter.setAttribute('aria-valuemax', String(allocation));
       meter.setAttribute('aria-valuenow', String(value));
       meter.setAttribute('aria-valuetext', `${projected ? '예상 회수량' : '획득량'} ${value} / ${allocation}`);
+    }
+    function updateClueDirectiveScore(card, mode, result, spent) {
+      const gradeBadge = document.getElementById(`home${card}Grade`);
+      const badge = document.getElementById(`home${card}Badge`);
+      if (!gradeBadge || !badge) return;
+      const balanced = !result || usesDirectiveBalance(result);
+      const projected = !result && spent > 0;
+      const cost = projected ? spent + 1 : spent;
+      const earned = enkephalinEarned(mode, cost, projected || !!result?.success, balanced);
+      const status = result ? (result.success ? 'success' : 'fail') : 'none';
+      gradeBadge.className = `mode-card-badge badge-${status}`;
+      badge.className = `mode-card-badge badge-${status}`;
+      if (result?.success) {
+        const grade = result.managerGrade || managerGradeFor(cost, true, mode, balanced);
+        gradeBadge.innerHTML = managerGradeImageHTML(grade, 'grade-emblem-card');
+        gradeBadge.classList.add('grade-image-badge');
+      } else {
+        gradeBadge.textContent = result ? '등급 미획득' : '등급 미산정';
+      }
+      badge.textContent = result || projected ? `엔케팔린 ${earned} 획득${projected ? ' 예정' : ''}` : '엔케팔린 미획득';
+      updateDirectiveMeter(`home${card}Meter`, earned, balanced ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION[mode], projected);
     }
     function updateHomeDailyStatus() {
       const no = getDailyChallengeNo();
@@ -1859,22 +1895,23 @@
         homeDailyGrade.className = 'mode-card-badge badge-none';
         homeDailyBadge.textContent = '엔케팔린 미획득';
         homeDailyBadge.className = 'mode-card-badge badge-none';
-        updateDirectiveMeter('homeDailyMeter', 0, ENKEPHALIN_ALLOCATION.daily);
+        updateDirectiveMeter('homeDailyMeter', 0, DIRECTIVE_REWARDS.ALEPH);
       } else if (saved.won) {
         const attempts = Number(saved.attempts) || saved.guesses?.length || 1;
-        const grade = managerGradeFor(attempts, true, 'daily');
-        const earned = enkephalinEarned('daily', attempts, true);
+        const balanced = usesDirectiveBalance(saved);
+        const grade = managerGradeFor(attempts, true, 'daily', balanced);
+        const earned = enkephalinEarned('daily', attempts, true, balanced);
         homeDailyGrade.innerHTML = managerGradeImageHTML(grade, 'grade-emblem-card');
         homeDailyGrade.className = 'mode-card-badge badge-success grade-image-badge';
         homeDailyBadge.textContent = `엔케팔린 ${earned} 획득`;
         homeDailyBadge.className = 'mode-card-badge badge-success';
-        updateDirectiveMeter('homeDailyMeter', earned, ENKEPHALIN_ALLOCATION.daily);
+        updateDirectiveMeter('homeDailyMeter', earned, balanced ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION.daily);
       } else {
         homeDailyGrade.textContent = '등급 미획득';
         homeDailyGrade.className = 'mode-card-badge badge-fail';
         homeDailyBadge.textContent = '엔케팔린 0 획득';
         homeDailyBadge.className = 'mode-card-badge badge-fail';
-        updateDirectiveMeter('homeDailyMeter', 0, ENKEPHALIN_ALLOCATION.daily);
+        updateDirectiveMeter('homeDailyMeter', 0, usesDirectiveBalance(saved) ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION.daily);
       }
     }
 
@@ -1894,8 +1931,7 @@
     function directiveRecordGrade(record) {
       if (!record?.success) return '미획득';
       if (record.managerGrade) return record.managerGrade;
-      const spent = record.mode === 'daily' ? record.tries : (record.cost ?? ((record.tries ?? record.submits ?? 0) + (record.hints ?? 0)));
-      return managerGradeFor(spent, true, record.mode);
+      return managerGradeFor(directiveRecordCost(record), true, record.mode, usesDirectiveBalance(record));
     }
     function recordModeHTML(record, detail) {
       const family = record.mode === 'daily' || record.mode === 'random' ? { className:'identity', name:'인격' }
@@ -1916,6 +1952,7 @@
         const isGift = r.mode === 'egogift' && r.daily === true;
         if ((!isIdentity && !isEgo && !isGift) || !r.date) return;
         const day = map.get(r.date) || { identity:false, identityWin:false, identityEnkephalin:0, ego:false, egoWin:false, egoEnkephalin:0, gift:false, giftWin:false, giftEnkephalin:0 };
+        day.balanced ||= usesDirectiveBalance(r);
         if (isIdentity) { day.identity = true; day.identityWin ||= !!r.success; day.identityEnkephalin = Math.max(day.identityEnkephalin, recordEnkephalin(r)); }
         if (isEgo) { day.ego = true; day.egoWin ||= !!r.success; day.egoEnkephalin = Math.max(day.egoEnkephalin, recordEnkephalin(r)); }
         if (isGift) { day.gift = true; day.giftWin ||= !!r.success; day.giftEnkephalin = Math.max(day.giftEnkephalin, recordEnkephalin(r)); }
@@ -1937,14 +1974,13 @@
       if (prev && Math.round((today - prev) / 86400000) <= 1) current = run;
       return { current, max };
     }
-    function dailyEnkephalinGrade(total) {
+    function dailyEnkephalinGrade(total, balanced = true) {
       const value = Math.max(0, Number(total) || 0);
-      if (value >= 40) return 'ALEPH';
-      if (value >= 30) return 'WAW';
-      if (value >= 20) return 'HE';
-      if (value >= 10) return 'TETH';
-      if (value >= 1) return 'ZAYIN';
-      return '미획득';
+      const minimums = balanced ? DAILY_TOTAL_GRADE_MINIMUMS : LEGACY_DAILY_TOTAL_GRADE_MINIMUMS;
+      return Object.keys(minimums).find(grade => value >= minimums[grade]) || '미획득';
+    }
+    function dailyActivityEarned(entry) {
+      return (entry.identityEnkephalin || 0) + (entry.egoEnkephalin || 0) + (entry.giftEnkephalin || 0);
     }
     function renderDailyActivityHome() {
       const grid = document.getElementById('dailyActivityGrid');
@@ -1955,11 +1991,17 @@
       const today = new Date(); today.setHours(0,0,0,0);
       const todayEntry = activity.get(localDateKey(today)) || {};
       const todayCount = Number(!!todayEntry.identity) + Number(!!todayEntry.ego) + Number(!!todayEntry.gift);
-      const todayEnkephalin = (todayEntry.identityEnkephalin || 0) + (todayEntry.egoEnkephalin || 0) + (todayEntry.giftEnkephalin || 0);
+      const todayEnkephalin = dailyActivityEarned(todayEntry);
       const last7Start = new Date(today); last7Start.setDate(today.getDate() - 6);
-      const last7Enkephalin = [...activity].reduce((sum, [key, entry]) => key >= localDateKey(last7Start) && key <= localDateKey(today) ? sum + entry.identityEnkephalin + entry.egoEnkephalin + entry.giftEnkephalin : sum, 0);
-      const totalEnkephalin = [...activity.values()].reduce((sum, entry) => sum + entry.identityEnkephalin + entry.egoEnkephalin + entry.giftEnkephalin, 0);
-      const todayGrade = dailyEnkephalinGrade(todayEnkephalin);
+      const weeklyScores = [...activity].filter(([key]) => key >= localDateKey(last7Start) && key <= localDateKey(today))
+        .map(([, entry]) => dailyActivityEarned(entry));
+      const last7Enkephalin = weeklyScores.reduce((sum, earned) => sum + earned, 0);
+      const totalEnkephalin = [...activity.values()].reduce((sum, entry) => sum + dailyActivityEarned(entry), 0);
+      const chartMax = Math.ceil(Math.max(50, ...weeklyScores) / 10) * 10;
+      document.getElementById('dailyActivityAxis').innerHTML = `<span>${chartMax}</span><span>${chartMax / 2}</span><span>0</span>`;
+      const cuts = todayEntry.balanced === false ? LEGACY_DAILY_TOTAL_GRADE_MINIMUMS : DAILY_TOTAL_GRADE_MINIMUMS;
+      document.getElementById('dailyActivityGradeCuts').textContent = `오늘의 종합 등급 기준 · ${Object.entries(cuts).map(([grade, min]) => `${grade} ${min}+`).join(' · ')}`;
+      const todayGrade = dailyEnkephalinGrade(todayEnkephalin, todayEntry.balanced);
       const todayGradeMark = todayGrade === '미획득' ? '<span>미획득</span>' : managerGradeImageHTML(todayGrade);
       stats.innerHTML = `<div class="daily-activity-stat today-grade-stat"><strong>${todayEnkephalin}</strong><span>오늘 획득 엔케팔린</span><div class="daily-grade-mark" title="오늘의 종합 등급: ${escapeHtml(todayGrade)}">${todayGradeMark}</div></div><div class="daily-activity-stat"><strong>${last7Enkephalin}</strong><span>7일 획득 엔케팔린</span></div><div class="daily-activity-stat"><strong>${totalEnkephalin}</strong><span>총합 획득 엔케팔린</span></div><div class="daily-activity-stat"><strong>${todayCount}/3</strong><span>오늘 참여</span></div><div class="daily-activity-stat"><strong>${streak.current}일</strong><span>연속 참여</span></div><div class="daily-activity-stat"><strong>${streak.max}일</strong><span>최고 연속</span></div>`;
       const cells = [];
@@ -1968,10 +2010,10 @@
         const key = localDateKey(d), entry = activity.get(key) || {};
         const count = Number(!!entry.identity) + Number(!!entry.ego) + Number(!!entry.gift);
         const details = [entry.identity ? `인격 ${entry.identityWin ? '성공' : '실패'}` : '', entry.ego ? `EGO ${entry.egoWin ? '성공' : '실패'}` : '', entry.gift ? `기프트 ${entry.giftWin ? '성공' : '실패'}` : ''].filter(Boolean);
-        const earned = (entry.identityEnkephalin || 0) + (entry.egoEnkephalin || 0) + (entry.giftEnkephalin || 0);
-        const grade = dailyEnkephalinGrade(earned);
+        const earned = dailyActivityEarned(entry);
+        const grade = dailyEnkephalinGrade(earned, entry.balanced);
         const detail = details.length ? `${details.join(' · ')} · 엔케팔린 ${earned} 획득 · 종합 등급 ${grade}` : '미참여 · 종합 등급 미획득';
-        const fill = Math.min(100, earned / 50 * 100);
+        const fill = Math.min(100, earned / chartMax * 100);
         const gradeMark = grade === '미획득' ? '<span class="activity-grade-none">미획득</span>' : managerGradeImageHTML(grade);
         cells.push(`<span class="activity-column${i === 0 ? ' today' : ''}" title="${escapeHtml(`${key} · ${detail}`)}" aria-label="${escapeHtml(`${key} ${detail}`)}"><span class="activity-value" aria-hidden="true">${gradeMark}<strong class="activity-value-number">${earned || ''}</strong></span><span class="activity-cell"><span class="activity-liquid" style="--fill:${fill}%;--delay:${(6-i)*70}ms"><i class="activity-wave-window" aria-hidden="true"><i class="activity-wave wave-one"></i><i class="activity-wave wave-two"></i></i><i class="activity-bubbles" aria-hidden="true"></i></span></span><span class="activity-date" aria-hidden="true">${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}</span></span>`);
       }
@@ -2359,7 +2401,7 @@
         </div>
         <div class="card-result-row">
           <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '성공! 🎉' : '실패'}</span>
-          <span class="card-tries-text">${record.tries ?? '?'}/${record.maxTries ?? MAX_TRIES}회 시도${record.mode === 'daily' ? ` · ${managerGradeFor(record.tries, record.success, 'daily')} · 엔케팔린 ${recordEnkephalin(record)} 획득` : ''}</span>
+          <span class="card-tries-text">${record.tries ?? '?'}/${record.maxTries ?? MAX_TRIES}회 시도${record.mode === 'daily' ? ` · ${directiveRecordGrade(record)} · 엔케팔린 ${recordEnkephalin(record)} 획득` : ''}</span>
         </div>
         ${cellTotal ? cardStatStrip([
           { label: '시도', value: `${record.tries ?? '?'}<span style="font-size:12px;color:#b8b0a3">/${record.maxTries ?? MAX_TRIES}</span>` },
@@ -2468,7 +2510,7 @@
         const tries = record.tries ?? record.submits ?? 0;
         const hints = record.hints ?? 0;
         const cost = record.cost ?? (tries + hints);
-        const assessment = managerGradeFor(cost, record.success, 'ego');
+        const assessment = isDaily ? directiveRecordGrade(record) : managerGradeFor(cost, record.success, 'ego');
         const cells = (record.judges || []).map((row, i) => `<div class="deck-card-row"><span class="deck-card-row-num">${i + 1}</span>${[...row].map(ch => `<span class="deck-card-cell ${ch === 'g' ? 'g' : ch === 'y' ? 'y' : 'r'}"></span>`).join('')}</div>`).join('');
         return `
           <div class="card-header">
@@ -2481,7 +2523,7 @@
           </div>
           ${cardStatStrip([
             { label:'회수 등급', value:`<span style="color:${managerGradeColor(assessment)}">${escapeHtml(assessment)}</span>` },
-            { label:'엔케팔린 획득', value:`${enkephalinEarned('ego', cost, record.success)}` },
+            { label:'엔케팔린 획득', value:`${isDaily ? recordEnkephalin(record) : enkephalinEarned('ego', cost, record.success)}` },
             { label:'모드', value:isDaily ? 'DAILY' : 'RANDOM' },
           ])}
           <div class="deck-card-grid" style="padding:4px 0 20px">${cells || `<div style="color:var(--muted);font-size:13px">추측 ${tries}회</div>`}</div>
@@ -2522,13 +2564,13 @@
         const tries = record.tries ?? record.submits ?? 0;
         const hints = record.hints ?? 0;
         const cost = record.cost ?? (tries + hints);
-        const assessment = managerGradeFor(cost, record.success, 'egogift');
+        const assessment = isDaily ? directiveRecordGrade(record) : managerGradeFor(cost, record.success, 'egogift');
         return `
           <div class="card-header"><div class="card-title-text">림퀴즈 · ${isDaily ? '오늘의 EGO 기프트' : '기프트 랜덤 플레이'}</div><div class="card-subtitle-text">${isDaily ? `#${record.challengeNo ?? '?'} · ` : ''}${escapeHtml(record.date || '')}</div></div>
           <div class="card-result-row"><span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '정답! 🎉' : record.gaveUp ? '포기' : '실패'}</span><span class="card-tries-text">추측 ${tries} + 힌트 ${hints} · 엔케팔린 ${cost} 소모</span></div>
           ${cardStatStrip([
             { label:'회수 등급', value:`<span style="color:${managerGradeColor(assessment)}">${escapeHtml(assessment)}</span>` },
-            { label:'엔케팔린 획득', value:`${enkephalinEarned('egogift', cost, record.success)}` },
+            { label:'엔케팔린 획득', value:`${isDaily ? recordEnkephalin(record) : enkephalinEarned('egogift', cost, record.success)}` },
             { label:'모드', value:isDaily ? 'DAILY' : 'RANDOM' },
           ])}
           <div style="padding:0 22px 20px;text-align:center;color:var(--muted);font-size:13px">효과 기록과 정보 힌트를 선택해 정답을 찾는 기프트 퀴즈</div>
@@ -2998,7 +3040,7 @@
       guessBtn.disabled = true;
       dropdown.classList.remove('open');
       lastGameRecord = saveGameResultV2(won);
-      const dailyAssessment = mode === 'daily' ? managerAssessmentHTML(managerGradeFor(guesses.length, won, 'daily'), guesses.length, guesses.length, 0, 'daily') : '';
+      const dailyAssessment = mode === 'daily' ? managerResultSummaryHTML(managerGradeFor(guesses.length, won, 'daily', true), guesses.length, guesses.length, 0, 'daily', true) : '';
       messageEl.innerHTML = buildEndMessage(won) + dailyAssessment;
       updateImgPrefButtons();
       scrollAnswerRevealIntoCenter();
@@ -3117,7 +3159,11 @@
           triesEl.textContent = triesLeft;
           updateTriesMeter();
           const savedAttempts = Number(saved.attempts) || guesses.length;
-          messageEl.innerHTML = buildEndMessage(saved.won) + managerAssessmentHTML(managerGradeFor(savedAttempts, saved.won, 'daily'), savedAttempts, savedAttempts, 0, 'daily');
+          const balanced = usesDirectiveBalance(saved);
+          const grade = managerGradeFor(savedAttempts, saved.won, 'daily', balanced);
+          messageEl.innerHTML = buildEndMessage(saved.won) + (balanced
+            ? managerResultSummaryHTML(grade, savedAttempts, savedAttempts, 0, 'daily', balanced)
+            : managerAssessmentHTML(grade, savedAttempts, savedAttempts, 0, 'daily'));
           updateImgPrefButtons();
           if (saved.won) {
             const records = loadResultRecordsV2();
@@ -4755,13 +4801,15 @@
       { max:3, grade:'ALEPH' }, { max:6, grade:'WAW' }, { max:10, grade:'HE' }, { max:14, grade:'TETH' },
       { max:Infinity, grade:'ZAYIN' },
     ];
-    function managerGradeFor(cost, success = true, mode = '') {
-      if (!success) return '미획득';
-      const key = mode === 'daily' ? 'daily' : (mode === 'ego' ? 'ego' : 'egogift');
-      const allocation = ENKEPHALIN_ALLOCATION[key];
-      const earned = enkephalinEarned(key, cost, true);
+    function managerGradeSteps(mode, balanced) {
       const steps = mode === 'daily' ? DAILY_MANAGER_GRADE_STEPS : (mode === 'ego' ? EQ_MANAGER_GRADE_STEPS : MANAGER_GRADE_STEPS);
-      return steps.find(step => earned >= Math.max(0, allocation - step.max))?.grade || 'ZAYIN';
+      if (!balanced) return steps;
+      const limits = DIRECTIVE_GRADE_COSTS[mode] || DIRECTIVE_GRADE_COSTS.egogift;
+      return steps.map((step, index) => ({ ...step, max:limits[index] }));
+    }
+    function managerGradeFor(cost, success = true, mode = '', balanced = false) {
+      if (!success) return '미획득';
+      return managerGradeSteps(mode, balanced).find(step => (Number(cost) || 0) <= step.max)?.grade || 'ZAYIN';
     }
     function managerGradeColor(grade) {
       return grade === '미획득' ? '#8f8579' : (EQ_GRADE_COLOR[grade]?.text || '#caae78');
@@ -4774,34 +4822,36 @@
       const src = MANAGER_GRADE_IMAGE[grade];
       return src ? `<img class="grade-emblem${className ? ` ${className}` : ''}" src="${src}" alt="${escapeHtml(grade)} 등급">` : escapeHtml(grade);
     }
-    function managerAssessmentHTML(grade, cost, tries, hints, mode) {
-      const allocation = ENKEPHALIN_ALLOCATION[mode];
-      const earned = enkephalinEarned(mode, cost, grade !== '미획득');
-      return `<div class="manager-assessment" style="--assessment:${managerGradeColor(grade)}"><div><div class="manager-assessment-kicker">ENKEPHALIN RECOVERY · 엔케팔린 회수</div><div class="manager-assessment-grade">${managerGradeImageHTML(grade)}</div></div><div class="manager-assessment-cost">${earned} 획득 / ${allocation} 배정<small>추측 ${tries} + 힌트 ${hints} · ${cost} 소모</small></div></div>`;
+    function managerAssessmentHTML(grade, cost, tries, hints, mode, balanced = false) {
+      const earned = enkephalinEarned(mode, cost, grade !== '미획득', balanced);
+      const limit = balanced ? `최대 ${DIRECTIVE_REWARDS.ALEPH}` : `${ENKEPHALIN_ALLOCATION[mode]} 배정`;
+      return `<div class="manager-assessment" style="--assessment:${managerGradeColor(grade)}"><div><div class="manager-assessment-kicker">ENKEPHALIN RECOVERY · 엔케팔린 회수</div><div class="manager-assessment-grade">${managerGradeImageHTML(grade)}</div></div><div class="manager-assessment-cost">${earned} 획득 / ${limit}<small>추측 ${tries} + 힌트 ${hints} · ${cost} 소모</small></div></div>`;
     }
-    function managerResultSummaryHTML(grade, cost, tries, hints, mode) {
-      return `<div class="manager-result-summary" style="--assessment:${managerGradeColor(grade)}">${managerAssessmentHTML(grade, cost, tries, hints, mode)}${gqGradeTableHTML(grade, mode)}</div>`;
+    function managerResultSummaryHTML(grade, cost, tries, hints, mode, balanced = false) {
+      return `<div class="manager-result-summary" style="--assessment:${managerGradeColor(grade)}">${managerAssessmentHTML(grade, cost, tries, hints, mode, balanced)}${gqGradeTableHTML(grade, mode, balanced)}</div>`;
     }
-    function gqGradeTableHTML(grade, mode = 'egogift') {
-      const steps = mode === 'ego' ? EQ_MANAGER_GRADE_STEPS : MANAGER_GRADE_STEPS;
+    function gqGradeTableHTML(grade, mode = 'egogift', balanced = false) {
+      const steps = managerGradeSteps(mode, balanced);
       const allocation = ENKEPHALIN_ALLOCATION[mode];
       const hasGrade = steps.some(step => step.grade === grade);
       const headings = steps.map(step => `<th scope="col"${step.grade === grade ? ' class="is-current"' : ''}>${managerGradeImageHTML(step.grade)}</th>`).join('');
       const ranges = steps.map((step, i) => {
-        const high = allocation - (i ? steps[i - 1].max + 1 : 1);
-        const low = Number.isFinite(step.max) ? allocation - step.max : 0;
-        const range = Number.isFinite(step.max) ? `${low}–${high}` : `${high} 이하`;
+        const minCost = i ? steps[i - 1].max + 1 : 1;
+        const maxReward = allocation - minCost;
+        const rewardRange = Number.isFinite(step.max) ? `${allocation - step.max}–${maxReward}` : `${maxReward} 이하`;
+        const costRange = step.max === minCost ? minCost : `${minCost}–${step.max}`;
+        const range = balanced ? `${costRange} 소모<br>획득 ${DIRECTIVE_REWARDS[step.grade]}` : `획득 ${rewardRange}`;
         const current = step.grade === grade;
-        return `<td${current ? ' class="is-current"' : ''}>획득 ${range}${current ? '<strong class="gq-grade-marker">▲ 내 등급</strong>' : ''}</td>`;
+        return `<td${current ? ' class="is-current"' : ''}>${range}${current ? '<strong class="gq-grade-marker">▲ 내 등급</strong>' : ''}</td>`;
       }).join('');
-      return `<table class="gq-grade-table" style="--assessment:${managerGradeColor(grade)}"><caption>${hasGrade ? '획득 엔케팔린 기준 등급' : '정답을 맞혀야 엔케팔린과 등급을 획득합니다'}</caption><thead><tr>${headings}</tr></thead><tbody><tr>${ranges}</tr></tbody></table>`;
+      return `<table class="gq-grade-table" style="--assessment:${managerGradeColor(grade)}"><caption>${hasGrade ? (balanced ? '소모량별 등급과 회수량' : '획득 엔케팔린 기준 등급') : '정답을 맞혀야 엔케팔린과 등급을 획득합니다'}</caption><thead><tr>${headings}</tr></thead><tbody><tr>${ranges}</tr></tbody></table>`;
     }
-    function quizCostLedgerHTML(tries, hints, mode = '') {
+    function quizCostLedgerHTML(tries, hints, mode = 'egogift', balanced = false) {
       const cost = tries + hints;
       const projectedCost = cost + 1;
       const key = mode === 'ego' ? 'ego' : 'egogift';
       const remaining = enkephalinEarned(key, cost, true);
-      return `<div class="quiz-cost-ledger"><div class="quiz-cost-total">엔케팔린 ${remaining}/${ENKEPHALIN_ALLOCATION[key]}</div><div class="quiz-cost-detail">추측 ${tries} + 힌트 ${hints} · ${cost} 소모</div><div class="quiz-cost-projected">다음 추측 정답 시 ${enkephalinEarned(key, projectedCost, true)} 획득 · ${managerGradeFor(projectedCost, true, mode)}</div></div>`;
+      return `<div class="quiz-cost-ledger"><div class="quiz-cost-total">엔케팔린 ${remaining}/${ENKEPHALIN_ALLOCATION[key]}</div><div class="quiz-cost-detail">추측 ${tries} + 힌트 ${hints} · ${cost} 소모</div><div class="quiz-cost-projected">다음 추측 정답 시 ${enkephalinEarned(key, projectedCost, true, balanced)} 획득 · ${managerGradeFor(projectedCost, true, mode, balanced)}</div></div>`;
     }
 
     // 같은 이름의 EGO가 여러 수감자에게 존재하므로 이름과 수감자를 함께 답으로 취급한다.
@@ -4939,10 +4989,10 @@
       return new Set(keys.filter(key => key !== 'resources')).size + resourceCount;
     }
     function eqOpenHelp() {
-      document.getElementById('eqHelpGrades').innerHTML = gqGradeTableHTML('', 'ego');
+      document.getElementById('eqHelpGrades').innerHTML = gqGradeTableHTML('', 'ego', eqMode === 'daily' && (!eqLastRecord || usesDirectiveBalance(eqLastRecord)));
       document.getElementById('eqHelpDialog').showModal();
     }
-    function eqCanOpenImageHint() { return managerGradeFor(eqSubmitCount + eqTotalHints() + 1, true, 'ego') === 'ZAYIN'; }
+    function eqCanOpenImageHint() { return eqSubmitCount + eqTotalHints() >= 14; }
     function eqHintPanelHTML() {
       const hints = eqTotalHints();
       const buttons = EQ_HINT_DEFS.map(def => {
@@ -4950,7 +5000,7 @@
         const reserveGuess = eqSubmitCount + hints >= ENKEPHALIN_ALLOCATION.ego - 1;
         const sinnerLocked = def.key === 'sinner' && !opened && !eqCanOpenSinnerHint();
         const locked = reserveGuess || sinnerLocked || (def.key === 'image' && !opened && (!eqCanOpenImageHint() || !eqEgo?.['아이콘']));
-        const lockLabel = reserveGuess ? '추측 1회분 보존' : sinnerLocked ? `추측 ${EQ_SINNER_HINT_UNLOCK_TRIES}회 후` : 'ZAYIN 확정 시';
+        const lockLabel = reserveGuess ? '추측 1회분 보존' : sinnerLocked ? `추측 ${EQ_SINNER_HINT_UNLOCK_TRIES}회 후` : '14 소모 후';
         return `<button type="button" data-hint-key="${def.key}" class="quiz-hint-btn${opened ? ' revealed' : ''}" ${opened || locked ? 'disabled' : `onclick="eqOpenHint('${def.key}')"`}><span class="quiz-hint-label">${escapeHtml(def.label)}</span>${locked && !opened ? `<span class="gq-image-lock">${lockLabel}</span>` : ''}${opened ? `<span class="quiz-hint-value">${eqHintValueHTML(def.key)}</span>` : ''}</button>`;
       }).join('');
       const resourceButtons = SQ_SINS.map((sin, index) => {
@@ -4962,7 +5012,7 @@
         const value = stage ? `<span class="quiz-hint-value">${amount === 0 ? '미사용' : stage === 1 ? '사용 <span class="eq-resource-state-mark" aria-hidden="true">⌄</span>' : `${amount}개 <span class="eq-resource-state-mark" aria-hidden="true">✓</span>`}</span>` : '';
         return `<button type="button" data-hint-key="resource-${index}" aria-label="${escapeHtml(stateLabel)}" title="${escapeHtml(stateLabel)}" class="quiz-hint-btn${stage ? ' revealed' : ''}${stage && !complete ? ' partial' : ''}${stateClass}" style="--sin-color:${SQ_SIN_COLOR[sin]?.text || 'var(--text)'}" ${complete || eqSubmitCount + hints >= ENKEPHALIN_ALLOCATION.ego - 1 ? 'disabled' : `onclick="eqOpenHint('resource-${index}')"`}><img class="eq-resource-icon" src="${SIN_ICON[sin]}" alt=""><span class="quiz-hint-label">${escapeHtml(sin)}</span>${value}</button>`;
       }).join('');
-      return `<div class="quiz-intel-panel"><div class="quiz-intel-head"><div><div class="quiz-intel-title">필요한 정보만 선택해서 열어보세요</div></div>${quizCostLedgerHTML(eqSubmitCount, hints, 'ego')}</div><div class="quiz-intel-grid eq-info-hints">${buttons}</div><div class="quiz-intel-grid eq-resource-hints">${resourceButtons}</div></div>`;
+      return `<div class="quiz-intel-panel"><div class="quiz-intel-head"><div><div class="quiz-intel-title">필요한 정보만 선택해서 열어보세요</div></div>${quizCostLedgerHTML(eqSubmitCount, hints, 'ego', eqMode === 'daily')}</div><div class="quiz-intel-grid eq-info-hints">${buttons}</div><div class="quiz-intel-grid eq-resource-hints">${resourceButtons}</div></div>`;
     }
     function eqRenderHintPanel() {
       const el = document.getElementById('eq-hint-panel');
@@ -4997,6 +5047,7 @@
       localStorage.setItem(EQ_DAILY_STORAGE_KEY, JSON.stringify({
         date:getDailyDateKey(), answerId:String(eqEgo.ID), guessIds:eqGuessHistory.map(r => String(r.ego.ID)),
         hintKeys:[...eqOpenedHints], resourceHints:{...eqResourceHints}, legacyHintCost:eqLegacyHintCost, effectRevealCount:eqEffectRevealCount, scoringVersion:2,
+        balanceVersion:DIRECTIVE_BALANCE_VERSION,
         done, success:eqNameDone && !eqNameGaveUp && eqGuessHistory.at(-1)?.ego === eqEgo, gaveUp:eqNameGaveUp,
       }));
     }
@@ -5007,8 +5058,6 @@
       const card = document.getElementById('homeEgoQuizCard');
       const randomCard = document.getElementById('homeEgoRandomCard');
       const desc = document.getElementById('homeEgoQuizDesc');
-      const gradeBadge = document.getElementById('homeEgoGrade');
-      const badge = document.getElementById('homeEgoBadge');
       const no = document.getElementById('homeEgoNo');
       const ready = EGO_LIST.length > 0;
       card.classList.toggle('mode-card-disabled', !ready);
@@ -5016,23 +5065,9 @@
       no.textContent = `오늘의 EGO #${getDailyChallengeNo()}`;
       if (desc) desc.textContent = ready ? '힌트를 선택하고 오늘의 EGO를 맞혀보세요' : '데이터 준비 중입니다';
       const state = eqLoadDailyState();
-      const cost = (state?.guessIds?.length || 0) + (state ? eqSavedHintCount(state) : 0);
-      if (!state?.done) {
-        gradeBadge.textContent = '등급 미산정'; gradeBadge.className = 'mode-card-badge badge-none';
-        const projected = cost ? enkephalinEarned('ego', cost, true) : 0;
-        badge.textContent = cost ? `엔케팔린 ${projected} 획득 예정` : '엔케팔린 미획득'; badge.className = 'mode-card-badge badge-none';
-        updateDirectiveMeter('homeEgoMeter', projected, ENKEPHALIN_ALLOCATION.ego, cost > 0);
-      } else if (state.success) {
-        const grade = managerGradeFor(cost, true, 'ego');
-        const earned = enkephalinEarned('ego', cost, true);
-        gradeBadge.innerHTML = managerGradeImageHTML(grade, 'grade-emblem-card'); gradeBadge.className = 'mode-card-badge badge-success grade-image-badge';
-        badge.textContent = `엔케팔린 ${earned} 획득`; badge.className = 'mode-card-badge badge-success';
-        updateDirectiveMeter('homeEgoMeter', earned, ENKEPHALIN_ALLOCATION.ego);
-      } else {
-        gradeBadge.textContent = '등급 미획득'; gradeBadge.className = 'mode-card-badge badge-fail';
-        badge.textContent = '엔케팔린 0 획득'; badge.className = 'mode-card-badge badge-fail';
-        updateDirectiveMeter('homeEgoMeter', 0, ENKEPHALIN_ALLOCATION.ego);
-      }
+      const record = eqFindTodayRecord();
+      const spent = record ? directiveRecordCost(record) : (state?.guessIds?.length || 0) + eqSavedHintCount(state);
+      updateClueDirectiveScore('Ego', 'ego', record || (state?.done ? state : null), spent);
     }
     function eqGoToEgoQuiz(nextMode = 'daily') {
       if (!EGO_LIST.length) return;
@@ -5179,10 +5214,13 @@
       resultEl.style.display = '';
       const e = eqEgo;
       const daily = eqMode === 'daily';
+      const finishedState = daily ? eqLoadDailyState() : null;
+      const previous = eqLastRecord || (finishedState?.done ? finishedState : null);
+      const balanced = daily && (!previous || usesDirectiveBalance(previous));
       const success = eqResultSaved && eqLastRecord ? !!eqLastRecord.success : (!eqNameGaveUp && eqGuessHistory.at(-1)?.ego === e);
       const hintsUsed = eqResultSaved && eqLastRecord ? (eqLastRecord.hints || 0) : eqTotalHints();
       const totalCost = eqResultSaved && eqLastRecord ? (eqLastRecord.cost ?? ((eqLastRecord.tries ?? eqLastRecord.submits ?? 0) + hintsUsed)) : eqSubmitCount + hintsUsed;
-      const managerGrade = managerGradeFor(totalCost, success, 'ego');
+      const managerGrade = managerGradeFor(totalCost, success, 'ego', balanced);
       if (success && !eqResultSaved) fireFanfare();
       if (!eqResultSaved) {
         eqResultSaved = true;
@@ -5190,7 +5228,8 @@
         const record = {
           mode:'ego', daily, date:todayKey(), ...(daily ? { challengeNo:getDailyChallengeNo() } : {}), answerName:eqAnswerText(e), egoId:e.ID,
           total:1, solved:success ? 1 : 0, success, tries:eqSubmitCount,
-          submits:eqSubmitCount, hints:hintsUsed, cost:totalCost, managerGrade, enkephalinEarned:enkephalinEarned('ego', totalCost, success), hintKeys:[...eqOpenedHints], resourceHints:{...eqResourceHints}, legacyHintCost:eqLegacyHintCost, effectRevealCount:eqEffectRevealCount, scoringVersion:2, gaveUp:eqNameGaveUp, guessIds:eqGuessHistory.map(r => String(r.ego.ID)),
+          submits:eqSubmitCount, hints:hintsUsed, cost:totalCost, managerGrade, enkephalinEarned:enkephalinEarned('ego', totalCost, success, balanced), hintKeys:[...eqOpenedHints], resourceHints:{...eqResourceHints}, legacyHintCost:eqLegacyHintCost, effectRevealCount:eqEffectRevealCount, scoringVersion:2, gaveUp:eqNameGaveUp, guessIds:eqGuessHistory.map(r => String(r.ego.ID)),
+          ...(balanced ? { balanceVersion:DIRECTIVE_BALANCE_VERSION } : {}),
           grade:e['등급'], sin:e['속성'], sinner:e['수감자'], resource:e['자원'], img:e['아이콘'],
         };
         records.push(record); saveResultRecordsV2(records); eqLastRecord = record;
@@ -5207,7 +5246,7 @@
       resultEl.innerHTML = `<div class="panel">
         <div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 EGO' : 'EGO'} 정답!` : eqNameGaveUp ? `${daily ? '오늘' : '이번'} 문제를 포기했습니다` : '엔케팔린 소진 · 지령 실패'}</div>
         <div class="sq-result-name">${escapeHtml(eqAnswerText(e))}</div>
-        ${managerResultSummaryHTML(managerGrade, totalCost, eqSubmitCount, hintsUsed, 'ego')}
+        ${managerResultSummaryHTML(managerGrade, totalCost, eqSubmitCount, hintsUsed, 'ego', balanced)}
         ${daily ? dailyDirectiveNavigationHTML('ego') : ''}
         ${resultImage}
         <div class="qz-panel">${rows}</div>
@@ -5614,11 +5653,11 @@
       return '-';
     }
     function gqOpenHelp() {
-      document.getElementById('gqHelpGrades').innerHTML = gqGradeTableHTML('');
+      document.getElementById('gqHelpGrades').innerHTML = gqGradeTableHTML('', 'egogift', gqMode === 'daily' && (!gqLastRecord || usesDirectiveBalance(gqLastRecord)));
       document.getElementById('gqHelpDialog').showModal();
     }
     function gqCanOpenImageHint() {
-      return managerGradeFor(gqSubmitCount + gqTotalHints() + 1) === 'ZAYIN';
+      return gqSubmitCount + gqTotalHints() >= 8;
     }
     function gqHintPanelHTML() {
       const hints = gqTotalHints();
@@ -5626,9 +5665,9 @@
         const opened = gqOpenedHints.has(def.key);
         const reserveGuess = gqSubmitCount + hints >= ENKEPHALIN_ALLOCATION.egogift - 1;
         const locked = reserveGuess || (def.key === 'image' && !opened && !gqCanOpenImageHint());
-        return `<button type="button" data-hint-key="${def.key}" class="quiz-hint-btn${opened ? ' revealed' : ''}" ${opened || locked ? 'disabled' : `onclick="gqOpenHint('${def.key}')"`}><span class="quiz-hint-label">${escapeHtml(def.label)}</span>${locked && !opened ? `<span class="gq-image-lock">${reserveGuess ? '추측 1회분 보존' : 'ZAYIN 확정 시'}</span>` : ''}${opened ? `<span class="quiz-hint-value">${gqHintValueHTML(def.key)}</span>` : ''}</button>`;
+        return `<button type="button" data-hint-key="${def.key}" class="quiz-hint-btn${opened ? ' revealed' : ''}" ${opened || locked ? 'disabled' : `onclick="gqOpenHint('${def.key}')"`}><span class="quiz-hint-label">${escapeHtml(def.label)}</span>${locked && !opened ? `<span class="gq-image-lock">${reserveGuess ? '추측 1회분 보존' : '8 소모 후'}</span>` : ''}${opened ? `<span class="quiz-hint-value">${gqHintValueHTML(def.key)}</span>` : ''}</button>`;
       }).join('');
-      return `<div class="quiz-intel-panel"><div class="quiz-intel-head"><div><div class="quiz-intel-kicker">GIFT INTELLIGENCE</div><div class="quiz-intel-title">E.G.O 기프트 전용 정보만 선택해서 열어보세요</div></div>${quizCostLedgerHTML(gqSubmitCount, hints)}</div><div class="quiz-intel-grid">${buttons}</div></div>`;
+      return `<div class="quiz-intel-panel"><div class="quiz-intel-head"><div><div class="quiz-intel-kicker">GIFT INTELLIGENCE</div><div class="quiz-intel-title">E.G.O 기프트 전용 정보만 선택해서 열어보세요</div></div>${quizCostLedgerHTML(gqSubmitCount, hints, 'egogift', gqMode === 'daily')}</div><div class="quiz-intel-grid">${buttons}</div></div>`;
     }
     function gqRenderHintPanel() {
       gqHintsUsed = gqTotalHints();
@@ -5769,6 +5808,7 @@
       localStorage.setItem(GQ_DAILY_STORAGE_KEY, JSON.stringify({
         date:getDailyDateKey(), answerId:String(gqGift.ID), guessIds:gqGuessHistory.map(r => String(r.gift.ID)),
         hintKeys:[...gqOpenedHints], effectRevealCount:gqEffectRevealCount,
+        balanceVersion:DIRECTIVE_BALANCE_VERSION,
         done, success:gqNameDone && !gqNameGaveUp && gqGuessHistory.at(-1)?.gift === gqGift, gaveUp:gqNameGaveUp,
       }));
     }
@@ -5779,35 +5819,17 @@
       const card = document.getElementById('homeEgoGiftQuizCard');
       const randomCard = document.getElementById('homeEgoGiftRandomCard');
       const desc = document.getElementById('homeEgoGiftQuizDesc');
-      const gradeBadge = document.getElementById('homeEgoGiftGrade');
-      const badge = document.getElementById('homeEgoGiftBadge');
       const no = document.getElementById('homeEgoGiftNo');
       const ready = EGO_GIFTS.length > 0;
       card?.classList.toggle('mode-card-disabled', !ready);
       randomCard?.classList.toggle('mode-card-disabled', !ready);
       if (no) no.textContent = `오늘의 기프트 #${getDailyChallengeNo()}`;
       if (desc) desc.textContent = ready ? '힌트를 열고 오늘의 기프트를 맞혀보세요' : '데이터 준비 중입니다';
-      if (!badge) return;
       const state = gqLoadDailyState();
+      const record = gqFindTodayRecord();
       const tries = state?.guessIds?.length || 0;
       const hints = (state?.hintKeys?.length || 0) + (state?.effectRevealCount || 0);
-      const cost = tries + hints;
-      if (!state?.done) {
-        gradeBadge.textContent = '등급 미산정'; gradeBadge.className = 'mode-card-badge badge-none';
-        const projected = cost ? enkephalinEarned('egogift', cost, true) : 0;
-        badge.textContent = cost ? `엔케팔린 ${projected} 획득 예정` : '엔케팔린 미획득'; badge.className = 'mode-card-badge badge-none';
-        updateDirectiveMeter('homeEgoGiftMeter', projected, ENKEPHALIN_ALLOCATION.egogift, cost > 0);
-      } else if (state.success) {
-        const grade = managerGradeFor(cost);
-        const earned = enkephalinEarned('egogift', cost, true);
-        gradeBadge.innerHTML = managerGradeImageHTML(grade, 'grade-emblem-card'); gradeBadge.className = 'mode-card-badge badge-success grade-image-badge';
-        badge.textContent = `엔케팔린 ${earned} 획득`; badge.className = 'mode-card-badge badge-success';
-        updateDirectiveMeter('homeEgoGiftMeter', earned, ENKEPHALIN_ALLOCATION.egogift);
-      } else {
-        gradeBadge.textContent = '등급 미획득'; gradeBadge.className = 'mode-card-badge badge-fail';
-        badge.textContent = '엔케팔린 0 획득'; badge.className = 'mode-card-badge badge-fail';
-        updateDirectiveMeter('homeEgoGiftMeter', 0, ENKEPHALIN_ALLOCATION.egogift);
-      }
+      updateClueDirectiveScore('EgoGift', 'egogift', record || (state?.done ? state : null), record ? directiveRecordCost(record) : tries + hints);
     }
     function gqGoToEgoGiftQuiz(nextMode = 'daily') {
       if (!EGO_GIFTS.length) return;
@@ -5950,10 +5972,13 @@
       document.getElementById('gq-card').style.display = 'none';
       const resultEl = document.getElementById('gq-result'), g = gqGift, daily = gqMode === 'daily';
       resultEl.style.display = '';
+      const finishedState = daily ? gqLoadDailyState() : null;
+      const previous = gqLastRecord || (finishedState?.done ? finishedState : null);
+      const balanced = daily && (!previous || usesDirectiveBalance(previous));
       const success = gqResultSaved && gqLastRecord ? !!gqLastRecord.success : (!gqNameGaveUp && gqGuessHistory.at(-1)?.gift === g);
       const hintsUsed = gqResultSaved && gqLastRecord ? (gqLastRecord.hints || 0) : gqTotalHints();
       const totalCost = gqResultSaved && gqLastRecord ? (gqLastRecord.cost ?? ((gqLastRecord.tries ?? gqLastRecord.submits ?? 0) + hintsUsed)) : gqSubmitCount + hintsUsed;
-      const managerGrade = managerGradeFor(totalCost, success);
+      const managerGrade = managerGradeFor(totalCost, success, 'egogift', balanced);
       const celebrate = success && !gqResultSaved;
       if (celebrate) fireFanfare();
       if (!gqResultSaved) {
@@ -5962,7 +5987,8 @@
         const record = {
           mode:'egogift', daily, date:todayKey(), ...(daily ? { challengeNo:getDailyChallengeNo() } : {}), answerName:g['이름'], giftId:g.ID,
           total:1, solved:success ? 1 : 0, success, tries:gqSubmitCount, submits:gqSubmitCount,
-          hints:hintsUsed, cost:totalCost, managerGrade, enkephalinEarned:enkephalinEarned('egogift', totalCost, success), hintKeys:[...gqOpenedHints], effectRevealCount:gqEffectRevealCount,
+          hints:hintsUsed, cost:totalCost, managerGrade, enkephalinEarned:enkephalinEarned('egogift', totalCost, success, balanced), hintKeys:[...gqOpenedHints], effectRevealCount:gqEffectRevealCount,
+          ...(balanced ? { balanceVersion:DIRECTIVE_BALANCE_VERSION } : {}),
           gaveUp:gqNameGaveUp, guessIds:gqGuessHistory.map(r => String(r.gift.ID)), grade:g['등급'], sin:gqGiftMetrics(g).affinities.join(', '), img:g['아이콘'],
         };
         records.push(record); saveResultRecordsV2(records); gqLastRecord = record;
@@ -5977,7 +6003,7 @@
       ].join('');
       const resultImage = g['아이콘'] ? `<div class="qz-image-row qz-result-image"><img src="${escapeHtml(g['아이콘'])}" alt="${escapeHtml(g['이름'])}" onerror="this.style.display='none'"></div>` : '';
       const failText = gqNameGaveUp ? `${daily ? '오늘' : '이번'} 문제를 포기했습니다` : '엔케팔린 소진 · 지령 실패';
-      resultEl.innerHTML = `<div class="panel"><div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 기프트' : '기프트'} 정답!` : failText}</div><div class="sq-result-name">${escapeHtml(g['이름'])}</div>${managerResultSummaryHTML(managerGrade, totalCost, gqSubmitCount, hintsUsed, 'egogift')}${daily ? dailyDirectiveNavigationHTML('egogift') : ''}${resultImage}<div class="qz-panel">${rows}</div><div class="eq-wordle-shell" style="margin-top:18px">${gqGuessBoardHTML(false)}</div>
+      resultEl.innerHTML = `<div class="panel"><div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 기프트' : '기프트'} 정답!` : failText}</div><div class="sq-result-name">${escapeHtml(g['이름'])}</div>${managerResultSummaryHTML(managerGrade, totalCost, gqSubmitCount, hintsUsed, 'egogift', balanced)}${daily ? dailyDirectiveNavigationHTML('egogift') : ''}${resultImage}<div class="qz-panel">${rows}</div><div class="eq-wordle-shell" style="margin-top:18px">${gqGuessBoardHTML(false)}</div>
         <div class="sq-result-actions"><button class="secondary" onclick="gqShareResult()">📋 결과 공유</button>${daily ? '' : '<button onclick="gqNextRandom()">다음 랜덤 기프트</button>'}<button onclick="gqGoHome()">홈으로</button></div></div>`;
       updateGqCardState(); renderDailyActivityHome();
       animResultStagger(resultEl.querySelector('.panel'));

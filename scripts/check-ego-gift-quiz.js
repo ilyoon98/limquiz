@@ -11,12 +11,18 @@ function extract(name) {
   const end = source.slice(start, lineEnd).trimEnd().endsWith('}') ? lineEnd : source.indexOf('\n    }', start) + 6;
   return source.slice(start, end);
 }
+function extractConstant(name) {
+  const declaration = source.split('\n').find(line => line.startsWith(`    const ${name} = `));
+  assert(declaration, `Missing ${name}`);
+  return declaration;
+}
 const names = ['gqGiftMetrics', 'gqHintDefs', 'gqGuessInfo', 'gqGuessRowHTML', 'gqEffectDiscoveries', 'gqEffectClueChunks', 'gqPickGift', 'gqSaveDailyState', 'gqTotalHints'];
 const defsStart = source.indexOf('    const GQ_HINT_DEFS');
 const defsEnd = source.indexOf('    function gqIsRandomMode', defsStart);
 vm.runInNewContext(`
 ${source.slice(defsStart, defsEnd)}
 const GQ_MAX_EFFECT_CLUES=6, GQ_DAILY_STORAGE_KEY='test';
+${extractConstant('DIRECTIVE_BALANCE_VERSION')}
 const ENKEPHALIN_ALLOCATION={egogift:15};
 let gqMode='daily',gqGift={ID:1,'이름':'기프트','등급':'IV','키워드':'출혈','조건속성':['분노'],'아이콘':'images/test.webp','효과':'출혈 효과.','전용팩':['한정 팩']};
 const EGO_GIFTS=[gqGift];
@@ -136,9 +142,21 @@ const ENKEPHALIN_ALLOCATION={daily:10,ego:25,egogift:15};
 const DAILY_MANAGER_GRADE_STEPS=[{max:1,grade:'ALEPH'},{max:2,grade:'WAW'},{max:4,grade:'HE'},{max:6,grade:'TETH'},{max:Infinity,grade:'ZAYIN'}];
 const MANAGER_GRADE_STEPS=[{max:2,grade:'ALEPH'},{max:4,grade:'WAW'},{max:6,grade:'HE'},{max:8,grade:'TETH'},{max:Infinity,grade:'ZAYIN'}];
 const EQ_MANAGER_GRADE_STEPS=[{max:3,grade:'ALEPH'},{max:6,grade:'WAW'},{max:10,grade:'HE'},{max:14,grade:'TETH'},{max:Infinity,grade:'ZAYIN'}];
+${['DIRECTIVE_BALANCE_VERSION','DIRECTIVE_REWARDS','DIRECTIVE_GRADE_COSTS','DAILY_TOTAL_GRADE_MINIMUMS','LEGACY_DAILY_TOTAL_GRADE_MINIMUMS'].map(extractConstant).join('\n')}
+${extract('usesDirectiveBalance')}
 ${extract('enkephalinEarned')}
+${extract('directiveRecordCost')}
 ${extract('recordEnkephalin')}
+${extract('managerGradeSteps')}
 ${extract('managerGradeFor')}
+${extract('dailyEnkephalinGrade')}
+${extract('dailyActivityByDate')}
+${extract('dailyActivityEarned')}
+${extract('dailyActivityStreak')}
+${extract('localDateKey')}
+${extract('renderDailyActivityHome')}
+${extract('gqGradeTableHTML')}
+${extract('quizCostLedgerHTML')}
 assert.equal(enkephalinEarned('ego',10,true),15);
 assert.equal(enkephalinEarned('egogift',5,true),10);
 assert.equal(enkephalinEarned('daily',3,true),7);
@@ -154,6 +172,63 @@ assert.equal(recordEnkephalin({mode:'ego',daily:true,success:true,cost:10}),15);
 assert.equal(recordEnkephalin({mode:'egogift',daily:true,success:true,cost:5}),10);
 assert.equal(recordEnkephalin({mode:'daily',success:true,tries:3}),7);
 assert.equal(recordEnkephalin({mode:'ego',daily:false,success:true,cost:10}),0);
+const expected = {daily:[2,3,4,6,7],ego:[3,4,5,6,25],egogift:[3,4,5,7,15]};
+const grades = ['ALEPH','WAW','HE','TETH','ZAYIN'];
+const rewards = [16,12,8,4,1];
+for (const [mode, costs] of Object.entries(expected)) {
+  costs.forEach((cost, index) => {
+    assert.equal(managerGradeFor(cost,true,mode,true),grades[index]);
+    assert.equal(enkephalinEarned(mode,cost,true,true),rewards[index]);
+    if (index < grades.length - 1) assert.equal(managerGradeFor(cost+1,true,mode,true),grades[index+1]);
+  });
+  assert.equal(enkephalinEarned(mode,costs.at(-1),false,true),0);
+}
+const totals = [[0,'미획득'],[1,'ZAYIN'],[11,'ZAYIN'],[12,'TETH'],[23,'TETH'],[24,'HE'],
+  [28,'HE'],[29,'WAW'],[35,'WAW'],[36,'ALEPH'],[48,'ALEPH']];
+for (const [amount, grade] of totals) assert.equal(dailyEnkephalinGrade(amount), grade);
+assert.equal(dailyEnkephalinGrade(36,false),'WAW');
+assert.equal(dailyEnkephalinGrade(40,false),'ALEPH');
+const balanced = { date:'new', daily:true, success:true, balanceVersion:DIRECTIVE_BALANCE_VERSION };
+const activity = dailyActivityByDate([
+  {...balanced,mode:'daily',tries:3},
+  {...balanced,mode:'ego',cost:4},
+  {...balanced,mode:'egogift',cost:4},
+  {...balanced,mode:'ego',cost:6},
+  {...balanced,mode:'ego',daily:false,cost:1},
+  {date:'legacy',mode:'ego',daily:true,success:true,cost:1},
+]);
+assert.equal(activity.get('new').balanced,true);
+assert.equal(dailyActivityEarned(activity.get('new')),36);
+assert.equal(dailyEnkephalinGrade(dailyActivityEarned(activity.get('new')),activity.get('new').balanced),'ALEPH');
+assert.equal(activity.get('legacy').balanced,false);
+assert.equal(dailyActivityEarned(activity.get('legacy')),24);
+assert.equal(recordEnkephalin({...balanced,mode:'egogift',cost:15,success:false}),0);
+
+const today = new Date();
+const yesterday = new Date(today);
+yesterday.setDate(yesterday.getDate()-1);
+const records = [
+  {...balanced,date:localDateKey(today),mode:'daily',tries:3},
+  {...balanced,date:localDateKey(today),mode:'ego',cost:4},
+  {...balanced,date:localDateKey(today),mode:'egogift',cost:4},
+  {date:localDateKey(yesterday),mode:'ego',daily:true,success:true,cost:3},
+  {date:localDateKey(yesterday),mode:'egogift',daily:true,success:true,cost:1},
+];
+const elements = Object.fromEntries(['dailyActivityGrid','dailyActivityStats','dailyActivityAxis','dailyActivityGradeCuts']
+  .map(id => [id, {}]));
+const document = {getElementById: id => elements[id]};
+const loadResultRecordsV2 = () => records;
+const escapeHtml = value => String(value);
+const managerGradeImageHTML = grade => grade;
+const managerGradeColor = () => '';
+renderDailyActivityHome();
+assert(elements.dailyActivityStats.innerHTML.includes('<strong>36</strong>'));
+assert(elements.dailyActivityStats.innerHTML.includes('오늘의 종합 등급: ALEPH'));
+assert(elements.dailyActivityGrid.innerHTML.includes('엔케팔린 36 획득 · 종합 등급 WAW'));
+assert(elements.dailyActivityGradeCuts.textContent.includes('ALEPH 36+'));
+assert(quizCostLedgerHTML(1,2,'egogift',true).includes('다음 추측 정답 시 12 획득 · WAW'));
+assert(quizCostLedgerHTML(1,2,'egogift').includes('다음 추측 정답 시 11 획득 · WAW'));
+assert(gqGradeTableHTML('WAW','ego',true).includes('4 소모<br>획득 12'));
 `,{assert});
 console.log('PASS: enkephalin allocation, earned amounts, grade boundaries, daily-only activity');
 
