@@ -1,9 +1,8 @@
 {
-  "latestIdentityId": "11116",
+  "latestIdentityId": "11217",
   "latestIdentityIds": [
-    "11017",
-    "10316",
-    "11116"
+    "10117",
+    "11217"
   ],
   "latestEgoId": "133",
   "latestEgoIds": [
@@ -12,17 +11,19 @@
   ],
   "items": [
     {
-      "type": "ego",
-      "id": "132",
+      "type": "identity",
+      "id": "10117",
       "images": [
-        "./images/ego/132.webp"
+        "./images/identities/10117_awaken.webp",
+        "./images/identities/10117_normal.webp"
       ]
     },
     {
-      "type": "ego",
-      "id": "133",
+      "type": "identity",
+      "id": "11217",
       "images": [
-        "./images/ego/133.webp"
+        "./images/identities/11217_awaken.webp",
+        "./images/identities/11217_normal.webp"
       ]
     }
   ]

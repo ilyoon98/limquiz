@@ -31,6 +31,8 @@
     "./images/identities/10115_normal.webp",
     "./images/identities/10116_awaken.webp",
     "./images/identities/10116_normal.webp",
+    "./images/identities/10117_awaken.webp",
+    "./images/identities/10117_normal.webp",
     "./images/identities/10201_normal.webp",
     "./images/identities/10202_awaken.webp",
     "./images/identities/10202_normal.webp",
@@ -377,6 +379,8 @@
     "./images/identities/11215_awaken.webp",
     "./images/identities/11215_normal.webp",
     "./images/identities/11216_awaken.webp",
-    "./images/identities/11216_normal.webp"
+    "./images/identities/11216_normal.webp",
+    "./images/identities/11217_awaken.webp",
+    "./images/identities/11217_normal.webp"
   ]
 }
