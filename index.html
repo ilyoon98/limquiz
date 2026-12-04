@@ -937,23 +937,90 @@
       .db-candidate img, .db-candidate-noimg { aspect-ratio:1/1; }
       .db-candidate-name { padding:4px; line-height:1.2; }
     }
-    #dbResult { margin-top:14px; }
-    .db-result-banner { text-align:center; font-size:28px; font-weight:900; margin-bottom:14px; }
-    .db-result-stat { text-align:center; color:var(--muted); font-size:16px; margin-bottom:8px; }
-    .db-result-panel { border:2px solid var(--border); transition:box-shadow .2s; }
-    .db-result-panel.success { border-color:var(--green); background:color-mix(in srgb, var(--green) 14%, var(--panel2)); box-shadow:0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent), 0 10px 30px rgba(0,0,0,.35); }
-    .db-result-panel.fail { border-color:var(--red); background:color-mix(in srgb, var(--red) 12%, var(--panel2)); box-shadow:0 0 0 1px color-mix(in srgb, var(--red) 40%, transparent), 0 10px 30px rgba(0,0,0,.35); }
-    .db-result-stats { display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:6px; }
+    #deckBuilderScreen [hidden] { display:none; }
+    .db-top-bar:has(.db-help-btn[hidden]) { max-width:1160px; }
+    #dbResult { --db-correct:#8ed5a1; --db-wrong-position:#f0cb70; max-width:1160px; margin:0 auto 24px; background:var(--panel); border:1px solid var(--border); border-radius:16px; }
+    .db-result-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px 24px; padding:24px; border-bottom:1px solid var(--border); }
+    .db-result-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; margin:0; font-size:1.625rem; line-height:1.3; overflow-wrap:anywhere; }
+    .db-result-outcome { color:var(--db-correct); font-size:.875rem; white-space:nowrap; }
+    .db-result-outcome.revealed { color:var(--button); }
+    .db-result-meta { margin:6px 0 0; color:var(--muted); font-size:.875rem; }
+    .db-result-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .db-result-actions button { width:auto; font-size:.875rem; padding-inline:14px; }
+    .db-result-actions button:hover { filter:brightness(1.12); }
+    #dbResult :is(button, a, summary):focus-visible { outline:2px solid var(--button); outline-offset:3px; }
+    .db-result-body { display:grid; grid-template-columns:minmax(0, 1fr); }
+    .db-result-answer,.db-attempts { min-width:0; padding:20px 24px 24px; }
+    .db-result-section-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+    .db-result-section-head h3 { margin:0; font-size:1rem; }
+    .db-result-section-head .img-pref-toggle-btn.inline { width:auto; height:36px; }
+    .db-result-lineup { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px 10px; list-style:none; padding:0; margin:0; }
+    .db-result-identity { min-width:0; }
+    .db-result-portrait { position:relative; aspect-ratio:16 / 10; overflow:hidden; border-radius:9px; background:var(--panel2); }
+    .db-result-portrait img { display:block; width:100%; height:100%; object-fit:cover; }
+    .db-result-fixed-slot { position:absolute; top:5px; left:5px; padding:2px 6px; border-radius:5px; background:var(--button); color:var(--buttonText); font-weight:800; font-size:.6875rem; }
+    .db-result-identity-name { display:block; margin-top:5px; font-size:.8125rem; font-weight:700; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; }
+    .db-result-unassigned { margin:16px 0 0; color:var(--muted); font-size:.8125rem; line-height:1.5; }
+    .db-result-source { display:flex; align-items:flex-start; padding:8px 24px 16px; }
+    .db-result-source a { display:inline-flex; align-items:center; min-height:44px; color:var(--text); font-size:.875rem; text-underline-offset:4px; }
+    .db-result-source a:hover { color:var(--button); }
+    .db-result-video { margin-top:20px; }
+    .db-video-link { display:block; border:1px solid var(--border); border-radius:10px; background:var(--panel2); color:var(--text); text-decoration:none; }
+    .db-video-link:hover { border-color:var(--button); }
+    .db-video-preview { position:relative; display:block; aspect-ratio:16 / 9; overflow:hidden; border-radius:9px 9px 0 0; background:var(--bg); }
+    .db-video-preview img { display:block; width:100%; height:100%; object-fit:cover; }
+    .db-video-play { position:absolute; inset:0; display:grid; place-items:center; width:56px; height:42px; margin:auto; border-radius:9px; background:rgba(20,20,20,.92); }
+    .db-video-play::before { content:''; width:0; height:0; border-block:8px solid transparent; border-left:13px solid var(--text); }
+    .db-video-link:hover .db-video-play { background:var(--bg); }
+    .db-video-label { display:flex; align-items:center; min-height:44px; padding:8px 12px; font-size:.875rem; font-weight:700; }
+    .db-attempt-column-label { color:var(--muted); font-size:.75rem; }
+    .db-attempt-list { list-style:none; padding:0; margin:0; }
+    .db-attempt-row,.db-attempt-slots { display:grid; grid-template-columns:4ch minmax(0, 1fr) 5ch; align-items:center; gap:8px; font-size:.8125rem; font-variant-numeric:tabular-nums; }
+    .db-attempt-row { padding-block:9px; border-top:1px solid var(--border); }
+    .db-attempt-round { color:var(--muted); }
+    .db-attempt-meter { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:2px; }
+    .db-attempt-slots { margin-bottom:5px; }
+    .db-attempt-slots .db-attempt-meter { grid-column:2; color:var(--muted); text-align:center; font-size:.625rem; }
+    .db-attempt-cell { height:8px; border-radius:2px; background:var(--border); }
+    .db-attempt-cell[data-judge="g"] { background:var(--db-correct); }
+    .db-attempt-cell[data-judge="y"] { background:var(--db-wrong-position); }
+    .db-attempt-count { text-align:right; color:var(--muted); }
+    .db-attempt-count strong { color:var(--text); }
+    .db-attempt-legend { display:flex; flex-wrap:wrap; gap:6px 12px; margin:10px 0 0; color:var(--muted); font-size:.6875rem; }
+    .db-attempt-legend-item { display:inline-flex; align-items:center; gap:5px; }
+    .db-attempt-legend-item .db-attempt-cell { width:8px; }
+    .db-attempt-older { margin-bottom:6px; }
+    .db-attempt-older summary { min-height:44px; padding-block:12px; color:var(--muted); cursor:pointer; font-size:.8125rem; }
+    .db-attempt-older summary:hover { color:var(--text); }
+    @media (min-width:850px) {
+      .db-result-body:has(.db-attempts, .db-result-source) { grid-template:"answer history" min-content "answer source" 1fr / minmax(0, 1fr) 288px; }
+      .db-result-body:has(.db-attempts, .db-result-source) .db-result-answer { grid-area:answer; border-right:1px solid var(--border); }
+      .db-attempts { grid-area:history; }
+      .db-result-source { grid-area:source; }
+      .db-result-body:has(.db-attempts) .db-result-source { border-top:1px solid var(--border); }
+    }
+    @media (max-width:849px) {
+      .db-attempts { border-bottom:1px solid var(--border); }
+      .db-result-source { justify-content:flex-end; border-top:1px solid var(--border); }
+    }
+    @media (min-width:1150px) {
+      .db-result-lineup:has(> :nth-child(9)) { grid-template-columns:repeat(6, minmax(0, 1fr)); }
+    }
+    @media (max-width:540px) {
+      .db-result-heading,.db-result-answer,.db-attempts { padding:16px; }
+      .db-result-source { padding:4px 16px; }
+      .db-result-title { font-size:1.375rem; }
+      .db-result-lineup { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+      .db-result-actions { width:100%; }
+      .db-result-actions button:first-child { flex:1; }
+      .db-result-section-head .img-pref-toggle-btn.inline { height:44px; }
+    }
     .db-stat-card { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:14px 22px; min-width:120px; text-align:center; }
     .db-stat-card.highlight { border-left:4px solid var(--button); background:color-mix(in srgb, var(--button) 16%, var(--panel2)); }
     .db-stat-icon { font-size:24px; margin-bottom:6px; line-height:1; }
     .db-stat-label { font-size:12px; color:var(--muted); font-weight:800; margin-bottom:4px; text-transform:uppercase; letter-spacing:.05em; }
     .db-stat-value { font-size:21px; font-weight:900; }
     .db-stat-card.highlight .db-stat-value { color:#ffd98a; }
-    .db-result-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
-    .db-result-actions :is(button, a) { height:42px; padding:0 18px; font-size:15px; font-weight:800; border-radius:12px; }
-    .db-result-actions a { display:inline-flex; align-items:center; background:var(--panel2); color:var(--text); border:1px solid var(--border); text-decoration:none; }
-    .db-result-actions a:hover { border-color:var(--button); }
     /* 덱 퀴즈 공유 카드 그리드 */
     .deck-card-name { font-size:20px; font-weight:900; color:#ffd98a; text-align:center; margin:8px 0 12px; }
     .deck-card-grid { display:flex; flex-direction:column; gap:4px; margin-top:8px; align-items:center; }
@@ -1263,16 +1330,17 @@
         <span class="db-title">덱 퀴즈</span>
         <button class="secondary db-help-btn" id="dbHelpBtn" type="button">❓ 도움말</button>
       </div>
-      <div id="dbResult" style="display:none"></div>
     </div>
 
-    <div class="db-wrap">
+    <section id="dbResult" aria-labelledby="dbResultTitle" hidden></section>
+
+    <div class="db-wrap" id="dbPlay">
       <div class="db-sticky-top">
         <div class="db-hint panel" id="dbHint" style="display:none"></div>
 
         <div class="db-slots-section">
           <div class="db-slots-label">
-            <span>인격 배치 순서 (12칸)</span>
+            <span id="dbPlayTitle" tabindex="-1">인격 배치 순서 (12칸)</span>
             <span class="db-slots-label-right">
               <span class="db-slots-progress" id="dbSlotsProgress"></span>
               <button class="img-pref-toggle-btn inline" type="button" onclick="toggleImagePref(refreshDbImages)" title="일반/각성 이미지 전환"><span class="img-pref-switch"></span><span class="img-pref-label">일반</span></button>
@@ -1485,6 +1553,7 @@
         btn.classList.toggle('active', preferAwaken);
         const label = btn.querySelector('.img-pref-label');
         if (label) label.textContent = preferAwaken ? '각성' : '일반';
+        if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', String(preferAwaken));
         btn.title = preferAwaken ? '각성 이미지 표시 중 (클릭 시 일반 이미지로 전환)' : '일반 이미지 표시 중 (클릭 시 각성 이미지로 전환)';
       });
     }
@@ -1506,7 +1575,13 @@
       }
     }
     function refreshDbImages() {
-      if (dbDeck) { dbRenderSlots(); dbRenderCandidates(); }
+      if (!dbDeck) return;
+      if (dbResultShown) {
+        document.getElementById('dbResultLineup').innerHTML = dbAnswerLineupHTML();
+        return;
+      }
+      dbRenderSlots();
+      dbRenderCandidates();
     }
     function refreshSqResultImage() {
       const img = document.querySelector('#sq-result .sq-result-img img');
@@ -3989,10 +4064,10 @@
     let dbDeck = null;
     let dbSlots = [], dbSlotJudge = [], dbLocked = [];
     let dbGaveUp = false; // 포기한 덱은 제출해도 정답 처리하지 않는다
-    let dbResultShown = false; // 결과(클리어/포기)가 표시된 상태 - 제출 버튼이 "다음 게임 시작하기"로 전환된다
+    let dbResultShown = false;
     let dbSubmitCount = 0; // 이 덱에서 제출(채점)한 횟수 - 결과 화면에 표시
     let dbHintsUsed = 0;   // 사용한 힌트(공개된 덱 키워드) 개수 - 플레이 중·결과에 표시
-    let dbJudgeHistory = []; // 제출별 판정 스냅샷 (12자리 g/y/r 문자열) - 공유 카드 그리드용
+    let dbJudgeHistory = []; // 제출별 판정 스냅샷 (12자리 g/y/r 문자열)
     let dbLastRecord = null; // 이 덱의 저장된 기록 - 결과 화면 공유 버튼용
     let dbKnownJudge = {};
     let dbCandidates = [];
@@ -4038,7 +4113,11 @@
     function dbInit() {
       dbDeck = dbPickDeck();
       dbResultShown = false;
-      document.getElementById('dbResult').style.display = 'none';
+      const resultEl = document.getElementById('dbResult');
+      resultEl.hidden = true;
+      resultEl.replaceChildren();
+      document.getElementById('dbPlay').hidden = false;
+      document.getElementById('dbHelpBtn').hidden = false;
       document.getElementById('dbMessage').style.display = 'none';
       if (!dbDeck) {
         const hintEl = document.getElementById('dbHint');
@@ -4071,6 +4150,12 @@
       dbRenderKeywordFilter();
       dbRenderSlots();
       dbRenderCandidates();
+    }
+
+    function dbNextGame() {
+      dbInit();
+      document.getElementById('dbPlayTitle').focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
     }
 
     function dbRenderHint() {
@@ -4249,14 +4334,9 @@
 
     function dbUpdateSubmitState() {
       const filledCount = dbSlots.filter(Boolean).length;
-      const allFilled = filledCount === DB_SLOT_COUNT;
-      const label = dbResultShown ? '▶ 다음 게임 시작하기' : (dbGaveUp ? '포기한 덱입니다' : `제출 (${filledCount}/12)`);
-      ['dbSubmitBtnTop'].forEach(id => {
-        const btn = document.getElementById(id);
-        if (!btn) return;
-        btn.disabled = dbResultShown ? false : (!allFilled || dbGaveUp);
-        btn.textContent = label;
-      });
+      const submitBtn = document.getElementById('dbSubmitBtnTop');
+      submitBtn.disabled = filledCount !== DB_SLOT_COUNT || dbGaveUp || dbResultShown;
+      submitBtn.textContent = `제출 (${filledCount}/${DB_SLOT_COUNT})`;
       // 배치 진행도 + 이번 판 통계(고정된 자리·제출·힌트)를 한 줄로 보여준다
       const lockedCount = dbLocked.filter(Boolean).length;
       const el = document.getElementById('dbSlotsProgress');
@@ -4445,8 +4525,7 @@
     }
 
     function dbSubmit() {
-      if (dbResultShown) { dbInit(); return; } // 결과 화면에서는 이 버튼이 "다음 게임 시작하기"로 동작한다
-      if (dbGaveUp) return; // 포기 후에는 제출로 클리어 처리되지 않는다
+      if (dbResultShown || dbGaveUp) return;
       if (dbSlots.some(s => !s)) return;
       dbSubmitCount++;
       const result = dbJudgeDeck();
@@ -4459,6 +4538,11 @@
           dbKnownJudge[dbCandidateKey(dbSlots[idx])] = j;
         }
       });
+      if (result.every(j => j === 'green')) {
+        dbRenderResult(false);
+        if (motionEnabled()) fireFanfare();
+        return;
+      }
       dbRenderSlots();
       dbRenderCandidates();
       // 12칸이 왼쪽부터 한 장씩 뒤집히며 판정이 드러난다 (CSS 키프레임 — 판정별
@@ -4467,16 +4551,6 @@
         el.style.animationDelay = `${i * 45}ms`;
         el.classList.add('flip-in');
       });
-      const allGreen = dbSlotJudge.every(j => j === 'green');
-      if (allGreen) {
-        // 마지막 슬롯까지 뒤집힌 뒤에 팡파레와 결과가 나와야 판정을 눈으로 확인할 수 있다.
-        // 그 사이 중복 제출로 기록이 한 번 더 쌓이지 않도록 버튼을 잠가둔다
-        // (dbRenderResult가 dbUpdateSubmitState로 "다음 게임" 상태를 다시 켜준다).
-        const submitBtn = document.getElementById('dbSubmitBtnTop');
-        if (submitBtn) submitBtn.disabled = true;
-        // 마지막 칸(11번)은 495ms 지연 + 360ms 재생이라 855ms에 끝난다
-        setTimeout(() => { fireFanfare(); dbRenderResult(false); }, motionEnabled() ? 950 : 0);
-      }
     }
 
     function dbGiveUp() {
@@ -4505,61 +4579,133 @@
       dbSlots = full;
       dbSlotJudge = Array(DB_SLOT_COUNT).fill('green');
       dbLocked = Array(DB_SLOT_COUNT).fill(true);
-      dbRenderSlots();
-      dbRenderCandidates();
       dbRenderResult(true);
     }
 
-    function dbRenderResult(gaveUp) {
-      // 결과 확정 시 플레이 기록에 1회만 저장 (dbResultShown이 저장 1회 가드를 겸한다)
-      if (!dbResultShown) {
-        const records = loadResultRecordsV2();
-        dbLastRecord = {
-          mode: 'deck', date: todayKey(), deckName: dbDeck.deckName,
-          submits: dbSubmitCount, hints: dbHintsUsed, success: !gaveUp,
-          judges: dbJudgeHistory.slice(),
-        };
-        records.push(dbLastRecord);
-        saveResultRecordsV2(records);
+    function dbAnswerLineupHTML() {
+      const fixedOrders = new Set(dbMainSlotsSorted().map(slot => slot.order));
+      return dbSlots.map((card, index) => {
+        if (!card || card['인격명'] === '없음') return '';
+        const name = escapeHtml(card['인격명']);
+        const img = pickIdImg(card);
+        const order = index + 1;
+        return `<li class="db-result-identity">
+          <div class="db-result-portrait">
+            ${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            ${fixedOrders.has(order) ? `<span class="db-result-fixed-slot" aria-label="고정 자리 ${order}번">${order}번</span>` : ''}
+          </div>
+          <span class="db-result-identity-name">${name}</span>
+        </li>`;
+      }).join('');
+    }
+
+    function dbAttemptHistoryHTML() {
+      if (!dbJudgeHistory.length) return '';
+      const labels = { g: '정답', y: '위치 다름', r: '오답' };
+      const rows = dbJudgeHistory.map((judges, index) => {
+        const slots = [...judges];
+        const correct = slots.filter(judge => judge === 'g').length;
+        const segments = slots.map(judge => `<span class="db-attempt-cell" data-judge="${judge}"></span>`).join('');
+        const slotLabels = slots.map((judge, slot) => `${slot + 1}번 ${labels[judge]}`).join(', ');
+        return `<li class="db-attempt-row">
+          <span class="db-attempt-round">${index + 1}차</span>
+          <span class="db-attempt-meter" role="img" aria-label="${slotLabels}">${segments}</span>
+          <span class="db-attempt-count" aria-label="${DB_SLOT_COUNT}칸 중 ${correct}칸 정답"><strong>${correct}</strong>/${DB_SLOT_COUNT}</span>
+        </li>`;
+      });
+      const earlierCount = Math.max(0, rows.length - 6);
+      const numbers = Array.from({ length: DB_SLOT_COUNT }, (_, slot) => `<span>${slot + 1}</span>`).join('');
+      return `<section class="db-attempts" aria-labelledby="dbAttemptsTitle">
+        <div class="db-result-section-head">
+          <h3 id="dbAttemptsTitle">제출 기록</h3>
+          <span class="db-attempt-column-label">정답 칸</span>
+        </div>
+        <div class="db-attempt-slots" aria-hidden="true"><span class="db-attempt-meter">${numbers}</span></div>
+        ${earlierCount ? `<details class="db-attempt-older">
+          <summary>이전 제출 ${earlierCount}회</summary>
+          <ol class="db-attempt-list" role="list">${rows.slice(0, earlierCount).join('')}</ol>
+        </details>` : ''}
+        <ol class="db-attempt-list" role="list" start="${earlierCount + 1}">${rows.slice(earlierCount).join('')}</ol>
+        <div class="db-attempt-legend" aria-hidden="true">
+          ${Object.entries(labels).map(([judge, label]) => `<span class="db-attempt-legend-item"><span class="db-attempt-cell" data-judge="${judge}"></span>${label}</span>`).join('')}
+        </div>
+      </section>`;
+    }
+
+    function dbVideoThumbnailFallback(image) {
+      const fallback = image.dataset.fallback;
+      if (!fallback) {
+        image.parentElement.hidden = true;
+        return;
       }
-      dbResultShown = true;
-      const resultEl = document.getElementById('dbResult');
-      resultEl.style.display = '';
-      const greenCount = dbSlotJudge.filter(j => j === 'green').length;
-      // 제출을 거듭할수록 초록이 얼마나 늘었는지 (기록된 판정 스냅샷에서 뽑는다)
-      const greenTrend = dbJudgeHistory.map(s => [...s].filter(ch => ch === 'g').length);
-      resultEl.innerHTML = `<div class="panel db-result-panel ${gaveUp ? 'fail' : 'success'}">
-        <div class="db-result-banner">${gaveUp ? '😢 포기' : '🎉 클리어!'}</div>
-        <div class="db-hint-title" style="text-align:center;margin-bottom:14px">덱: ${escapeHtml(dbDeck.deckName)}</div>
-        <div class="db-result-stats">
-          ${chartDonut(statRatio(greenCount, DB_SLOT_COUNT), { sub: '정답 칸', color: gaveUp ? '#c9a86a' : '#8b9c15', size: 96 })}
-          <div class="db-stat-card highlight">
-            <div class="db-stat-icon">${gaveUp ? '📉' : '✅'}</div>
-            <div class="db-stat-label">정답</div>
-            <div class="db-stat-value"><span data-count-to="${greenCount}">0</span>/12</div>
-          </div>
-          <div class="db-stat-card">
-            <div class="db-stat-icon">🔁</div>
-            <div class="db-stat-label">제출 횟수</div>
-            <div class="db-stat-value"><span data-count-to="${dbSubmitCount}">0</span>회</div>
-          </div>
-          <div class="db-stat-card">
-            <div class="db-stat-icon">💡</div>
-            <div class="db-stat-label">힌트 사용</div>
-            <div class="db-stat-value"><span data-count-to="${dbHintsUsed}">0</span>회</div>
-          </div>
-        </div>
-        ${greenTrend.length >= 2 ? `<div class="stats-chart-title" style="text-align:center">제출별 정답 칸 추이</div>${chartSpark(greenTrend, { color: '#8b9c15', caption: `${greenTrend.length}번 제출 · 0 → ${greenTrend[greenTrend.length - 1]}칸` })}` : ''}
-        <div class="db-result-actions">
-          ${dbDeck.youtubeUrl ? `<a href="${escapeHtml(dbDeck.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube 영상 보기</a>` : ''}
-          ${dbDeck.sourceUrl ? `<a href="${escapeHtml(dbDeck.sourceUrl)}" target="_blank" rel="noopener noreferrer">덱 출처</a>` : ''}
-          <button class="secondary" type="button" onclick="dbShareResult()">📋 결과 공유</button>
-        </div>
+      delete image.dataset.fallback;
+      image.src = fallback;
+    }
+
+    function dbResultVideoHTML() {
+      // 빌드에서 정규화된 YouTube watch 주소에서 영상 ID를 가져온다.
+      const url = dbDeck.youtubeUrl ?? '';
+      const videoId = url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
+      if (!videoId) return '';
+      return `<div class="db-result-video">
+        <a class="db-video-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+          <span class="db-video-preview">
+            <img src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" width="1280" height="720" referrerpolicy="no-referrer" onload="if(this.naturalWidth &lt; 320)dbVideoThumbnailFallback(this)" onerror="dbVideoThumbnailFallback(this)">
+            <span class="db-video-play" aria-hidden="true"></span>
+          </span>
+          <span class="db-video-label">YouTube에서 보기</span>
+        </a>
       </div>`;
-      dbUpdateSubmitState();
-      animResultStagger(resultEl.querySelector('.panel'));
-      animateCharts(resultEl);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function dbRenderResult(gaveUp) {
+      if (dbResultShown) return;
+      dbResultShown = true;
+      const records = loadResultRecordsV2();
+      dbLastRecord = {
+        mode: 'deck', date: todayKey(), deckName: dbDeck.deckName,
+        submits: dbSubmitCount, hints: dbHintsUsed, success: !gaveUp,
+        judges: dbJudgeHistory.slice(),
+      };
+      records.push(dbLastRecord);
+      saveResultRecordsV2(records);
+
+      const resultEl = document.getElementById('dbResult');
+      const unassigned = dbDeck.slots.filter(slot => slot.type === 'Null').map(slot => slot.수감자).join(', ');
+      resultEl.innerHTML = `<div class="db-result-heading">
+        <div>
+          <h2 class="db-result-title" id="dbResultTitle" tabindex="-1">${escapeHtml(dbDeck.deckName)}
+            <span class="db-result-outcome${gaveUp ? ' revealed' : ''}">${gaveUp ? '포기' : '클리어'}</span>
+          </h2>
+          <p class="db-result-meta">힌트 ${dbHintsUsed}회 사용</p>
+        </div>
+        <div class="db-result-actions">
+          <button type="button" onclick="dbNextGame()">다음 덱</button>
+          <button class="secondary" type="button" onclick="dbShareResult()">결과 공유</button>
+        </div>
+      </div>
+      <div class="db-result-body">
+        ${dbAttemptHistoryHTML()}
+        <section class="db-result-answer" aria-labelledby="dbAnswerTitle">
+          <div class="db-result-section-head">
+            <h3 id="dbAnswerTitle">정답 편성</h3>
+            <button class="img-pref-toggle-btn inline" type="button" onclick="toggleImagePref(refreshDbImages)" aria-label="각성 이미지" aria-pressed="false"><span class="img-pref-switch"></span><span class="img-pref-label">일반</span></button>
+          </div>
+          <ol class="db-result-lineup" id="dbResultLineup" role="list">${dbAnswerLineupHTML()}</ol>
+          ${unassigned ? `<p class="db-result-unassigned">미출전 · ${escapeHtml(unassigned)}</p>` : ''}
+          ${dbResultVideoHTML()}
+        </section>
+        ${dbDeck.sourceUrl ? `<div class="db-result-source">
+          <a href="${escapeHtml(dbDeck.sourceUrl)}" target="_blank" rel="noopener noreferrer">덱 출처</a>
+        </div>` : ''}
+      </div>`;
+      document.getElementById('dbPlay').hidden = true;
+      document.getElementById('dbHelpBtn').hidden = true;
+      document.getElementById('dbMessage').style.display = 'none';
+      resultEl.hidden = false;
+      updateImgPrefButtons();
+      document.getElementById('dbResultTitle').focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
     }
 
     // ── 후보 목록 ─────────────────────────────────────────────
