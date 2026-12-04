@@ -950,8 +950,10 @@
     .db-stat-label { font-size:12px; color:var(--muted); font-weight:800; margin-bottom:4px; text-transform:uppercase; letter-spacing:.05em; }
     .db-stat-value { font-size:21px; font-weight:900; }
     .db-stat-card.highlight .db-stat-value { color:#ffd98a; }
-    .db-result-share { display:flex; justify-content:center; margin-top:14px; }
-    .db-result-share button { height:42px; padding:0 24px; font-size:15px; font-weight:800; border-radius:12px; }
+    .db-result-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
+    .db-result-actions :is(button, a) { height:42px; padding:0 18px; font-size:15px; font-weight:800; border-radius:12px; }
+    .db-result-actions a { display:inline-flex; align-items:center; background:var(--panel2); color:var(--text); border:1px solid var(--border); text-decoration:none; }
+    .db-result-actions a:hover { border-color:var(--button); }
     /* 덱 퀴즈 공유 카드 그리드 */
     .deck-card-name { font-size:20px; font-weight:900; color:#ffd98a; text-align:center; margin:8px 0 12px; }
     .deck-card-grid { display:flex; flex-direction:column; gap:4px; margin-top:8px; align-items:center; }
@@ -4023,9 +4025,7 @@
     }
 
     function dbPickDeck() {
-      // Main 개수가 아니라 실제 배치할 인격(Main+Sub) 수로 판단한다.
-      // Main 기준(>=3)이면 Sub 중심 덱(거미집: Main 1/Sub 9, 흑수덱: Main 1/Sub 10)이
-      // 영영 출제되지 않는다. Sub도 절대 위치 채점 대상이라 그대로 플레이 가능하다.
+      // 고정 순서가 없는 덱도 실제 배치할 인격이 3명 이상이면 출제한다.
       const eligible = DECKS.filter(d => d.slots.filter(s => s.type !== 'Null').length >= 3);
       if (!eligible.length) return null;
       return eligible[Math.floor(Math.random() * eligible.length)];
@@ -4075,7 +4075,7 @@
 
     function dbRenderHint() {
       document.getElementById('dbHint').innerHTML = `
-        <div class="db-hint-desc">인격을 더블클릭(모바일은 탭 한 번)해서 순서대로 배치하세요. 같은 수감자는 중복 배치할 수 없습니다 (안 쓰는 수감자는 그 수감자의 "없음" 카드로 배치). 배치 후에는 드래그로 순서를 바꿀 수 있어요.<br>제출 후 노랑(순서 다름) 인격을 다른 자리로 옮기면 노란 점선 "🟡 인격 맞음" 표시로 남아요. "오답 비우기"는 초록·노랑은 남기고 나머지만 비웁니다.</div>
+        <div class="db-hint-desc">인격을 더블클릭(모바일은 탭 한 번)해서 배치하세요. 같은 수감자는 한 장만 배치할 수 있고, 드래그로 순서를 바꿀 수 있어요.<br>고정 순서인 인격은 지정된 칸에, 나머지 출전 인격은 출전 칸에 자유롭게 배치하세요. 출전하지 않는 수감자는 각자의 "없음" 카드로 맨 뒤를 채우세요.<br>제출 후 노랑(순서 다름) 인격을 다른 자리로 옮기면 노란 점선 "🟡 인격 맞음" 표시로 남아요. "오답 비우기"는 초록·노랑은 남기고 나머지만 비웁니다.</div>
       `;
     }
 
@@ -4550,7 +4550,11 @@
           </div>
         </div>
         ${greenTrend.length >= 2 ? `<div class="stats-chart-title" style="text-align:center">제출별 정답 칸 추이</div>${chartSpark(greenTrend, { color: '#8b9c15', caption: `${greenTrend.length}번 제출 · 0 → ${greenTrend[greenTrend.length - 1]}칸` })}` : ''}
-        <div class="db-result-share"><button class="secondary" type="button" onclick="dbShareResult()">📋 결과 공유</button></div>
+        <div class="db-result-actions">
+          ${dbDeck.youtubeUrl ? `<a href="${escapeHtml(dbDeck.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube 영상 보기</a>` : ''}
+          ${dbDeck.sourceUrl ? `<a href="${escapeHtml(dbDeck.sourceUrl)}" target="_blank" rel="noopener noreferrer">덱 출처</a>` : ''}
+          <button class="secondary" type="button" onclick="dbShareResult()">📋 결과 공유</button>
+        </div>
       </div>`;
       dbUpdateSubmitState();
       animResultStagger(resultEl.querySelector('.panel'));
