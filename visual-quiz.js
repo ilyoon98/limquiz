@@ -21,15 +21,8 @@
     return;
   }
   const rows = data[mode];
-  let motion = true;
-  try { motion = localStorage.getItem('limbus_motion_pref') !== 'off'; } catch {}
-  function motionUI() {
-    document.documentElement.classList.toggle('reduce-motion', !motion);
-    $('motionToggle').textContent = motion ? '연출 켜짐' : '연출 꺼짐';
-    $('motionToggle').setAttribute('aria-pressed', String(motion));
-  }
   function animate(element, kind = 'rise') {
-    if (!motion || !element || !element.animate) return;
+    if (!element?.animate) return;
     const frames = kind === 'hint'
       ? [{ backgroundColor: '#59472c', boxShadow: 'inset 0 0 0 2px #ffe2a2' }, { backgroundColor: '#2b2720', boxShadow: 'inset 0 0 0 0 transparent' }]
       : kind === 'success'
@@ -37,13 +30,6 @@
         : [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }];
     element.animate(frames, { duration: kind === 'hint' ? 650 : 380, easing: 'ease-out' });
   }
-  $('motionToggle').addEventListener('click', () => {
-    motion = !motion;
-    try { localStorage.setItem('limbus_motion_pref', motion ? 'on' : 'off'); } catch {}
-    if (!motion) document.getAnimations().forEach(animation => animation.cancel());
-    motionUI();
-  });
-  motionUI();
   const sessionKey = `limquiz_visual_session_v2_${mode}`;
   const resultKey = 'limbus_results_v2';
   let memoryRecords = [], storageFailed = false, imageReady = false, imageToken = 0;
@@ -180,11 +166,11 @@
     $('questionTitle').focus({ preventScroll: true });
     loadImage();
     animate(document.querySelector('.answer-panel'));
-    if (wasPlaying) $('game').scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+    if (wasPlaying) $('game').scrollIntoView({ behavior:'smooth', block:'start' });
   }
   function showResult() {
     $('next').focus({ preventScroll: true });
-    $('result').scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'nearest' });
+    $('result').scrollIntoView({ behavior:'smooth', block:'nearest' });
   }
   $('answer').addEventListener('keydown', event => {
     // Enter confirming Korean IME composition must not spend the only attempt.

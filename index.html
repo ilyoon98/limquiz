@@ -60,6 +60,7 @@
     .changelog-notice-intro { padding:12px 14px; border:1px solid rgba(255,217,138,.42); border-radius:12px; background:rgba(255,217,138,.08); color:#ffe2a6; font-size:14px; line-height:1.55; }
     .new-update-modal-box { max-width:960px; max-height:92vh; }
     .new-update-body { padding:20px 24px 26px; }
+    .new-update-body,.stats-modal-box .changelog-body { scrollbar-width:thin; scrollbar-color:#b08a5d #211710; scrollbar-gutter:stable; }
     .new-id-list { display:flex; flex-direction:column; gap:22px; }
     .new-id-card { width:100%; overflow:hidden; background:var(--panel2); border:1px solid var(--border); border-radius:18px; box-shadow:0 16px 36px rgba(0,0,0,.25); }
     .new-id-card.ego { max-width:520px; align-self:center; }
@@ -82,7 +83,6 @@
     #newIdentityModal.is-opening .new-id-card { animation:new-update-card-in .42s ease-out both; animation-delay:calc(120ms + var(--update-card-i,0) * 90ms); }
     #newIdentityModal.is-closing .modal-backdrop { animation:new-update-backdrop-out .22s ease-in both; }
     #newIdentityModal.is-closing .new-update-modal-box { animation:new-update-modal-out .22s ease-in both; }
-    html.reduce-motion #newIdentityModal .modal-backdrop, html.reduce-motion #newIdentityModal .new-update-modal-box, html.reduce-motion #newIdentityModal .new-id-card { animation:none !important; }
     @media (max-width:640px) { .new-update-modal-box{max-height:94vh} .new-update-body{padding:14px} .new-id-card-body{padding:15px 16px 17px} .new-id-card-name{font-size:20px} }
     .sub { color:var(--muted); line-height:1.55; }
     .challenge-info { margin-top:6px; font-size:14px; color:var(--muted); display:none; }
@@ -160,13 +160,28 @@
     .answer-img-area { position:relative; text-align:center; }
     .answer-img-area img { max-width:100%; max-height:520px; object-fit:contain; display:inline-block; border-radius:10px; box-shadow:0 4px 24px #0008; }
     .table-wrap { overflow:auto; }
-    .record-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
-    .record-head-btns { display:flex; gap:8px; flex-wrap:wrap; }
     /* ── 통계 모달 ─────────────────────────────── */
-    .stats-modal-box { max-width:660px; }
-    .stats-section { border-bottom:1px solid var(--border); padding-bottom:16px; }
-    .stats-section:last-child { border-bottom:0; padding-bottom:0; }
-    .stats-section-title { font-size:16px; font-weight:900; color:#ffd98a; margin-bottom:10px; }
+    .stats-modal-box { max-width:650px; width:calc(100% - 24px); border-color:#73573d; border-radius:6px; }
+    .stats-modal-box .changelog-header { border-bottom-color:#58432f; background:#2c2118; }
+    .stats-modal-box .changelog-title { color:#efd0a0; }
+    .stats-modal-box .changelog-body { gap:15px; }
+    .stats-modal-box .changelog-close { width:auto; }
+    .stats-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:8px 0; gap:10px 0; border-block:1px solid #574332; }
+    .stats-metrics:has(> div:last-child:nth-child(2)),.stats-metrics:has(> div:last-child:nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stats-metrics > div { min-width:0; padding:0 7px; }
+    .stats-metrics > div + div { border-left:1px solid #574332; }
+    .stats-metrics dt { color:#c6b6a1; font-size:12px; line-height:1.2; word-break:keep-all; }
+    .stats-metrics dd { margin:4px 0 0; color:#f2d0a0; font-size:23px; line-height:1; font-weight:850; font-variant-numeric:tabular-nums; }
+    .stats-recent .stats-dist-title { margin-top:0; }
+    .stats-by-mode { border-top:1px solid #675038; }
+    .stats-section { border-bottom:1px solid #675038; }
+    .stats-section summary { display:flex; align-items:center; gap:8px; min-height:39px; padding:5px 7px; cursor:pointer; list-style:none; font-size:13px; }
+    .stats-section summary::-webkit-details-marker { display:none; }
+    .stats-section summary:hover { background:#34271b; }
+    .stats-section summary span { margin-left:auto; color:var(--muted); }
+    .stats-section summary::after { content:"+"; color:#cfab77; }
+    .stats-section[open] summary::after { content:"−"; }
+    .stats-section-body { padding:5px 7px 12px; }
     .stats-tiles { display:flex; gap:10px; flex-wrap:wrap; }
     .stats-tiles .db-stat-card { flex:1; min-width:104px; padding:12px 10px; }
     .stats-empty { color:var(--muted); font-size:14px; }
@@ -178,9 +193,6 @@
     .stat-dist-bar { background:var(--green); color:#fff; font-size:12px; font-weight:800; padding:2px 8px; border-radius:6px; min-width:26px; text-align:right; }
     .stat-dist-bar.zero { background:var(--panel2); color:var(--muted); }
     /* ── 통계 차트 (인라인 SVG + anime.js) ─────── */
-    .stats-overview { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
-    .stats-overview-tiles { flex:1; min-width:220px; display:flex; gap:10px; flex-wrap:wrap; }
-    .stats-chart-title { font-size:13px; color:var(--muted); font-weight:800; margin:14px 0 6px; }
     .stats-mode-row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
     .stats-mode-row .stats-tiles { flex:1; min-width:200px; }
     .chart-donut { position:relative; flex-shrink:0; }
@@ -188,12 +200,6 @@
     .chart-donut-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; pointer-events:none; }
     .chart-donut-value { font-size:19px; font-weight:900; color:#ffd98a; line-height:1; }
     .chart-donut-sub { font-size:10px; color:var(--muted); font-weight:800; letter-spacing:.03em; }
-    .chart-split-track { display:flex; height:14px; border-radius:999px; overflow:hidden; background:var(--panel2); border:1px solid var(--border); }
-    .chart-split-seg { height:100%; }
-    .chart-legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:12px; color:var(--muted); font-weight:700; }
-    .chart-legend-item { display:inline-flex; align-items:center; gap:5px; }
-    .chart-legend-item i { width:9px; height:9px; border-radius:3px; display:inline-block; }
-    .chart-legend-item strong { color:var(--text); }
     .chart-act { display:flex; gap:4px; align-items:flex-end; height:78px; }
     .chart-act-col { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; height:100%; }
     .chart-act-bar { width:100%; max-width:22px; background:linear-gradient(180deg,#ffd98a,#c9a86a); border-radius:4px 4px 2px 2px; min-height:3px; }
@@ -213,8 +219,6 @@
     .card-stat-meter-track { display:flex; height:10px; border-radius:999px; overflow:hidden; background:#241f1a; border:1px solid var(--border); }
     .card-stat-meter-seg { height:100%; }
     .card-stat-meter-caption { font-size:11px; color:var(--muted); font-weight:700; margin-top:5px; text-align:center; }
-    .record-head h2 { margin:0; font-size:20px; }
-    .record-note { color:var(--muted); font-size:14px; margin:4px 0 0; }
     .record-success { color:#bdf0c8; font-weight:900; }
     .record-fail { color:#ffb8b2; font-weight:900; }
     .small-btn { height:34px; padding:0 12px; font-size:14px; }
@@ -287,154 +291,244 @@
     .answer-reveal .answer-info-card:nth-child(1){animation-delay:.38s} .answer-reveal .answer-info-card:nth-child(2){animation-delay:.45s} .answer-reveal .answer-info-card:nth-child(3){animation-delay:.52s} .answer-reveal .answer-info-card:nth-child(4){animation-delay:.59s} .answer-reveal .answer-info-card:nth-child(5){animation-delay:.66s}
     .answer-reveal .answer-img-area img { animation:answer-img-in .48s cubic-bezier(.34,1.56,.64,1) .5s both; }
 
-    /* 연출 끄기는 미디어 쿼리가 아니라 :root의 .reduce-motion 클래스로 건다.
-       OS의 '동작 줄이기'를 기본값으로 따르되, 사이트의 토글로 사용자가 직접
-       덮어쓸 수 있어야 하기 때문 (미디어 쿼리는 JS로 뒤집을 수 없다).
-       판정별 규칙(.reveal-row td.hit 등)이 특이도가 더 높아서 같은 선택자를
-       모두 나열해줘야 실제로 먹는다. */
-    .reduce-motion .reveal-row td, .reduce-motion .reveal-row td.hit, .reduce-motion .reveal-row td.miss, .reduce-motion .reveal-row td.moved,
-    .reduce-motion .db-slot.flip-in, .reduce-motion .db-slot.flip-in.judged-green,
-    .reduce-motion .db-slot.flip-in.judged-yellow, .reduce-motion .db-slot.flip-in.judged-red,
-    .reduce-motion .answer-reveal, .reduce-motion .answer-reveal .answer-info-card,
-    .reduce-motion .answer-reveal .answer-img-area img { animation:none; }
-
     /* ── 홈 화면 ─────────────────────────────────── */
     /* 바깥 그룹은 카드가 아니라 제목과 여백만 담당하고, 실제 선택 대상만 카드로 남긴다. */
-    .home-modes { display:flex; flex-direction:column; gap:30px; margin-bottom:30px; }
-    .latest-identity-status { margin:-2px 0 18px; border:1px solid color-mix(in srgb,var(--button) 42%,var(--border)); border-left:4px solid var(--button); border-radius:12px; background:linear-gradient(100deg,color-mix(in srgb,var(--button) 10%,var(--panel)),rgba(31,31,31,.72)); box-shadow:0 10px 26px rgba(0,0,0,.16); overflow:hidden; }
-    .latest-content-row { display:grid; grid-template-columns:8px 110px minmax(0,1fr) auto; align-items:center; gap:14px; padding:11px 16px; cursor:pointer; transition:background .15s,box-shadow .15s; }
+    #homeScreen { --home-frame:#6f563c; --home-rule:#44372b; --home-plate:#211a15; --home-brass:#e4c38a; --home-ink:#171411; --enk:#52eba2; }
+    #homeScreen h1 { background:none; -webkit-text-fill-color:currentColor; color:var(--home-brass); }
+    #homeScreen .top-actions > * { border-radius:3px; }
+    .home-modes { display:grid; gap:17px; margin:0 0 22px; }
+    .latest-identity-status { margin:0 0 18px; border:1px solid var(--home-frame); border-radius:3px; background:var(--home-plate); overflow:hidden; }
+    .latest-content-row { display:grid; grid-template-columns:8px 96px minmax(0,1fr) auto auto; align-items:center; gap:10px; padding:7px 12px; cursor:pointer; transition:background .15s,box-shadow .15s; }
     .latest-content-row + .latest-content-row { border-top:1px solid color-mix(in srgb,var(--button) 22%,var(--border)); }
-    .latest-content-row::before { content:""; width:8px; height:8px; border-radius:50%; background:#ffd98a; box-shadow:0 0 12px rgba(255,217,138,.58); }
-    .latest-content-row.ego::before { background:#c8a7ff; box-shadow:0 0 12px rgba(200,167,255,.58); }
+    .latest-content-row::before { content:""; width:6px; height:6px; background:var(--home-brass); }
+    .latest-content-row.ego::before { background:#bd9acb; }
+    .latest-content-row::after { content:""; width:5px; height:5px; border:solid var(--home-brass); border-width:1px 1px 0 0; transform:rotate(45deg); }
     .latest-content-row:hover { background:color-mix(in srgb,var(--button) 9%,transparent); }
     .latest-content-row:focus-visible { outline:none; background:color-mix(in srgb,var(--button) 12%,transparent); box-shadow:inset 0 0 0 2px #ffd98a; }
     .latest-identity-label { flex:0 0 auto; color:var(--muted); font-size:12px; font-weight:900; letter-spacing:.08em; }
     .latest-identity-name { min-width:0; color:var(--text); font-size:15px; font-weight:900; line-height:1.4; white-space:normal; }
     .latest-identity-meta { margin-left:auto; flex:0 0 auto; color:#ffd98a; font-size:12px; font-weight:800; white-space:nowrap; }
-    .home-mode-group { --group-accent:#d2ad5d; position:relative; padding:0; border:0; background:none; overflow:visible; }
-    .home-mode-group.training { --group-accent:#b35b55; }
-    .home-mode-group.exams { --group-accent:#8c72b8; }
-    .home-mode-group-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:0 2px 14px; padding-left:12px; border-left:3px solid var(--group-accent); }
-    .home-mode-kicker { color:var(--group-accent); font-size:11px; line-height:1; font-weight:900; letter-spacing:.14em; }
-    .home-mode-title { margin-top:6px; font-size:19px; font-weight:900; }
-    .home-mode-summary { max-width:420px; color:var(--muted); font-size:13px; line-height:1.45; text-align:right; }
-    .home-mode-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+    .home-mode-group { min-width:0; }
+    .home-mode-group-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 8px; }
+    .home-mode-title { margin:0; color:var(--home-brass); font-size:16px; font-weight:850; }
+    .home-mode-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
     .home-mode-group.exams .home-mode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    @media (max-width:900px) { .home-mode-grid,.home-mode-group.exams .home-mode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    .home-mode-group.identification .home-mode-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
     @media (max-width:640px) {
-      .latest-content-row { grid-template-columns:8px minmax(0,1fr); gap:6px 10px; padding:11px 13px; }
-      .latest-identity-label,.latest-identity-name,.latest-identity-meta { grid-column:2; }
-      .latest-identity-name { white-space:normal; }
-      .latest-identity-meta { margin-left:0; }
-      .home-mode-group { padding:0; }
-      .home-mode-group-head { display:block; }
-      .home-mode-summary { margin-top:7px; max-width:none; text-align:left; }
+      .latest-content-row { grid-template-columns:6px auto minmax(0,1fr) 8px; gap:7px; padding:6px 9px; min-height:34px; }
+      .latest-identity-label { font-size:11px; letter-spacing:0; }
+      .latest-identity-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+      .latest-identity-meta { display:none; }
       .home-mode-grid,.home-mode-group.exams .home-mode-grid { grid-template-columns:1fr; }
     }
-    .mode-card { position:relative; background:var(--panel); border:2px solid var(--border); border-radius:18px; padding:24px; cursor:pointer; transition:transform .15s, border-color .15s, box-shadow .15s; box-shadow:0 8px 24px rgba(0,0,0,.28); display:flex; flex-direction:column; }
-    .mode-card:hover { transform:translateY(-3px); border-color:var(--button); box-shadow:0 14px 36px rgba(0,0,0,.4); }
-    .home-mode-group.daily .mode-card { --directive-accent:#35ff9a; overflow:hidden; border-color:color-mix(in srgb,var(--directive-accent) 28%,var(--border)); background:linear-gradient(145deg,color-mix(in srgb,var(--directive-accent) 7%,var(--panel)),var(--panel) 58%); }
-    .home-mode-group.daily .mode-card::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--directive-accent); box-shadow:0 0 14px color-mix(in srgb,var(--directive-accent) 55%,transparent); }
-    .home-mode-group.daily .mode-card.directive-ego { --directive-accent:#ef7167; }
-    .home-mode-group.daily .mode-card.directive-gift { --directive-accent:#d8b768; }
-    .home-mode-group.daily .mode-card:hover { border-color:var(--directive-accent); box-shadow:0 14px 36px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--directive-accent) 28%,transparent); }
-    .home-mode-group.daily .mode-card-title { color:color-mix(in srgb,var(--directive-accent) 78%,#fff); }
-    .home-mode-group.daily .mode-card-cta { color:var(--directive-accent); border-color:color-mix(in srgb,var(--directive-accent) 50%,transparent); }
-    .mode-card-title { font-size:20px; font-weight:900; margin-bottom:10px; }
-    .mode-card-status { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
-    .mode-card-status .mode-card-badge { margin-bottom:0; }
-    .mode-card-badge { display:inline-flex; align-items:center; padding:4px 12px; border-radius:999px; font-size:14px; font-weight:800; margin-bottom:8px; border:1px solid transparent; }
-    .mode-card-badge.grade-image-badge { min-width:62px; justify-content:center; padding:0 3px; border-color:transparent; background:transparent; }
+    .mode-card {
+      display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; width:100%;
+      min-height:44px; height:auto; padding:8px 11px; color:var(--text); text-align:left; text-decoration:none;
+      white-space:normal; border:1px solid #73563b; border-radius:4px;
+      background:linear-gradient(#392c21,#231b15); box-shadow:inset 0 1px #ad82513d,0 2px #0b0806;
+    }
+    .mode-card:hover:not(:disabled) { border-color:var(--home-brass); background:#483321; }
+    .mode-card:active:not(:disabled) { transform:translateY(1px); box-shadow:inset 0 2px 5px #090705; }
+    .mode-card:focus-visible,.activity-column:focus-visible,.activity-rules summary:focus-visible,.record-tools summary:focus-visible { outline:2px solid var(--home-brass); outline-offset:2px; }
+    .mode-card-title { font-size:15px; font-weight:850; line-height:1.25; }
+    .mode-card-arrow {
+      display:grid; place-items:center; width:26px; height:23px; border-left:1px solid #8d693e;
+      color:var(--home-brass); font-size:19px; line-height:1;
+    }
+    .daily .home-mode-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .daily .mode-card {
+      position:relative; isolation:isolate; grid-template-rows:1fr auto; gap:4px 7px; overflow:hidden;
+      min-height:clamp(165px,18vw,214px); padding:8px 12px 9px; border:1px solid var(--directive-edge); border-top:3px double var(--directive-edge);
+      border-radius:5px 14px 5px 5px; box-shadow:inset 0 0 0 2px #15100b,0 3px 0 #080706;
+      background:radial-gradient(ellipse at 50% 38%,var(--directive-plate),#201813 85%);
+    }
+    .daily .mode-card:hover:not(:disabled) { border-color:#ffdf9d; background:radial-gradient(ellipse at 50% 38%,var(--directive-plate),#3b2818 85%); }
+    .directive-identity { --directive-edge:#c5a577; --directive-plate:#453824; }
+    .directive-ego { --directive-edge:#d98e72; --directive-plate:#552a25; }
+    .directive-gift { --directive-edge:#9fbf9b; --directive-plate:#304433; }
+    .directive-art {
+      position:absolute; z-index:-2; inset:1px; overflow:hidden; border-radius:inherit; pointer-events:none;
+    }
+    .directive-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 39%; }
+    .directive-ego .directive-art img { scale:1.14; }
+    .directive-gift .directive-art img { object-fit:contain; padding:13px 42px 34px 13px; }
+    .daily .mode-card::before {
+      content:""; position:absolute; z-index:-1; inset:1px; border-radius:inherit; pointer-events:none;
+      background:linear-gradient(180deg,#09070566,transparent 24%,transparent 55%,#0b0907e8 86%,#0c0a08);
+    }
+    .daily .mode-card-title { grid-area:2 / 1; color:#fff1d5; font-size:18px; text-shadow:0 1px 3px #000; }
+    .directive-start {
+      grid-area:2 / 2; min-width:52px; padding:3px 6px; text-align:center; border:1px solid var(--directive-edge);
+      border-radius:3px; color:#fff0d5; background:linear-gradient(#473223,#281d15); font-size:12px; font-weight:850; white-space:nowrap;
+    }
+    .daily .mode-card:hover:not(:disabled) .directive-start { background:#654627; }
+    .directive-status { grid-area:1 / 1; justify-self:start; align-self:start; color:#f6dfbc; font-size:11px; font-weight:800; }
+    .directive-status:not(:empty) { padding:2px 4px; border-radius:3px; background:#130d09d9; }
+    .directive-status.is-failed { color:#ffad9d; }
+    .directive-status .grade-emblem { width:47px; height:25px; }
     .grade-emblem { display:block; width:64px; height:44px; object-fit:contain; }
-    .grade-emblem-card { width:58px; height:40px; }
-    .directive-meter { position:relative; height:20px; margin-top:3px; overflow:hidden; border:1px solid color-mix(in srgb,var(--directive-accent,#35ff9a) 30%,transparent); border-radius:6px; background:color-mix(in srgb,var(--directive-accent,#35ff9a) 5%,#111); box-shadow:inset 0 1px 5px rgba(0,0,0,.55); }
-    .directive-meter-fill { position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,color-mix(in srgb,var(--directive-accent,#35ff9a) 54%,#111),var(--directive-accent,#35ff9a) 74%,color-mix(in srgb,var(--directive-accent,#35ff9a) 72%,#fff)); box-shadow:0 0 12px color-mix(in srgb,var(--directive-accent,#35ff9a) 48%,transparent); transition:width .65s cubic-bezier(.2,.75,.25,1),opacity .25s; }
-    .directive-meter.is-projected .directive-meter-fill { opacity:.66; }
-    .directive-meter-label { position:absolute; z-index:1; inset:0; display:flex; align-items:center; justify-content:center; color:#e6fff1; font-size:11px; line-height:1; font-weight:950; font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #07110c; }
-    .badge-none { background:var(--panel2); color:var(--muted); border-color:var(--border); }
-    .badge-success { background:color-mix(in srgb, var(--green) 25%, var(--panel2)); color:#bdf0c8; border-color:color-mix(in srgb, var(--green) 50%, transparent); }
-    .badge-fail { background:color-mix(in srgb, var(--red) 25%, var(--panel2)); color:#ffb8b2; border-color:color-mix(in srgb, var(--red) 50%, transparent); }
-    .mode-card-no { font-size:14px; color:#ffd98a; font-weight:700; margin-bottom:6px; }
-    .mode-card-desc { color:var(--muted); font-size:14px; line-height:1.5; flex:1; }
-    .mode-card-cta { align-self:flex-start; display:inline-flex; align-items:center; margin-top:16px; padding:0 0 3px; border-bottom:1px solid color-mix(in srgb,var(--button) 52%,transparent); color:#ffd98a; font-size:13px; font-weight:850; transition:color .15s,border-color .15s,transform .15s; }
-    .mode-card:hover .mode-card-cta { color:#fff0c9; border-color:currentColor; transform:translateX(3px); }
-    .mode-card.mode-card-disabled .mode-card-cta { color:var(--muted); border-color:var(--border); }
-    .visual-mode-link { text-decoration:none; color:var(--text); }
-    .visual-mode-link:focus-visible { outline:2px solid var(--button); outline-offset:4px; }
-    .visual-mode-link small { font-size:12px; color:var(--muted); }
-    .home-records-table { min-width:640px; }
-    .copy-btn { height:30px; padding:0 10px; font-size:14px; background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:8px; cursor:pointer; }
-    .copy-btn:hover { border-color:var(--button); color:#ffd98a; }
-    .rec-tab-wrap { display:flex; gap:10px 18px; margin-bottom:16px; flex-wrap:wrap; align-items:flex-end; }
-    .rec-tab-group { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-    .rec-tab-group-label { width:100%; color:var(--muted); font-size:10px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; }
-    .rec-tab { height:34px; padding:0 16px; border-radius:999px; border:1px solid var(--border); background:var(--panel2); color:var(--muted); font:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:background .15s,color .15s,border-color .15s; }
-    .rec-tab.active { background:var(--button); color:var(--buttonText); border-color:var(--button); }
-    .rec-tab.directive-tab { border-color:rgba(53,255,154,.28); }
-    .rec-tab.directive-tab.active { background:#35ff9a; border-color:#35ff9a; color:#07140e; box-shadow:0 0 18px rgba(53,255,154,.18); }
-    .record-performance { display:inline-flex; align-items:center; gap:8px; min-width:128px; }
-    .record-performance .grade-emblem { width:54px; height:37px; }
-    .record-performance-enk { color:#72ffb1; font-weight:900; white-space:nowrap; }
-    .record-mode { display:inline-flex; align-items:center; gap:8px; min-width:max-content; }
-    .record-mode-dot { width:8px; height:8px; flex:0 0 auto; border-radius:2px; background:var(--mode-accent); box-shadow:0 0 9px color-mix(in srgb,var(--mode-accent) 48%,transparent); }
-    .record-mode.identity { --mode-accent:#35ff9a; }
-    .record-mode.ego { --mode-accent:#ef7167; }
-    .record-mode.gift { --mode-accent:#d8b768; }
-    .record-mode-detail { color:var(--text); font-size:13px; font-weight:850; white-space:nowrap; }
-    @media (max-width:760px) { .rec-tab-wrap{display:grid;grid-template-columns:1fr}.rec-tab-group{width:100%} }
-    .mode-card-new-badge { position:absolute; top:14px; right:14px; display:inline-flex; align-items:center; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:900; letter-spacing:.03em; background:linear-gradient(90deg,#ff7a59,#ffb84d); color:#2a1400; box-shadow:0 2px 10px rgba(255,140,60,.45); }
-    /* 데이터가 아직 채워지지 않은 퀴즈 모드(EGO/EGO 기프트)는 "준비 중"으로 비활성 표시 */
-    .mode-card.mode-card-disabled { cursor:not-allowed; opacity:.55; }
-    .mode-card.mode-card-disabled:hover { transform:none; border-color:var(--border); box-shadow:0 8px 24px rgba(0,0,0,.28); }
-    .daily-activity { --enk:#35ff9a; --enk-deep:#087a53; --enk-dim:#163d32; display:grid; grid-template-columns:minmax(220px,.62fr) minmax(420px,1.38fr); gap:24px; align-items:center; border-color:color-mix(in srgb,var(--enk) 28%,var(--border)); background:radial-gradient(circle at 82% 38%,rgba(53,255,154,.075),transparent 38%),var(--panel); }
-    .daily-activity-copy { min-width:0; }
-    .daily-activity-kicker { color:var(--enk); font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; margin-bottom:7px; text-shadow:0 0 12px rgba(53,255,154,.35); }
-    .daily-activity-title { font-size:22px; font-weight:950; margin-bottom:6px; }
-    .daily-activity-desc { color:var(--muted); font-size:14px; line-height:1.55; }
-    .daily-activity-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:14px; }
-    .daily-activity-stat { min-width:0; min-height:66px; display:flex; flex-direction:column; justify-content:center; padding:10px 12px; border-radius:11px; border:1px solid color-mix(in srgb,var(--enk) 18%,var(--border)); background:linear-gradient(135deg,rgba(53,255,154,.06),var(--panel2)); }
-    .daily-activity-stat strong { display:block; color:var(--enk); font-size:18px; line-height:1.1; font-variant-numeric:tabular-nums; text-shadow:0 0 12px rgba(53,255,154,.28); }
-    .daily-activity-stat span { margin-top:5px; color:var(--muted); font-size:12px; line-height:1.25; font-weight:800; }
-    .daily-activity-stat.today-grade-stat { position:relative; padding-right:72px; overflow:hidden; }
-    .daily-grade-mark { position:absolute; top:50%; right:8px; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; width:58px; min-height:40px; color:#9d9488; font-size:11px; font-weight:900; }
-    .daily-grade-mark span { margin:0; }
-    .daily-grade-mark .grade-emblem { width:58px; height:40px; }
-    .activity-board { --wave-size:420px; --wave-top:-390px; --wave-offset:-210px; min-width:0; overflow-x:auto; padding:4px 2px 8px; scrollbar-color:var(--enk-deep) transparent; }
-    .activity-chart { --chart-height:288px; --tank-height:209px; --grade-height:56px; min-width:430px; display:grid; grid-template-columns:30px 1fr; gap:10px; }
-    .activity-axis { height:var(--chart-height); display:flex; flex-direction:column; justify-content:space-between; padding:var(--grade-height) 0 23px; color:#76bda0; font-size:10px; font-weight:900; text-align:right; }
-    .activity-grid { height:var(--chart-height); display:grid; grid-template-columns:repeat(7,minmax(42px,1fr)); gap:10px; align-items:stretch; background:linear-gradient(to bottom,transparent 55px,rgba(53,255,154,.09) 55px 56px,transparent 56px 160px,rgba(53,255,154,.09) 160px 161px,transparent 161px 264px,rgba(53,255,154,.28) 264px 265px,transparent 265px); }
-    .activity-column { min-width:0; display:grid; grid-template-rows:var(--grade-height) var(--tank-height) 23px; align-items:end; text-align:center; }
-    .activity-value { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; color:#72ffb1; font-weight:950; line-height:1; opacity:1; text-shadow:0 0 12px rgba(53,255,154,.55); }
-    .activity-value .grade-emblem { width:44px; height:30px; margin-bottom:-1px; }
-    .activity-value-number { min-height:19px; font-size:18px; }
-    .activity-grade-none { height:30px; display:flex; align-items:center; color:#657f75; font-size:9px; font-weight:850; text-shadow:none; }
-    .activity-cell { position:relative; align-self:stretch; overflow:hidden; border:1px solid rgba(91,211,151,.25); border-bottom:0; border-radius:10px 10px 3px 3px; background:linear-gradient(90deg,#18241f,#111a16); box-shadow:inset 0 0 14px rgba(0,0,0,.5); }
-    .activity-cell::before { content:""; position:absolute; z-index:3; inset:0 auto 0 5px; width:2px; background:linear-gradient(transparent 12%,rgba(255,255,255,.22) 35%,transparent 78%); pointer-events:none; }
-    .activity-liquid { position:absolute; inset:auto 0 0; height:var(--fill); min-height:0; background:linear-gradient(90deg,#079d62 0%,#35ff9a 48%,#0ab873 100%); box-shadow:0 -2px 15px rgba(53,255,154,.82),inset 5px 0 8px rgba(255,255,255,.16); transition:filter .35s; animation:enk-fill .85s cubic-bezier(.2,.75,.25,1) both; animation-delay:var(--delay); }
-    .activity-wave-window { position:absolute; z-index:2; top:-18px; left:0; right:0; height:40px; overflow:hidden; pointer-events:none; }
-    .activity-wave { position:absolute; top:var(--wave-top); left:50%; width:var(--wave-size); height:var(--wave-size); margin-left:var(--wave-offset); border-radius:48% 49% 47% 50%; transform-origin:50% 50%; transition:border-radius .7s ease; background:#17231e; animation:enk-wave-spin 5s linear infinite; }
-    .activity-wave.wave-two { --wave-size:360px; --wave-top:-330px; --wave-offset:-180px; border-radius:47% 49% 48% 46%; background:rgba(17,49,36,.58); animation-duration:7.5s; animation-direction:reverse; }
-    .activity-bubbles { position:absolute; z-index:1; inset:8px 4px 0; opacity:.72; background:radial-gradient(circle at 20% 86%,rgba(214,255,235,.9) 0 2px,transparent 3px),radial-gradient(circle at 72% 72%,rgba(214,255,235,.7) 0 1.5px,transparent 2.5px),radial-gradient(circle at 48% 96%,rgba(214,255,235,.75) 0 1px,transparent 2px); background-size:29px 38px,37px 51px,23px 43px; animation:enk-bubbles 3.2s linear infinite; }
-    .activity-board.is-agitated .activity-liquid { filter:brightness(1.2) saturate(1.18); }
-    .activity-board.is-agitated .activity-wave { transition-duration:.16s; }
-    .activity-board.is-agitated .activity-wave.wave-one { border-radius:27% 49% 29% 46%; animation-duration:2.5s; }
-    .activity-board.is-agitated .activity-wave.wave-two { border-radius:47% 28% 49% 27%; animation-duration:3.4s; }
-    .activity-board.is-agitated .activity-bubbles { animation-duration:.62s; opacity:1; }
-    .activity-board.is-settling .activity-liquid { transition-duration:.82s; filter:brightness(1.08) saturate(1.08); }
-    .activity-board.is-settling .activity-wave { transition-duration:.8s; }
-    .activity-board.is-settling .activity-wave.wave-one { border-radius:43% 47% 41% 48%; animation-duration:1.8s; }
-    .activity-board.is-settling .activity-wave.wave-two { border-radius:46% 41% 47% 42%; animation-duration:2.4s; }
-    .activity-board.is-settling .activity-bubbles { animation-duration:1.55s; opacity:.84; }
-    .activity-column.today .activity-cell { border-color:var(--enk); box-shadow:0 0 0 1px var(--enk),0 0 16px rgba(53,255,154,.32),inset 0 0 9px rgba(0,0,0,.42); }
-    .activity-date { color:#657f75; font-size:10px; font-weight:850; white-space:nowrap; align-self:center; }
-    .activity-column.today .activity-date { color:var(--enk); }
-    .activity-legend { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:10px; color:#76bda0; font-size:11px; font-weight:800; }
-    .activity-legend-swatch { width:28px; height:7px; border-radius:999px; background:linear-gradient(90deg,#0bac6d,#35ff9a); box-shadow:0 0 10px rgba(53,255,154,.45); }
-    @keyframes enk-fill { from { height:0; } to { height:var(--fill); } }
-    @keyframes enk-wave-spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
-    @keyframes enk-bubbles { from { transform:translateY(20px); } to { transform:translateY(-46px); } }
-    @media (max-width:700px) { .daily-activity{grid-template-columns:1fr}.activity-board{margin:0 -4px} }
+    .directive-meter {
+      position:absolute; right:11px; bottom:40px; display:grid; justify-items:center; gap:3px; min-width:50px;
+    }
+    .directive-meter .activity-vial { width:27px; height:79px; border-top-width:4px; border-bottom-width:4px; border-radius:5px 5px 7px 7px; }
+    .directive-meter .activity-fill { animation:none; transition:height .55s cubic-bezier(.2,.75,.25,1); }
+    .directive-meter .activity-fill[hidden] { display:none; }
+    .directive-meter.is-projected .activity-fill { opacity:.62; }
+    .directive-meter-label {
+      padding:1px 3px; border-radius:2px; background:#0d1410e5; color:#d9f9e5; font-size:11px;
+      font-variant-numeric:tabular-nums; white-space:nowrap;
+    }
+    .home-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .record-log { border-top:1px solid var(--home-frame); margin:20px 0 8px; padding-top:10px; }
+    .record-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+    .record-head h2 { margin:0; color:var(--home-brass); font-size:19px; }
+    .record-head-actions { display:flex; align-items:center; gap:6px; }
+    .record-filter { position:relative; display:flex; align-items:center; }
+    .record-filter::after { content:""; position:absolute; right:10px; width:6px; height:6px; border:solid var(--home-brass); border-width:0 1px 1px 0; transform:translateY(-2px) rotate(45deg); pointer-events:none; }
+    .record-filter select,.record-log button {
+      width:auto; height:36px; min-width:0; appearance:none; padding:0 10px; border:1px solid #73563b; border-radius:4px;
+      background:linear-gradient(#382b20,#241b15); color:var(--text); font:inherit; font-size:13px; font-weight:750; color-scheme:dark;
+    }
+    .record-filter select { max-width:100%; padding:0 26px 0 9px; cursor:pointer; }
+    .record-filter select:hover,.record-log button:hover { border-color:var(--home-brass); }
+    .record-log #statsBtn { color:#ffe4b6; border-color:#a88654; }
+    .record-list { display:grid; margin:0; padding:0; list-style:none; border-block:1px solid var(--home-rule); }
+    .record-pagination { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:10px; }
+    .record-pagination[hidden] { display:none; }
+    .record-page-count { min-width:46px; color:var(--muted); text-align:center; font-size:12px; font-variant-numeric:tabular-nums; }
+    .record-entry { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 15px; padding:9px 10px; background:#211a15; }
+    .record-entry:nth-child(even) { background:#191511; }
+    .record-entry + .record-entry { border-top:1px solid #3e3125; }
+    .record-entry-main { min-width:0; flex:1 1 160px; }
+    .record-entry-name { display:block; overflow-wrap:anywhere; color:#f4e3c9; font-size:14px; line-height:1.4; }
+    .record-entry-meta,.record-entry-result { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; color:var(--muted); font-size:11px; }
+    .record-entry-meta { margin-top:3px; }
+    .record-entry-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+    .record-entry .copy-btn { height:28px; padding:0 7px; font-size:11px; }
+    .record-entry .rec-del-btn { display:none; color:#f3ad9d; }
+    .record-log:has(.record-tools[open]) .rec-del-btn { display:inline-block; }
+    .record-performance { display:inline-flex; align-items:center; gap:4px; }
+    .record-performance .grade-emblem { width:38px; height:23px; }
+    .record-performance-enk { color:#8effbc; font-weight:850; white-space:nowrap; }
+    .record-mode { display:inline-flex; align-items:center; gap:5px; }
+    .record-mode-dot { width:6px; height:6px; flex:0 0 auto; border-radius:1px; background:var(--mode-accent); }
+    .record-mode.identity { --mode-accent:#c5a577; }
+    .record-mode.ego { --mode-accent:#d98e72; }
+    .record-mode.gift { --mode-accent:#9fbf9b; }
+    .record-empty { margin:0; padding:13px 0; border-block:1px solid var(--home-rule); color:var(--muted); font-size:13px; }
+    .record-empty[hidden],.record-list[hidden] { display:none; }
+    .record-empty a { margin-left:6px; color:var(--home-brass); text-underline-offset:3px; }
+    .record-tools { margin-top:8px; color:var(--muted); font-size:12px; }
+    .record-tools summary { width:max-content; padding:5px 1px; cursor:pointer; }
+    .record-tool-actions { display:flex; flex-wrap:wrap; gap:5px; padding:6px 0; }
+    .record-tool-actions button { color:var(--home-brass); }
+    .record-tool-actions #clearRecordsBtn { color:#f3ad9d; }
+    @media (max-width:640px) {
+      .home-modes .home-mode-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+      .home-modes .home-mode-group.exams .home-mode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .home-modes .mode-card { padding:6px; gap:4px; }
+      .home-modes .mode-card-title { font-size:12px; word-break:keep-all; }
+      .home-modes .mode-card-arrow { width:15px; font-size:15px; }
+      .record-entry { padding:8px; }
+      .record-entry-main { flex-basis:100%; }
+    }
+    .daily-console { margin:0 0 14px; }
+    .daily-console .home-mode-group-head { margin-bottom:8px; }
+    .daily-console .home-mode-title { font-size:19px; }
+    .daily-challenge-no { color:var(--home-brass); font-size:13px; font-weight:750; font-variant-numeric:tabular-nums; }
+    .daily-activity {
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,.24fr);
+      grid-template-areas:"chart heading" "chart day" "details details"; align-items:center;
+      gap:0 19px; margin:0 0 25px; padding:12px 15px; border:1px solid #776042; border-radius:5px;
+      background:linear-gradient(135deg,#392c20,#201a14 36%,#171914 65%,#2b2219);
+      box-shadow:inset 0 1px #af8a5559,0 3px #0c0a08;
+    }
+    .activity-head { grid-area:heading; display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 10px; color:#c9bda8; font-size:12px; }
+    .activity-head h2 { margin:0; color:#f4dcae; font-size:18px; font-weight:850; }
+    .activity-head strong,.activity-score,.activity-totals dd { font-variant-numeric:tabular-nums; }
+    .activity-head strong { color:#fff0d2; }
+    .activity-grid { grid-area:chart; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; min-width:0; }
+    .activity-column {
+      display:grid; justify-items:center; grid-template-rows:109px 19px; gap:3px; min-width:0;
+      width:100%; height:auto; padding:0 1px; border:1px solid transparent; border-radius:3px;
+      background:transparent; color:#bfb49e; font-size:11px; font-variant-numeric:tabular-nums; line-height:1;
+    }
+    .activity-column:hover,.activity-column[aria-pressed="true"] { color:#ffe1a6; }
+    .activity-column[aria-pressed="true"] { border-bottom-color:#bda070; }
+    .activity-vial {
+      position:relative; display:block; align-self:stretch; width:83%; max-width:61px; overflow:hidden;
+      border:1px solid #627968; border-top:6px solid #8c7654; border-bottom:5px solid #5e513b;
+      border-radius:8px 8px 11px 11px; background:linear-gradient(90deg,#152a1d,#071610 38%,#1a3023);
+      box-shadow:inset 0 0 8px #050a06,0 0 0 1px #060604,0 2px 3px #000b;
+    }
+    .activity-column[aria-pressed="true"] .activity-vial { border-top-color:#c1a372; border-bottom-color:#917751; }
+    .activity-vial::after {
+      content:""; position:absolute; inset:0 0 0 0; pointer-events:none;
+      background:linear-gradient(90deg,transparent 7%,#d1f9d550 11%,transparent 19%,transparent 83%,#cbe9d52a 86%,transparent 93%),
+        repeating-linear-gradient(0deg,transparent 0 10px,#c7e5c332 10px 11px) 100% 0 / 10% 100% no-repeat;
+    }
+    .activity-fill {
+      position:absolute; inset:auto 0 0; height:var(--fill); transform-origin:bottom;
+      background:linear-gradient(90deg,#078347,#0ca658 20%,#38e288 49%,#0a9751 83%,#06733d);
+      box-shadow:0 -2px 8px #28ec8945,inset 0 -4px 8px #065333;
+      animation:activity-fill-in .65s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .activity-wave {
+      position:absolute; inset:-4px auto auto -53%; width:206%; height:12px; border-radius:46% 54% 22% 21%;
+      background:linear-gradient(#bcffd5,#3ce486 43%,#12af62 91%);
+      animation:activity-slosh 1.15s ease-in-out var(--wave-delay,0s) infinite alternate;
+    }
+    .activity-wave.back { inset:-5px auto auto -47%; background:#089b60; animation-direction:alternate-reverse; animation-duration:1.65s; }
+    @keyframes activity-fill-in { from { transform:scaleY(0); } }
+    @keyframes activity-slosh { from { transform:translateX(-14%) rotate(-10deg); } to { transform:translateX(14%) rotate(10deg); } }
+    .directive-meter .activity-wave { height:8px; }
+    .activity-date { align-self:center; white-space:nowrap; }
+    .activity-reading { grid-area:day; display:flex; align-items:center; gap:8px; color:#d8c4a6; font-size:12px; }
+    .activity-score { color:#8effbc; font-size:clamp(30px,4vw,48px); font-weight:850; line-height:1; text-shadow:0 0 10px #34e68442; }
+    .activity-grade { display:inline-flex; align-items:center; font-size:11px; line-height:1; }
+    .activity-grade .grade-emblem { width:55px; height:34px; }
+    .activity-rules { grid-area:details; color:var(--muted); min-width:0; margin-top:5px; border-top:1px solid var(--home-rule); }
+    .activity-rules summary { display:flex; align-items:center; justify-content:space-between; gap:7px; min-height:38px; padding:0 5px; color:var(--home-brass); cursor:pointer; font-size:13px; font-weight:750; list-style:none; }
+    .activity-rules summary::-webkit-details-marker { display:none; }
+    .activity-rules summary::after { content:""; width:6px; height:6px; margin:0 2px 3px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); }
+    .activity-rules[open] summary::after { margin-bottom:-3px; transform:rotate(225deg); }
+    .activity-rules summary:hover { background:#72512b22; }
+    .activity-rules-body { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; padding:5px 0; border-top:1px solid var(--home-rule); }
+    .activity-cuts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:0; text-align:center; }
+    .activity-cuts .grade-emblem { width:42px; height:24px; }
+    .activity-cuts dd { margin:0; font-size:11px; }
+    .activity-cuts .is-current { color:#fff4db; box-shadow:inset 0 -1px var(--home-brass); }
+    .activity-totals,.activity-outcomes { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0; padding:0; list-style:none; font-size:11px; }
+    .activity-totals[hidden],.activity-outcomes[hidden] { display:none; }
+    .activity-totals div,.activity-outcomes li { display:flex; gap:4px; }
+    .activity-totals dd { margin:0; color:var(--text); font-weight:750; }
+    .activity-outcome.success { color:var(--enk); }
+    .activity-outcome.fail { color:#e3a298; }
+    @media (max-width:640px) {
+      #homeScreen .top-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+      #homeScreen .top-actions .version-badge { position:absolute; top:2px; right:0; min-height:31px; font-size:12px; }
+      #homeScreen .top-actions button,#homeScreen .top-actions a { padding:0 4px; height:34px; font-size:12px; }
+      .daily .home-mode-grid { gap:5px; }
+      .daily .mode-card { min-height:clamp(134px,37vw,170px); grid-template-rows:1fr auto auto; padding:4px 5px 5px; gap:3px 1px; border-radius:5px 12px 5px 5px; }
+      .daily .mode-card-title { grid-area:2 / 1 / 3 / -1; font-size:clamp(11px,3.35vw,15px); white-space:nowrap; }
+      .directive-start { grid-area:3 / 2; min-width:35px; padding:2px 5px; font-size:10px; }
+      .directive-status .grade-emblem { width:32px; height:19px; }
+      .directive-meter { right:5px; bottom:47px; min-width:30px; gap:2px; }
+      .directive-meter .activity-vial { width:17px; height:45px; border-top-width:3px; border-bottom-width:3px; }
+      .directive-meter-label { font-size:10px; }
+      .directive-gift .directive-art img { padding:12px 21px 47px 2px; }
+      .daily-activity {
+        grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"heading day" "chart chart" "details details";
+        padding:8px 8px 4px; gap:3px 5px;
+      }
+      .activity-head { display:grid; align-self:center; gap:0; font-size:11px; }
+      .activity-head h2 { font-size:15px; }
+      .activity-reading { gap:5px; }
+      .activity-score { font-size:30px; }
+      .activity-grade .grade-emblem { width:39px; height:24px; }
+      .activity-column { grid-template-rows:82px 16px; font-size:10px; }
+      .activity-vial { border-top-width:5px; border-bottom-width:4px; }
+      .activity-rules summary { min-height:42px; }
+    }
 
     /* ── 스킬 퀴즈 화면 ─────────────────────────── */
     .sq-wrap { max-width:860px; margin:0 auto; }
@@ -570,7 +664,7 @@
     /* EGO 원본은 1:1 캔버스 안의 원형 일러스트이며, 일부 파일은 원 밖의 빈 영역을
        가장자리 픽셀로 채워 둬 정사각형 그대로 표시하면 세로로 뭉개진 띠가 보인다.
        EGO 퀴즈에서만 원형 캔버스로 잘라 실제 일러스트 영역만 노출한다. */
-    #egoQuizScreen .qz-image-row img { border-radius:50%; clip-path:circle(50% at 50% 50%); }
+    #egoQuizScreen .qz-image-row:not(.qz-result-image) img { border-radius:50%; clip-path:circle(50% at 50% 50%); }
     .qz-image-locked { display:inline-flex; align-items:center; justify-content:center; width:100%; max-width:420px; aspect-ratio:1; border-radius:16px; background:var(--panel2); border:1px dashed var(--border); font-size:72px; color:var(--muted); margin:0 auto; }
     /* qz-row-value 안에 들어가는 칩(죄악·키워드·자원·등급)들도 다른 화면(스킬 퀴즈
        등)과 공유하는 클래스라도 여기서만 크게 키운다. */
@@ -710,8 +804,6 @@
     }
     #gq-hint-panel .gq-hint-revealing { animation:gq-hint-highlight .65s ease-out; }
     #gq-hint-panel .gq-hint-revealing .quiz-hint-value { animation:gq-hint-value-in .4s ease-out; }
-    .reduce-motion #gq-hint-panel .gq-hint-revealing,
-    .reduce-motion #gq-hint-panel .gq-hint-revealing .quiz-hint-value { animation:none; }
     .gq-image-lock { display:block; margin-top:6px; font-size:11px; color:var(--muted); }
     :is(#gq-name-hint, #eq-name-hint):empty { display:none; }
     :is(#gq-effect-clue, #eq-effect-clue) .gq-clue-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
@@ -803,7 +895,6 @@
     .eq-guess-row.is-revealing { animation:wordle-row-arrive .28s ease-out both; perspective:600px; }
     .eq-guess-row.is-revealing .eq-judge-cell { animation:wordle-cell-judge .48s cubic-bezier(.2,.8,.2,1) both; transform-origin:center top; }
     .eq-guess-row.is-revealing .eq-judge-cell:nth-child(1){animation-delay:.04s}.eq-guess-row.is-revealing .eq-judge-cell:nth-child(2){animation-delay:.11s}.eq-guess-row.is-revealing .eq-judge-cell:nth-child(3){animation-delay:.18s}.eq-guess-row.is-revealing .eq-judge-cell:nth-child(4){animation-delay:.25s}.eq-guess-row.is-revealing .eq-judge-cell:nth-child(5){animation-delay:.32s}.eq-guess-row.is-revealing .eq-judge-cell:nth-child(6){animation-delay:.39s}
-    .reduce-motion .eq-wordle-shell.round-enter,.reduce-motion .eq-guess-row.is-revealing,.reduce-motion .eq-guess-row.is-revealing .eq-judge-cell { animation:none; }
     @media (max-width:640px) {
       .eq-daily-head{align-items:flex-start}.eq-attempt-pips{width:100%}.eq-attempt-pip{flex:1}
       .eq-entry-row{grid-template-columns:1fr}.eq-judge-grid{grid-template-columns:repeat(2,1fr)}
@@ -1043,7 +1134,13 @@
     /* ── 결과 카드 모달 ─────────────────────────── */
     .modal-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; }
     .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.78); backdrop-filter:blur(6px); }
-    .modal-box { position:relative; z-index:1; max-width:640px; width:100%; }
+    #cardModal {
+      width:min(720px,calc(100% - 24px)); max-width:none; max-height:none; padding:0;
+      overflow:visible; border:0; background:transparent; color:var(--text);
+    }
+    #cardModal::backdrop { background:#000c; backdrop-filter:blur(6px); }
+    .modal-box { display:grid; grid-template-rows:minmax(0,1fr) auto; width:100%; max-height:calc(100dvh - 24px); min-width:0; }
+    .result-card-scroll { min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#b08a5d #211710; }
     .result-card { background:#1a1714; border:1px solid var(--border); border-radius:20px; overflow:hidden; }
     .card-header { padding:22px 24px 18px; text-align:center; border-bottom:1px solid var(--border); }
     .card-title-text { font-size:22px; font-weight:900; background:linear-gradient(90deg,#e8c97a 0%,#c07858 40%,#9060c0 70%,#4090c8 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
@@ -1070,19 +1167,64 @@
     .card-result-success { color:#bdf0c8; }
     .card-result-fail { color:#ffb8b2; }
     .card-tries-text { font-size:15px; color:var(--muted); }
-    .card-grid { padding:16px 26px 20px; }
-    .card-grid-label { font-size:14px; color:var(--muted); font-weight:700; margin-bottom:10px; }
-    .card-grid-rows { display:flex; flex-direction:column; gap:5px; }
-    .card-grid-row { display:flex; gap:5px; align-items:center; }
-    .card-grid-field { font-size:13px; color:var(--muted); width:56px; flex-shrink:0; }
-    .card-grid-emojis { display:flex; gap:3px; }
-    .card-grid-emojis span { font-size:19px; line-height:1; }
+    .card-attempts { padding:15px 20px 18px; }
+    .card-attempts h3 { margin:0 0 10px; color:#eed4aa; font-size:15px; }
+    .card-attempt-legend { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 8px; color:var(--muted); font-size:12px; }
+    .identity-attempt-table { table-layout:fixed; width:100%; min-width:0; border-spacing:0; border-collapse:separate; }
+    .identity-attempt-table th,.identity-attempt-table td { padding:3px 2px; text-align:center; font-size:11px; border:0; vertical-align:middle; }
+    .identity-attempt-table th:first-child { width:26%; text-align:left; }
+    .identity-attempt-table th { color:var(--muted); white-space:nowrap; }
+    .identity-attempt-table tbody th { border-top:1px solid var(--border); white-space:normal; }
+    .identity-attempt-table tbody td { border-top:1px solid var(--border); }
+    .identity-attempt-name { margin-top:2px; color:var(--text); display:block; word-break:keep-all; overflow-wrap:anywhere; line-height:1.32; }
+    .result-card.is-spoiler-hidden .identity-attempt-name { display:none; }
+    .identity-attempt-mark { display:block; color:#c7beaf; background:#29251f; border:1px solid #514a40; border-radius:3px; font-size:13px; font-weight:850; line-height:1.55; }
+    .identity-attempt-mark.hit,.card-attempt-legend [data-judge="hit"] { color:#a0e3b4; }
+    .identity-attempt-mark.moved,.card-attempt-legend [data-judge="moved"] { color:#ffe09c; }
+    .identity-attempt-mark.miss,.card-attempt-legend [data-judge="miss"] { color:#f5b1a5; }
+    .identity-attempt-mark.hit { background:#223a2b; border-color:#406f4b; }
+    .identity-attempt-mark.moved { background:#473821; border-color:#896635; }
+    .identity-attempt-mark.miss { background:#442925; border-color:#754840; }
+    .result-answer { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border-bottom:1px solid var(--border); }
+    .result-answer-image { display:grid; place-items:center; min-height:175px; margin:0; padding:12px; background:#110f0e; }
+    .result-answer-image img { display:block; width:100%; height:auto; max-height:330px; object-fit:contain; }
+    .result-answer.gift .result-answer-image img { width:min(100%,192px); }
+    .result-answer-image:has(img) .result-art-placeholder { display:none; }
+    .result-art-placeholder { font-size:13px; color:var(--muted); }
+    .result-answer-info { min-width:0; align-self:center; padding:16px; }
+    .result-answer-info h2 { margin:0 0 9px; font-size:22px; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere; }
+    .result-answer-meta { display:flex; align-items:center; flex-wrap:wrap; gap:5px 8px; color:var(--muted); font-size:13px; }
+    .result-answer-meta .grade-emblem { width:54px; height:34px; }
+    .result-tries { margin:0; padding:0; list-style:none; }
+    .result-tries li { display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:8px; min-height:36px; padding:5px 0; border-top:1px solid var(--border); font-size:13px; }
+    .result-try-no { color:#cfad7c; font-size:11px; font-weight:850; font-variant-numeric:tabular-nums; }
+    .result-try-text { overflow-wrap:anywhere; }
+    .result-try-verdict { color:var(--muted); font-size:11px; }
+    .result-try-verdict.correct { color:#a0e3b4; }
+    .result-deck-lineup { padding:14px 20px 6px; }
+    .result-deck-lineup h3 { margin:0 0 10px; color:#eed4aa; font-size:15px; }
     .modal-actions { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
     .modal-actions button { flex:1; min-width:110px; height:46px; border-radius:12px; font-size:15px; font-weight:800; }
+    @media (max-width:520px) {
+      .card-header { padding:13px 10px 11px; }
+      .card-identity { min-height:215px; }
+      .card-identity-overlay,.card-info-row,.card-result-row,.card-attempts,.result-deck-lineup { padding-inline:10px; }
+      .card-identity-name { font-size:20px; }
+      .card-result-row { flex-wrap:wrap; gap:4px 8px; }
+      .card-result-label,.card-tries-text { font-size:13px; }
+      .identity-attempt-table th,.identity-attempt-table td { padding-inline:1px; font-size:10px; }
+      .identity-attempt-table th:first-child { width:22%; }
+      .result-answer { grid-template-columns:44% minmax(0,1fr); }
+      .result-answer-image { min-height:125px; padding:6px; }
+      .result-answer-info { padding:9px; }
+      .result-answer-info h2 { font-size:16px; }
+      .modal-actions { gap:5px; margin-top:7px; flex-wrap:nowrap; }
+      .modal-actions button { min-width:0; padding:0 4px; font-size:12px; border-radius:5px; }
+    }
 
     @media (max-width:1000px) { .filter-row{grid-template-columns:repeat(4,minmax(0,1fr))} }
     @media (max-width:800px) { body{padding:14px} .guess-row{grid-template-columns:1fr} .filter-row{grid-template-columns:repeat(2,minmax(0,1fr))} button{width:100%} .dropdown{position:static;margin-top:8px} .identity-option{grid-template-columns:minmax(0,1fr)} .identity-option .option-meta{grid-template-columns:100px 44px minmax(0,1fr);gap:4px;width:100%;margin-top:5px} .identity-option-keywords{flex-wrap:wrap;gap:4px} .identity-option-keywords .kw-chip{padding-left:6px;padding-right:6px} }
-    @media (max-width:640px) { header{padding-right:0} .top-actions{position:static;margin-top:12px;width:100%;display:grid;grid-template-columns:auto 1fr;justify-content:stretch} .top-actions .version-badge{grid-row:1}.top-actions .motion-toggle-btn{grid-row:1;width:100%}.top-actions .changelog-btn:not(.motion-toggle-btn),.top-actions .contact-btn{width:100%;min-width:0}.contact-btn{flex:initial}.sq-header .back-btn,.db-header .back-btn{width:auto} }
+    @media (max-width:640px) { header{padding-right:0} .top-actions{position:static;margin-top:12px;width:100%;display:grid;grid-template-columns:auto 1fr 1fr;justify-content:stretch} .top-actions .changelog-btn,.top-actions .contact-btn{width:100%;min-width:0}.contact-btn{flex:initial}.sq-header .back-btn,.db-header .back-btn{width:auto} }
   </style>
 </head>
 <body>
@@ -1091,121 +1233,151 @@
   <div id="homeScreen">
     <div class="wrap">
       <header>
+        <h1>림퀴즈</h1>
         <div class="top-actions">
           <span class="version-badge"></span>
-          <button class="changelog-btn motion-toggle-btn" type="button" title="연출 애니메이션을 켜거나 끕니다"></button>
-          <button class="changelog-btn" type="button">업데이트 기록 보기</button>
+          <button class="changelog-btn" type="button">업데이트 기록</button>
           <a class="contact-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfcpjEbCSsfHtbdQ80O_1E81G9XoUNBjvfNviAzJqvgjjjF4A/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">문의하기</a>
         </div>
-        <h1>림퀴즈</h1>
-        <div class="sub">림버스 컴퍼니 퀴즈 모음집. 인격·스킬·덱·EGO·기프트부터 인물·보스·패닉까지 원하는 모드를 골라 플레이하세요.</div>
       </header>
 
       <div class="latest-identity-status" id="latestIdentityStatus" aria-live="polite" title="각 항목을 누르면 최신 추가 소식을 볼 수 있습니다.">
-        <div class="latest-content-row identity" id="latestIdentityRow" role="button" tabindex="0" aria-label="최신 반영 인격 추가 소식 보기">
-          <span class="latest-identity-label">최신 반영 인격</span>
+        <div class="latest-content-row identity" id="latestIdentityRow" role="button" tabindex="0" aria-labelledby="latestIdentityLabel latestIdentityName">
+          <span class="latest-identity-label" id="latestIdentityLabel">최신 인격</span>
           <strong class="latest-identity-name" id="latestIdentityName">데이터 확인 중…</strong>
           <span class="latest-identity-meta" id="latestIdentityMeta"></span>
         </div>
-        <div class="latest-content-row ego" id="latestEgoRow" role="button" tabindex="0" aria-label="최신 반영 EGO 추가 소식 보기">
-          <span class="latest-identity-label">최신 반영 EGO</span>
+        <div class="latest-content-row ego" id="latestEgoRow" role="button" tabindex="0" aria-labelledby="latestEgoLabel latestEgoName">
+          <span class="latest-identity-label" id="latestEgoLabel">최신 EGO</span>
           <strong class="latest-identity-name" id="latestEgoName">데이터 확인 중…</strong>
           <span class="latest-identity-meta" id="latestEgoMeta"></span>
         </div>
       </div>
 
-      <section class="panel daily-activity" aria-labelledby="dailyActivityTitle">
-        <div class="daily-activity-copy">
-          <div class="daily-activity-kicker">ENKEPHALIN RECOVERY LOG</div>
-          <div class="daily-activity-title" id="dailyActivityTitle">일일 엔케팔린 획득량</div>
-          <div class="daily-activity-desc">최근 7일 동안 일일 지령에서 회수한 엔케팔린입니다.</div>
-          <div class="daily-activity-desc" id="dailyActivityGradeCuts"></div>
-          <div class="daily-activity-stats" id="dailyActivityStats"></div>
+      <section class="daily-console home-mode-group daily" aria-labelledby="homeDailyGroupTitle">
+        <div class="home-mode-group-head">
+          <h2 class="home-mode-title" id="homeDailyGroupTitle" tabindex="-1">오늘의 지령</h2>
+          <span class="daily-challenge-no" id="homeDailyNo"></span>
         </div>
-        <div class="activity-board">
-          <div class="activity-chart"><div class="activity-axis" id="dailyActivityAxis" aria-hidden="true"><span>50</span><span>25</span><span>0</span></div><div class="activity-grid" id="dailyActivityGrid" aria-label="최근 7일 일일 엔케팔린 획득량"></div></div>
+        <div class="home-mode-grid">
+          <button class="mode-card directive-identity" id="homeDailyCard" type="button">
+            <span class="directive-art" aria-hidden="true"></span>
+            <span class="mode-card-title">인격</span>
+            <span class="directive-status" id="homeDailyGrade"></span>
+            <span class="directive-start">시작</span>
+            <span class="directive-meter" id="homeDailyMeter">
+              <span class="activity-vial" aria-hidden="true"><span class="directive-meter-fill activity-fill" hidden><span class="activity-wave back"></span><span class="activity-wave"></span></span></span>
+              <span class="home-sr-only">엔케팔린 </span><span class="directive-meter-label">0 / 16</span>
+            </span>
+          </button>
+          <button class="mode-card directive-ego" id="homeEgoQuizCard" type="button" disabled>
+            <span class="directive-art" aria-hidden="true"></span>
+            <span class="mode-card-title">EGO</span>
+            <span class="directive-status" id="homeEgoGrade"></span>
+            <span class="directive-start">시작</span>
+            <span class="directive-meter" id="homeEgoMeter">
+              <span class="activity-vial" aria-hidden="true"><span class="directive-meter-fill activity-fill" hidden><span class="activity-wave back"></span><span class="activity-wave"></span></span></span>
+              <span class="home-sr-only">엔케팔린 </span><span class="directive-meter-label">0 / 16</span>
+            </span>
+          </button>
+          <button class="mode-card directive-gift" id="homeEgoGiftQuizCard" type="button" disabled>
+            <span class="directive-art" aria-hidden="true"></span>
+            <span class="mode-card-title">EGO 기프트</span>
+            <span class="directive-status" id="homeEgoGiftGrade"></span>
+            <span class="directive-start">시작</span>
+            <span class="directive-meter" id="homeEgoGiftMeter">
+              <span class="activity-vial" aria-hidden="true"><span class="directive-meter-fill activity-fill" hidden><span class="activity-wave back"></span><span class="activity-wave"></span></span></span>
+              <span class="home-sr-only">엔케팔린 </span><span class="directive-meter-label">0 / 16</span>
+            </span>
+          </button>
         </div>
+      </section>
+
+      <section class="daily-activity" aria-labelledby="dailyActivityTitle">
+        <div class="activity-head">
+          <h2 id="dailyActivityTitle">엔케팔린 회수</h2>
+          <span>7일 합계 <strong id="dailyActivityWeek">0</strong></span>
+        </div>
+        <div class="activity-grid" id="dailyActivityGrid" role="group" aria-label="최근 7일 날짜 선택"></div>
+        <div class="activity-reading" id="dailyActivityDay" aria-live="polite"></div>
+        <details class="activity-rules">
+          <summary>상세</summary>
+          <div class="activity-rules-body">
+            <dl class="activity-cuts" aria-label="종합 등급 기준" id="dailyActivityCuts"></dl>
+            <ul class="activity-outcomes" aria-label="선택한 날짜의 지령 결과" id="dailyActivityOutcomes" hidden></ul>
+            <dl class="activity-totals" id="dailyActivityTotals" hidden></dl>
+          </div>
+        </details>
       </section>
 
       <div class="home-modes">
-        <section class="home-mode-group daily" aria-labelledby="homeDailyGroupTitle">
-          <div class="home-mode-group-head"><div><div class="home-mode-kicker">TODAY'S DIRECTIVES</div><div class="home-mode-title" id="homeDailyGroupTitle">오늘의 지령</div></div><div class="home-mode-summary">매일 모두에게 같은 문제가 출제됩니다. 세 지령의 활동 기록을 남겨보세요.</div></div>
+        <section class="home-mode-group" aria-labelledby="homeTrainingGroupTitle">
+          <div class="home-mode-group-head"><h2 class="home-mode-title" id="homeTrainingGroupTitle">무작위 훈련</h2></div>
           <div class="home-mode-grid">
-            <div class="mode-card directive-identity" id="homeDailyCard">
-              <div class="mode-card-no" id="homeDailyNo"></div><div class="mode-card-title">오늘의 인격</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeDailyGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeDailyBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeDailyMeter" role="progressbar" aria-label="오늘의 인격 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="16"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 16</span></div><span class="mode-card-cta">지령 수행 →</span>
-            </div>
-            <div class="mode-card directive-ego" id="homeEgoQuizCard">
-              <div class="mode-card-no" id="homeEgoNo"></div><div class="mode-card-title">오늘의 EGO</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeEgoGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeEgoBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeEgoMeter" role="progressbar" aria-label="오늘의 EGO 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="16"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 16</span></div><span class="mode-card-cta">지령 수행 →</span>
-            </div>
-            <div class="mode-card directive-gift" id="homeEgoGiftQuizCard">
-              <span class="mode-card-new-badge">NEW</span><div class="mode-card-no" id="homeEgoGiftNo"></div><div class="mode-card-title">오늘의 EGO 기프트</div><div class="mode-card-status"><span class="mode-card-badge badge-none" id="homeEgoGiftGrade">등급 미산정</span><span class="mode-card-badge badge-none" id="homeEgoGiftBadge">엔케팔린 미획득</span></div><div class="directive-meter" id="homeEgoGiftMeter" role="progressbar" aria-label="오늘의 EGO 기프트 엔케팔린 획득량" aria-valuemin="0" aria-valuenow="0" aria-valuemax="16"><span class="directive-meter-fill"></span><span class="directive-meter-label">0 / 16</span></div><span class="mode-card-cta">지령 수행 →</span>
-            </div>
-          </div>
-        </section>
-        <section class="home-mode-group training" aria-labelledby="homeTrainingGroupTitle">
-          <div class="home-mode-group-head"><div><div class="home-mode-kicker">TRAINING ARCHIVE</div><div class="home-mode-title" id="homeTrainingGroupTitle">무작위 훈련</div></div><div class="home-mode-summary">날짜 제한 없이 새로운 대상을 연속으로 추측합니다.</div></div>
-          <div class="home-mode-grid">
-            <div class="mode-card" id="homeRandomCard"><div class="mode-card-title">인격 랜덤</div><div class="mode-card-desc">무작위 인격으로 횟수 제한 없이 플레이합니다</div><span class="mode-card-cta">훈련 시작 →</span></div>
-            <div class="mode-card" id="homeEgoRandomCard"><div class="mode-card-title">EGO 랜덤</div><div class="mode-card-desc">무작위 EGO를 6번 안에 맞히고 계속 도전합니다</div><span class="mode-card-cta">훈련 시작 →</span></div>
-            <div class="mode-card" id="homeEgoGiftRandomCard"><span class="mode-card-new-badge">NEW</span><div class="mode-card-title">기프트 랜덤</div><div class="mode-card-desc">무작위 EGO 기프트를 6번 안에 맞히고 계속 도전합니다</div><span class="mode-card-cta">훈련 시작 →</span></div>
+            <button class="mode-card" id="homeRandomCard" type="button"><span class="mode-card-title">인격</span><span class="mode-card-arrow" aria-hidden="true">›</span></button>
+            <button class="mode-card" id="homeEgoRandomCard" type="button" disabled><span class="mode-card-title">EGO</span><span class="mode-card-arrow" aria-hidden="true">›</span></button>
+            <button class="mode-card" id="homeEgoGiftRandomCard" type="button" disabled><span class="mode-card-title">EGO 기프트</span><span class="mode-card-arrow" aria-hidden="true">›</span></button>
           </div>
         </section>
         <section class="home-mode-group exams" aria-labelledby="homeExamGroupTitle">
-          <div class="home-mode-group-head"><div><div class="home-mode-kicker">TACTICAL EXAMS</div><div class="home-mode-title" id="homeExamGroupTitle">전술 시험</div></div><div class="home-mode-summary">세부 지식과 편성 감각을 시험하는 별도 규칙의 퀴즈입니다.</div></div>
+          <div class="home-mode-group-head"><h2 class="home-mode-title" id="homeExamGroupTitle">전술 시험</h2></div>
           <div class="home-mode-grid">
-            <div class="mode-card" id="homeSkillQuizCard"><div class="mode-card-title">스킬 퀴즈</div><div class="mode-card-desc">3개 스킬의 죄악속성·공격유형·스킬명을 모두 맞혀라</div><span class="mode-card-cta">시험 시작 →</span></div>
-            <div class="mode-card" id="homeDeckBuilderCard"><div class="mode-card-title">덱 퀴즈</div><div class="mode-card-desc">추천덱의 빈 슬롯에 인격을 드래그해서 채워보세요</div><span class="mode-card-cta">시험 시작 →</span></div>
+            <button class="mode-card" id="homeSkillQuizCard" type="button"><span class="mode-card-title">스킬 퀴즈</span><span class="mode-card-arrow" aria-hidden="true">›</span></button>
+            <button class="mode-card" id="homeDeckBuilderCard" type="button"><span class="mode-card-title">덱 퀴즈</span><span class="mode-card-arrow" aria-hidden="true">›</span></button>
+          </div>
+        </section>
+        <section class="home-mode-group" aria-labelledby="homeVisualTitle">
+          <div class="home-mode-group-head"><h2 class="home-mode-title" id="homeVisualTitle">관리자 식별 교육</h2></div>
+          <div class="home-mode-grid">
+            <a class="mode-card" href="./visual-quiz.html?mode=character"><span class="mode-card-title">인물 퀴즈</span><span class="mode-card-arrow" aria-hidden="true">›</span></a>
+            <a class="mode-card" href="./visual-quiz.html?mode=boss"><span class="mode-card-title">보스 아이콘 퀴즈</span><span class="mode-card-arrow" aria-hidden="true">›</span></a>
+            <a class="mode-card" href="./visual-quiz.html?mode=panic"><span class="mode-card-title">패닉 유형 퀴즈</span><span class="mode-card-arrow" aria-hidden="true">›</span></a>
           </div>
         </section>
       </div>
-
-      <section class="home-mode-group exams identification" aria-labelledby="homeVisualTitle" style="margin-bottom:20px">
-        <div class="home-mode-group-head"><div><div class="home-mode-kicker">LCB · MANAGER TRAINING</div><div class="home-mode-title" id="homeVisualTitle">관리자 식별 교육</div></div><div class="home-mode-summary">관리자님, 기록 속 대상을 식별해 주십시오. 필요하다면 등장 위치를 열람할 수 있습니다.</div></div>
-        <div class="home-mode-grid">
-          <a class="mode-card visual-mode-link" href="./visual-quiz.html?mode=character"><div class="mode-card-title">인물 퀴즈</div><div class="mode-card-desc">초상화 속 인물의 이름을 맞혀보세요</div><span class="mode-card-cta">시험 시작 →</span></a>
-          <a class="mode-card visual-mode-link" href="./visual-quiz.html?mode=boss"><div class="mode-card-title">보스 아이콘 퀴즈</div><div class="mode-card-desc">문양을 보고 보스·환상체를 맞혀보세요</div><span class="mode-card-cta">시험 시작 →</span></a>
-          <a class="mode-card visual-mode-link" href="./visual-quiz.html?mode=panic"><div class="mode-card-title">패닉 유형 퀴즈 <small>고난도</small></div><div class="mode-card-desc">아이콘과 효과 힌트로 패닉 이름을 맞혀보세요</div><span class="mode-card-cta">시험 시작 →</span></a>
-        </div>
-      </section>
-      <section class="panel table-wrap">
+      <section class="record-log" aria-labelledby="homeRecordsTitle">
         <div class="record-head">
-          <div>
-            <h2>플레이 기록</h2>
-            <p class="record-note">결과는 이 브라우저의 localStorage에 저장됩니다.</p>
-          </div>
-          <div class="record-head-btns">
-            <button id="statsBtn" class="secondary small-btn">📊 통계</button>
-            <button id="exportRecordsBtn" class="secondary small-btn" title="기록을 JSON 파일로 저장합니다">⬇️ 백업</button>
-            <button id="importRecordsBtn" class="secondary small-btn" title="백업 파일에서 기록을 불러옵니다 (기존 기록에 병합)">⬆️ 복원</button>
-            <button id="clearRecordsBtn" class="secondary small-btn">기록 초기화</button>
-            <input type="file" id="importRecordsFile" accept=".json,application/json" style="display:none">
-          </div>
-        </div>
-        <div class="rec-tab-wrap" aria-label="플레이 기록 분류">
-          <div class="rec-tab-group">
-            <span class="rec-tab-group-label">Daily directives</span>
-            <button class="rec-tab directive-tab active" id="recTabDirectives">오늘의 지령</button>
-          </div>
-          <div class="rec-tab-group">
-            <span class="rec-tab-group-label">Training</span>
-            <button class="rec-tab" id="recTabAll">전체</button>
-            <button class="rec-tab" id="recTabRandom">인격 랜덤</button>
-            <button class="rec-tab" id="recTabDeck">덱</button>
-            <button class="rec-tab" id="recTabSkill">스킬</button>
-            <button class="rec-tab" id="recTabEgo">EGO 랜덤</button>
-            <button class="rec-tab" id="recTabEgoGift">기프트 랜덤</button>
-          </div>
-          <div class="rec-tab-group">
-            <span class="rec-tab-group-label">Identification</span>
-            <button class="rec-tab" id="recTabCharacter">인물</button>
-            <button class="rec-tab" id="recTabBoss">보스</button>
-            <button class="rec-tab" id="recTabPanic">패닉</button>
+          <h2 id="homeRecordsTitle">플레이 기록</h2>
+          <div class="record-head-actions">
+            <label class="record-filter"><span class="home-sr-only">기록 분류</span>
+              <select id="recordFilterSelect">
+                <option value="all">전체 모드</option>
+                <option value="directives">오늘의 지령</option>
+                <optgroup label="무작위 훈련">
+                  <option value="random">인격 랜덤</option>
+                  <option value="ego-random">EGO 랜덤</option>
+                  <option value="egogift-random">기프트 랜덤</option>
+                </optgroup>
+                <optgroup label="전술 시험">
+                  <option value="deck">덱 퀴즈</option>
+                  <option value="skill">스킬 퀴즈</option>
+                </optgroup>
+                <optgroup label="관리자 식별 교육">
+                  <option value="character">인물 퀴즈</option>
+                  <option value="boss">보스 퀴즈</option>
+                  <option value="panic">패닉 퀴즈</option>
+                </optgroup>
+              </select>
+            </label>
+            <button id="statsBtn" type="button">통계 보기</button>
           </div>
         </div>
-        <table class="home-records-table">
-          <thead><tr><th>모드</th><th>날짜</th><th>결과</th><th>성과</th><th>정답</th><th>관리</th></tr></thead>
-          <tbody id="homeResultRecords"></tbody>
-        </table>
+        <details class="record-tools">
+          <summary>기록 관리</summary>
+          <div class="record-tool-actions">
+            <button id="exportRecordsBtn" type="button" title="기록을 JSON 파일로 저장합니다">백업</button>
+            <button id="importRecordsBtn" type="button" title="백업 파일의 기록을 추가합니다">복원</button>
+            <button id="clearRecordsBtn" type="button">기록 초기화</button>
+            <input type="file" id="importRecordsFile" accept=".json,application/json" hidden>
+          </div>
+        </details>
+        <p id="homeRecordsEmpty" class="record-empty" hidden></p>
+        <ul id="homeResultRecords" class="record-list" aria-label="최근 플레이 기록" tabindex="-1" hidden></ul>
+        <nav class="record-pagination" id="homeRecordPagination" aria-label="플레이 기록 페이지" hidden>
+          <button id="homeRecordPrevious" type="button" aria-controls="homeResultRecords">‹ 이전</button>
+          <span id="homeRecordPageCount" class="record-page-count" role="status"></span>
+          <button id="homeRecordNext" type="button" aria-controls="homeResultRecords">다음 ›</button>
+        </nav>
       </section>
     </div>
   </div>
@@ -1216,7 +1388,6 @@
       <header>
         <div class="top-actions">
           <span class="version-badge"></span>
-          <button class="changelog-btn motion-toggle-btn" type="button" title="연출 애니메이션을 켜거나 끕니다"></button>
           <button class="changelog-btn" type="button">업데이트 기록 보기</button>
           <a class="contact-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfcpjEbCSsfHtbdQ80O_1E81G9XoUNBjvfNviAzJqvgjjjF4A/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">문의하기</a>
         </div>
@@ -1262,7 +1433,7 @@
               <div id="dropdown" class="dropdown" role="listbox"></div>
             </div>
             <button id="guessBtn">확인</button>
-            <button id="shareBtn" class="secondary" style="display:none;">📋 공유하기</button>
+            <button id="shareBtn" class="secondary" style="display:none;">결과 보기</button>
             <button id="restartBtn" class="secondary" style="display:none;">재시작</button>
           </div>
         </div>
@@ -1282,7 +1453,7 @@
           <span class="pill">취소선 테스트: 수감자와 키워드가 모두 빗나간 제출 인격</span>
         </div>
         <table>
-          <thead><tr><th>#</th><th>수감자</th><th>인격명</th><th>성급</th><th>소속1</th><th>소속2</th><th>소속3</th><th>키워드1</th><th>키워드2</th><th>키워드3</th></tr></thead>
+          <thead><tr><th>시도</th><th>수감자</th><th>인격명</th><th>성급</th><th>소속1</th><th>소속2</th><th>소속3</th><th>키워드1</th><th>키워드2</th><th>키워드3</th></tr></thead>
           <tbody id="history"></tbody>
         </table>
       </section>
@@ -1451,9 +1622,9 @@
   <div id="statsModal" style="display:none">
     <div class="modal-overlay">
       <div class="modal-backdrop" id="statsBackdrop"></div>
-      <div class="changelog-modal-box stats-modal-box">
+      <div class="changelog-modal-box stats-modal-box" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
         <div class="changelog-header">
-          <div class="changelog-title">📊 플레이 통계</div>
+          <div class="changelog-title" id="statsTitle">플레이 통계</div>
           <button class="changelog-close secondary" id="statsCloseBtn">닫기</button>
         </div>
         <div class="changelog-body" id="statsBody"></div>
@@ -1462,23 +1633,20 @@
   </div>
 
   <!-- ══ 결과 카드 모달 ═══════════════════════════════════════ -->
-  <div id="cardModal" style="display:none">
-    <div class="modal-overlay">
-      <div class="modal-backdrop" id="modalBackdrop"></div>
-      <div class="modal-box">
-        <div class="result-card" id="resultCard"></div>
-        <div class="modal-actions" id="modalActions">
-          <button id="saveCardBtn">이미지 저장</button>
-          <button id="copyCardBtn" class="secondary">클립보드 복사</button>
-          <button id="closeCardBtn" class="secondary">닫기</button>
-        </div>
+  <dialog id="cardModal" aria-label="퀴즈 결과">
+    <div class="modal-box">
+      <div class="result-card-scroll"><div class="result-card" id="resultCard"></div></div>
+      <div class="modal-actions" id="modalActions">
+        <button id="saveCardBtn" type="button">이미지 저장</button>
+        <button id="copyCardBtn" class="secondary" type="button">클립보드 복사</button>
+        <button id="closeCardBtn" class="secondary" type="button" autofocus>닫기</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script>
     // 버전은 여기 한 곳에서만 관리한다. 헤더의 .version-badge 두 곳은 아래에서 자동으로 채워진다.
-    const APP_VERSION = 'v0.17.6';
+    const APP_VERSION = 'v0.17.7';
     document.querySelectorAll('.version-badge').forEach(el => { el.textContent = APP_VERSION; });
     // ?debug 쿼리가 있을 때만 콘솔에 정답 등 디버그 정보를 출력한다 (일일 정답 유출 방지).
     const DEBUG = new URLSearchParams(location.search).has('debug');
@@ -1601,7 +1769,6 @@
     const egoGiftQuizScreen = document.getElementById('egoGiftQuizScreen');
     const cardModal = document.getElementById('cardModal');
     const resultCardEl = document.getElementById('resultCard');
-    const modalActionsEl = document.getElementById('modalActions');
     const guessInput = document.getElementById('guessInput');
     const dropdown = document.getElementById('dropdown');
     const guessBtn = document.getElementById('guessBtn');
@@ -1619,6 +1786,13 @@
     const messageEl = document.getElementById('message');
     const historyEl = document.getElementById('history');
     const homeResultRecordsEl = document.getElementById('homeResultRecords');
+    const recordFilterSelect = document.getElementById('recordFilterSelect');
+    const homeRecordPagination = document.getElementById('homeRecordPagination');
+    const homeRecordPrevious = document.getElementById('homeRecordPrevious');
+    const homeRecordNext = document.getElementById('homeRecordNext');
+    const homeRecordPageCount = document.getElementById('homeRecordPageCount');
+    const RECORD_PAGE_SIZE = 10;
+    let homeRecordPage = 1;
     const clearRecordsBtn = document.getElementById('clearRecordsBtn');
     const alreadyPlayedEl = document.getElementById('alreadyPlayed');
     const challengeInfoEl = document.getElementById('challengeInfo');
@@ -1628,8 +1802,6 @@
     const tabRandom = document.getElementById('tabRandom');
     const homeDailyCard = document.getElementById('homeDailyCard');
     const homeRandomCard = document.getElementById('homeRandomCard');
-    const homeDailyGrade = document.getElementById('homeDailyGrade');
-    const homeDailyBadge = document.getElementById('homeDailyBadge');
     const homeDailyNo = document.getElementById('homeDailyNo');
     const backToHomeBtn = document.getElementById('backToHomeBtn');
     const includeInputs = [
@@ -1740,6 +1912,7 @@
         success: won,
         ...(mode === 'daily' ? { balanceVersion:DIRECTIVE_BALANCE_VERSION } : {}),
         enkephalinEarned: mode === 'daily' ? enkephalinEarned('daily', guesses.length, won, true) : 0,
+        guessNames: guesses.map(guess => guess['인격명']),
         guesses: guesses.map(g => Object.fromEntries(FIELDS.map(f => [f, judgeCell(f, g, answer).cls])))
       };
       records.push(record);
@@ -1911,7 +2084,7 @@
     }
     function renderHistory(animate = true) {
       historyEl.innerHTML = guesses.map((g, i) => `
-        <tr class="${animate && i === guesses.length - 1 ? 'reveal-row' : ''}"><td>${i + 1}</td>${renderCell('수감자', g, answer)}${renderCell('인격명', g, answer)}${renderCell('성급', g, answer)}${renderCell('소속1', g, answer)}${renderCell('소속2', g, answer)}${renderCell('소속3', g, answer)}${renderCell('키워드1', g, answer)}${renderCell('키워드2', g, answer)}${renderCell('키워드3', g, answer)}</tr>
+        <tr class="${animate && i === guesses.length - 1 ? 'reveal-row' : ''}"><th scope="row">TRY ${i + 1}</th>${FIELDS.map(field => renderCell(field, g, answer)).join('')}</tr>
       `).join('');
       // 뒤집기는 .reveal-row CSS 키프레임이 전담한다. 판정별 성격(정답=튀어오름,
       // 오답=툭 떨어짐)도 td의 hit/miss 클래스를 CSS가 직접 선택해서 처리하므로
@@ -1929,76 +2102,176 @@
     }
 
     // ── 홈 화면 ─────────────────────────────────────────────
-    function updateDirectiveMeter(id, earned, allocation, projected = false) {
-      const meter = document.getElementById(id);
-      if (!meter) return;
-      const value = Math.max(0, Math.min(allocation, Number(earned) || 0));
-      const fill = meter.querySelector('.directive-meter-fill');
-      const label = meter.querySelector('.directive-meter-label');
-      if (fill) fill.style.width = `${value / allocation * 100}%`;
-      if (label) label.textContent = `${value} / ${allocation}`;
-      meter.classList.toggle('is-projected', projected);
-      meter.setAttribute('aria-valuemax', String(allocation));
-      meter.setAttribute('aria-valuenow', String(value));
-      meter.setAttribute('aria-valuetext', `${projected ? '예상 회수량' : '획득량'} ${value} / ${allocation}`);
-    }
-    function updateClueDirectiveScore(card, mode, result, spent) {
-      const gradeBadge = document.getElementById(`home${card}Grade`);
-      const badge = document.getElementById(`home${card}Badge`);
-      if (!gradeBadge || !badge) return;
+    function updateHomeDirectiveScore(card, mode, result, spent) {
       const balanced = !result || usesDirectiveBalance(result);
       const projected = !result && spent > 0;
       const cost = projected ? spent + 1 : spent;
       const earned = enkephalinEarned(mode, cost, projected || !!result?.success, balanced);
-      const status = result ? (result.success ? 'success' : 'fail') : 'none';
-      gradeBadge.className = `mode-card-badge badge-${status}`;
-      badge.className = `mode-card-badge badge-${status}`;
+      const allocation = balanced ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION[mode];
+      const value = Math.min(allocation, earned);
+      const meter = document.getElementById(`home${card}Meter`);
+      const fill = meter.querySelector('.directive-meter-fill');
+      fill.style.setProperty('--fill', `${value / allocation * 100}%`);
+      fill.hidden = value === 0;
+      meter.querySelector('.directive-meter-label').textContent = `${projected ? '예상 ' : ''}${value} / ${allocation}`;
+      meter.classList.toggle('is-projected', projected);
+      meter.closest('button').querySelector('.directive-start').textContent = result ? '결과' : projected ? '계속' : '시작';
+
+      const status = document.getElementById(`home${card}Grade`);
+      status.classList.toggle('is-failed', !!result && !result.success);
       if (result?.success) {
-        const grade = result.managerGrade || managerGradeFor(cost, true, mode, balanced);
-        gradeBadge.innerHTML = managerGradeImageHTML(grade, 'grade-emblem-card');
-        gradeBadge.classList.add('grade-image-badge');
+        status.innerHTML = managerGradeImageHTML(result.managerGrade || managerGradeFor(cost, true, mode, balanced));
       } else {
-        gradeBadge.textContent = result ? '등급 미획득' : '등급 미산정';
+        status.textContent = result ? '실패' : projected ? '진행 중' : '';
       }
-      badge.textContent = result || projected ? `엔케팔린 ${earned} 획득${projected ? ' 예정' : ''}` : '엔케팔린 미획득';
-      updateDirectiveMeter(`home${card}Meter`, earned, balanced ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION[mode], projected);
     }
     function updateHomeDailyStatus() {
-      const no = getDailyChallengeNo();
-      homeDailyNo.textContent = `오늘의 인격 #${no}`;
+      homeDailyNo.textContent = `#${getDailyChallengeNo()}`;
       const saved = loadDailyResult();
-      if (!saved) {
-        homeDailyGrade.textContent = '등급 미산정';
-        homeDailyGrade.className = 'mode-card-badge badge-none';
-        homeDailyBadge.textContent = '엔케팔린 미획득';
-        homeDailyBadge.className = 'mode-card-badge badge-none';
-        updateDirectiveMeter('homeDailyMeter', 0, DIRECTIVE_REWARDS.ALEPH);
-      } else if (saved.won) {
-        const attempts = Number(saved.attempts) || saved.guesses?.length || 1;
-        const balanced = usesDirectiveBalance(saved);
-        const grade = managerGradeFor(attempts, true, 'daily', balanced);
-        const earned = enkephalinEarned('daily', attempts, true, balanced);
-        homeDailyGrade.innerHTML = managerGradeImageHTML(grade, 'grade-emblem-card');
-        homeDailyGrade.className = 'mode-card-badge badge-success grade-image-badge';
-        homeDailyBadge.textContent = `엔케팔린 ${earned} 획득`;
-        homeDailyBadge.className = 'mode-card-badge badge-success';
-        updateDirectiveMeter('homeDailyMeter', earned, balanced ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION.daily);
-      } else {
-        homeDailyGrade.textContent = '등급 미획득';
-        homeDailyGrade.className = 'mode-card-badge badge-fail';
-        homeDailyBadge.textContent = '엔케팔린 0 획득';
-        homeDailyBadge.className = 'mode-card-badge badge-fail';
-        updateDirectiveMeter('homeDailyMeter', 0, usesDirectiveBalance(saved) ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION.daily);
-      }
+      const result = saved && { ...saved, success: saved.won };
+      const attempts = Number(saved?.attempts) || saved?.guesses?.length || 1;
+      updateHomeDirectiveScore('Daily', 'daily', result, saved ? attempts : 0);
     }
 
-    let recordFilter = 'directives';
+    const homeDirectiveArtCards = [
+      { mode:'daily', id:'homeDailyCard', catalog:() => DATA, saved:loadDailyResult },
+      { mode:'ego', id:'homeEgoQuizCard', catalog:() => EGO_LIST, saved:eqLoadDailyState },
+      { mode:'egogift', id:'homeEgoGiftQuizCard', catalog:() => EGO_GIFTS, saved:gqLoadDailyState },
+    ].map(card => ({ ...card, surface:document.querySelector(`#${card.id} .directive-art`),
+      pool:[], recent:new Set(), seen:[], failed:new Set(), pinned:'', locked:false, current:'', next:null }));
+    let homeDirectiveArtDate = '';
+    let homeDirectiveInView = false;
+    let homeDirectiveCycle = 0;
+    const homeDirectivePhaseTimers = [];
+    const DIRECTIVE_SLIDE_MS = 600;
+    const DIRECTIVE_STAGGER_MS = 300;
+    const DIRECTIVE_REST_MS = 600;
+
+    function refreshHomeDirectiveArtwork(records = loadResultRecordsV2()) {
+      const date = todayKey();
+      homeDirectiveArtDate = date;
+      homeDirectiveArtCards.forEach(card => {
+        const catalog = card.catalog();
+        const identity = card.mode === 'daily';
+        const imageOf = row => identity ? (row?.['이미지(각성)'] || row?.['이미지(일반)']) : row?.['아이콘'];
+        const today = getDailyAnswer(catalog);
+        const record = records.findLast(item => item?.success && item.date === date && item.mode === card.mode && (identity || item.daily === true));
+        const saved = card.saved();
+        const savedWon = identity ? saved?.won : saved?.done && saved.success;
+        const savedIdentity = identity && savedWon ? saved.guesses?.at(-1)?.row : undefined;
+        const solvedId = identity ? record?.answer?.ID ?? savedIdentity?.ID : record?.egoId ?? record?.giftId ?? (savedWon ? saved.answerId : undefined);
+        const solvedName = record?.answerName ?? record?.answer?.['인격명'] ?? (savedWon ? saved.answerName : undefined);
+        const solvedMatches = solvedName ? catalog.filter(row => (identity ? row['인격명'] : card.mode === 'ego' ? eqAnswerText(row) : row['이름']) === solvedName) : [];
+        const solvedRow = catalog.find(row => solvedId != null && String(row.ID) === String(solvedId)) ||
+          (solvedMatches.length === 1 ? solvedMatches[0] : null);
+        const savedImage = identity ? imageOf(record?.answer || savedIdentity) : record?.img;
+        card.locked = !!(record || savedWon);
+        card.pinned = card.locked ? imageOf(solvedRow) || (typeof savedImage === 'string' && savedImage.startsWith('./images/') ? savedImage : '') : '';
+
+        const savedAnswer = catalog.find(row => identity ? !!saved?.answerName && row['인격명'] === saved.answerName :
+          saved?.answerId != null && String(row.ID) === String(saved.answerId));
+        const excludedIds = new Set([today, savedAnswer].filter(Boolean).map(row => String(row.ID)));
+        const excludedImages = new Set([imageOf(today), imageOf(savedAnswer)]);
+        const eligible = catalog.filter(row => !excludedIds.has(String(row.ID)) && imageOf(row) && !excludedImages.has(imageOf(row)));
+        const awakened = identity ? eligible.filter(row => row['성급'] === '★★★' && row['이미지(각성)']) : [];
+        const pool = awakened.length ? awakened : eligible;
+        card.pool = card.locked ? [] : [...new Set(pool.map(imageOf))];
+        card.recent = new Set(identity ? [...pool].sort((a, b) => {
+          const aLatest = LATEST_IDENTITY_IDS.includes(String(a.ID));
+          const bLatest = LATEST_IDENTITY_IDS.includes(String(b.ID));
+          return Number(bLatest) - Number(aLatest) || String(b['출시일'] || '').localeCompare(String(a['출시일'] || ''));
+        }).slice(0, 12).map(imageOf) : []);
+
+        const stillAllowed = source => card.locked ? source === card.pinned : card.pool.includes(source);
+        if (card.next && !stillAllowed(card.next.source)) card.next = null;
+        if (card.current && !stillAllowed(card.current)) {
+          card.current = '';
+          card.surface.replaceChildren();
+        }
+      });
+      syncHomeDirectiveRotation();
+    }
+
+    function homeDirectiveArtworkVisible() {
+      return homeDirectiveInView && !document.hidden && homeScreen.style.display !== 'none';
+    }
+
+    function prepareHomeDirectiveImage(card) {
+      if (card.next) return;
+      const options = card.pool.filter(source => source !== card.current && !card.failed.has(source));
+      const fresh = options.filter(source => !card.seen.includes(source));
+      const available = fresh.length ? fresh : options;
+      const recent = available.filter(source => card.recent.has(source));
+      const choices = recent.length && Math.random() < .5 ? recent : available;
+      const source = card.locked ? card.pinned : choices[Math.floor(Math.random() * choices.length)];
+      if (!source || source === card.current || card.failed.has(source)) return;
+      const image = new Image();
+      image.alt = '';
+      image.decoding = 'async';
+      const next = { source, image, ready:false };
+      card.next = next;
+      image.src = source;
+      image.decode().then(() => {
+        if (card.next !== next) return;
+        next.ready = true;
+        if ((!card.current || card.locked) && homeDirectiveArtworkVisible() && homeDirectiveArtDate === todayKey()) showHomeDirectiveImage(card, false);
+      }, () => {
+        if (card.next !== next) return;
+        card.failed.add(source);
+        card.next = null;
+      });
+    }
+
+    function showHomeDirectiveImage(card, slide) {
+      if (card.next?.ready) {
+        const { source, image } = card.next;
+        const previous = card.surface.lastElementChild;
+        card.next = null;
+        card.current = source;
+        card.seen = [...card.seen.slice(-3), source];
+        card.surface.replaceChildren(image);
+        if (slide && previous && image.animate) {
+          card.surface.prepend(previous);
+          const timing = { duration:DIRECTIVE_SLIDE_MS, easing:'cubic-bezier(0.77, 0, 0.175, 1)', fill:'both' };
+          previous.animate([{ transform:'translateX(0)' }, { transform:'translateX(-100%)' }], timing);
+          const entrance = image.animate([{ transform:'translateX(100%)' }, { transform:'translateX(0)' }], timing);
+          entrance.finished.then(() => { previous.remove(); entrance.cancel(); }, () => previous.remove());
+        }
+      }
+      prepareHomeDirectiveImage(card);
+    }
+
+    function syncHomeDirectiveRotation() {
+      if (!homeDirectiveArtworkVisible() || homeDirectiveArtCards.every(card => card.locked || card.pool.length < 2)) {
+        clearInterval(homeDirectiveCycle);
+        homeDirectiveCycle = 0;
+        homeDirectivePhaseTimers.forEach(clearTimeout);
+      }
+      if (!homeDirectiveArtworkVisible()) return;
+      homeDirectiveArtCards.forEach(card => {
+        if (!card.current || card.locked) showHomeDirectiveImage(card, false);
+        else prepareHomeDirectiveImage(card);
+      });
+      if (homeDirectiveCycle || !homeDirectiveArtCards.some(card => card.pool.length > 1)) return;
+      homeDirectiveCycle = setInterval(() => {
+        if (homeDirectiveArtDate !== todayKey()) {
+          updateHomeDailyStatus(); updateEqCardState(); updateGqCardState(); renderRecordsHome();
+          return;
+        }
+        homeDirectiveArtCards.forEach((card, index) => {
+          homeDirectivePhaseTimers[index] = setTimeout(() => {
+            if (homeDirectiveArtworkVisible() && !card.locked && homeDirectiveArtDate === todayKey()) showHomeDirectiveImage(card, true);
+          }, index * DIRECTIVE_STAGGER_MS);
+        });
+      }, DIRECTIVE_SLIDE_MS + (homeDirectiveArtCards.length - 1) * DIRECTIVE_STAGGER_MS + DIRECTIVE_REST_MS);
+    }
+
     const VISUAL_MODE_LABELS = { character: '인물 퀴즈', boss: '보스 퀴즈', panic: '패닉 퀴즈' };
 
     function isDirectiveRecord(record) {
       return record?.mode === 'daily' || (record?.daily === true && (record.mode === 'ego' || record.mode === 'egogift'));
     }
-    function recordMatchesFilter(record, filter = recordFilter) {
+    function recordMatchesFilter(record, filter = recordFilterSelect.value) {
       if (filter === 'all') return true;
       if (filter === 'directives') return isDirectiveRecord(record);
       if (filter === 'ego-random') return record.mode === 'ego' && record.daily !== true;
@@ -2061,111 +2334,134 @@
     }
     function renderDailyActivityHome() {
       const grid = document.getElementById('dailyActivityGrid');
-      const stats = document.getElementById('dailyActivityStats');
-      if (!grid || !stats) return;
       const activity = dailyActivityByDate(loadResultRecordsV2());
       const streak = dailyActivityStreak(activity);
-      const today = new Date(); today.setHours(0,0,0,0);
-      const todayEntry = activity.get(localDateKey(today)) || {};
-      const todayCount = Number(!!todayEntry.identity) + Number(!!todayEntry.ego) + Number(!!todayEntry.gift);
-      const todayEnkephalin = dailyActivityEarned(todayEntry);
-      const last7Start = new Date(today); last7Start.setDate(today.getDate() - 6);
-      const weeklyScores = [...activity].filter(([key]) => key >= localDateKey(last7Start) && key <= localDateKey(today))
-        .map(([, entry]) => dailyActivityEarned(entry));
-      const last7Enkephalin = weeklyScores.reduce((sum, earned) => sum + earned, 0);
-      const totalEnkephalin = [...activity.values()].reduce((sum, entry) => sum + dailyActivityEarned(entry), 0);
-      const chartMax = Math.ceil(Math.max(50, ...weeklyScores) / 10) * 10;
-      document.getElementById('dailyActivityAxis').innerHTML = `<span>${chartMax}</span><span>${chartMax / 2}</span><span>0</span>`;
-      const cuts = todayEntry.balanced === false ? LEGACY_DAILY_TOTAL_GRADE_MINIMUMS : DAILY_TOTAL_GRADE_MINIMUMS;
-      document.getElementById('dailyActivityGradeCuts').textContent = `오늘의 종합 등급 기준 · ${Object.entries(cuts).map(([grade, min]) => `${grade} ${min}+`).join(' · ')}`;
-      const todayGrade = dailyEnkephalinGrade(todayEnkephalin, todayEntry.balanced);
-      const todayGradeMark = todayGrade === '미획득' ? '<span>미획득</span>' : managerGradeImageHTML(todayGrade);
-      stats.innerHTML = `<div class="daily-activity-stat today-grade-stat"><strong>${todayEnkephalin}</strong><span>오늘 획득 엔케팔린</span><div class="daily-grade-mark" title="오늘의 종합 등급: ${escapeHtml(todayGrade)}">${todayGradeMark}</div></div><div class="daily-activity-stat"><strong>${last7Enkephalin}</strong><span>7일 획득 엔케팔린</span></div><div class="daily-activity-stat"><strong>${totalEnkephalin}</strong><span>총합 획득 엔케팔린</span></div><div class="daily-activity-stat"><strong>${todayCount}/3</strong><span>오늘 참여</span></div><div class="daily-activity-stat"><strong>${streak.current}일</strong><span>연속 참여</span></div><div class="daily-activity-stat"><strong>${streak.max}일</strong><span>최고 연속</span></div>`;
-      const cells = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(today); d.setDate(today.getDate() - i);
-        const key = localDateKey(d), entry = activity.get(key) || {};
-        const count = Number(!!entry.identity) + Number(!!entry.ego) + Number(!!entry.gift);
-        const details = [entry.identity ? `인격 ${entry.identityWin ? '성공' : '실패'}` : '', entry.ego ? `EGO ${entry.egoWin ? '성공' : '실패'}` : '', entry.gift ? `기프트 ${entry.giftWin ? '성공' : '실패'}` : ''].filter(Boolean);
-        const earned = dailyActivityEarned(entry);
-        const grade = dailyEnkephalinGrade(earned, entry.balanced);
-        const detail = details.length ? `${details.join(' · ')} · 엔케팔린 ${earned} 획득 · 종합 등급 ${grade}` : '미참여 · 종합 등급 미획득';
-        const fill = Math.min(100, earned / chartMax * 100);
-        const gradeMark = grade === '미획득' ? '<span class="activity-grade-none">미획득</span>' : managerGradeImageHTML(grade);
-        cells.push(`<span class="activity-column${i === 0 ? ' today' : ''}" title="${escapeHtml(`${key} · ${detail}`)}" aria-label="${escapeHtml(`${key} ${detail}`)}"><span class="activity-value" aria-hidden="true">${gradeMark}<strong class="activity-value-number">${earned || ''}</strong></span><span class="activity-cell"><span class="activity-liquid" style="--fill:${fill}%;--delay:${(6-i)*70}ms"><i class="activity-wave-window" aria-hidden="true"><i class="activity-wave wave-one"></i><i class="activity-wave wave-two"></i></i><i class="activity-bubbles" aria-hidden="true"></i></span></span><span class="activity-date" aria-hidden="true">${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}</span></span>`);
-      }
-      grid.innerHTML = cells.join('');
+      const today = new Date();
+      const days = Array.from({ length:7 }, (_, index) => {
+        const date = new Date(today);
+        date.setDate(today.getDate() - (6 - index));
+        const key = localDateKey(date);
+        const entry = activity.get(key);
+        const earned = dailyActivityEarned(entry || {});
+        return {
+          key, entry, earned, isToday:index === 6,
+          label:`${date.getMonth() + 1}.${String(date.getDate()).padStart(2, '0')}`,
+          grade:dailyEnkephalinGrade(earned, entry?.balanced),
+        };
+      });
+      const chartMax = Math.max(ENKEPHALIN_ALLOCATION.daily + ENKEPHALIN_ALLOCATION.ego + ENKEPHALIN_ALLOCATION.egogift, ...days.map(day => day.earned));
+      const weekTotal = days.reduce((sum, day) => sum + day.earned, 0);
+      const total = [...activity.values()].reduce((sum, entry) => sum + dailyActivityEarned(entry), 0);
+      document.getElementById('dailyActivityWeek').textContent = weekTotal;
+      const totals = document.getElementById('dailyActivityTotals');
+      totals.hidden = activity.size === 0;
+      totals.innerHTML = `
+        <div><dt>누적 회수</dt><dd>${total.toLocaleString('ko-KR')}</dd></div>
+        <div><dt>연속 참여</dt><dd>${streak.current}일</dd></div>
+        <div><dt>최고 연속</dt><dd>${streak.max}일</dd></div>`;
+
+      const previous = grid.querySelector('[aria-pressed="true"]:not(.is-today)')?.dataset.date;
+      const selected = days.find(day => day.key === previous) || days.at(-1);
+      grid.innerHTML = days.map((day, index) => {
+        const gradeLabel = day.entry ? `엔케팔린 ${day.earned}, 종합 등급 ${day.grade}` : '미참여';
+        const dayLabel = day.isToday ? `오늘 ${day.key}` : day.key;
+        return `<button type="button" class="activity-column${day.isToday ? ' is-today' : ''}"
+          data-date="${day.key}" aria-pressed="false" aria-controls="dailyActivityDay"
+          aria-label="${dayLabel}, ${gradeLabel}" title="${dayLabel} · ${day.entry ? `${day.earned} ENK` : '미참여'}">
+          <span class="activity-vial" aria-hidden="true">
+            ${day.earned ? `<span class="activity-fill" style="--fill:${day.earned / chartMax * 100}%;--wave-delay:${index * -.47}s"><span class="activity-wave back"></span><span class="activity-wave"></span></span>` : ''}
+          </span>
+          <span class="activity-date" aria-hidden="true">${day.isToday ? '오늘' : day.label}</span>
+        </button>`;
+      }).join('');
+
+      const columns = [...grid.querySelectorAll('.activity-column')];
+      const selectDay = day => {
+        columns.forEach(column => column.setAttribute('aria-pressed', String(column.dataset.date === day.key)));
+        renderDailyActivityDay(day);
+      };
+      columns.forEach((column, index) => column.addEventListener('click', () => selectDay(days[index])));
+      selectDay(selected);
     }
 
-    // 스크롤하는 동안 저장조의 수면과 기포가 잠시 크게 출렁인다.
-    let activityScrollY = window.scrollY;
-    let activityScrollFrame = 0;
-    let activitySettleTimer = 0;
-    let activityRestTimer = 0;
-    window.addEventListener('scroll', () => {
-      if (activityScrollFrame) return;
-      activityScrollFrame = requestAnimationFrame(() => {
-        const nextY = window.scrollY;
-        const delta = nextY - activityScrollY;
-        activityScrollY = nextY;
-        activityScrollFrame = 0;
-        if (Math.abs(delta) < 2) return;
-        const board = document.querySelector('.activity-board');
-        if (!board) return;
-        clearTimeout(activitySettleTimer);
-        clearTimeout(activityRestTimer);
-        board.classList.remove('is-settling');
-        board.classList.add('is-agitated');
-        activitySettleTimer = setTimeout(() => {
-          board.classList.remove('is-agitated');
-          board.classList.add('is-settling');
-          activityRestTimer = setTimeout(() => board.classList.remove('is-settling'), 900);
-        }, 220);
-      });
-    }, { passive:true });
+    function renderDailyActivityDay({ key, entry, earned, isToday, label, grade }) {
+      const modes = [['identity', '인격'], ['ego', 'EGO'], ['gift', '기프트']];
+      const outcomes = document.getElementById('dailyActivityOutcomes');
+      outcomes.hidden = !entry;
+      outcomes.innerHTML = entry ? modes.map(([mode, name]) => {
+        const state = !entry?.[mode] ? 'none' : entry[`${mode}Win`] ? 'success' : 'fail';
+        const status = { none:['–', '미참여'], success:['✓', '성공'], fail:['×', '실패'] }[state];
+        return `<li>${name}<span class="activity-outcome ${state}" aria-hidden="true">${status[0]}</span>
+          <span class="home-sr-only">${status[1]}</span></li>`;
+      }).join('') : '';
+      const gradeMark = !entry ? '미참여' : managerGradeImageHTML(grade);
+      document.getElementById('dailyActivityDay').innerHTML = `
+        <time datetime="${key}">${isToday ? '오늘' : label}</time>
+        <strong class="activity-score"><span class="home-sr-only">엔케팔린 </span>${earned}</strong>
+        <span class="activity-grade"><span class="home-sr-only">종합 등급 </span>${gradeMark}</span>`;
 
-    function renderRecordsHome() {
+      const cuts = entry?.balanced === false ? LEGACY_DAILY_TOTAL_GRADE_MINIMUMS : DAILY_TOTAL_GRADE_MINIMUMS;
+      document.getElementById('dailyActivityCuts').innerHTML = Object.entries(cuts).map(([rank, min]) =>
+        `<div${rank === grade ? ' class="is-current"' : ''}><dt>${managerGradeImageHTML(rank)}</dt><dd>${min}+</dd></div>`
+      ).join('');
+    }
+
+    function renderRecordsHome(refreshActivity = true) {
       const records = loadResultRecordsV2();
-      renderDailyActivityHome();
-      const filtered = records.filter(r => recordMatchesFilter(r));
-      if (!filtered.length) {
-        homeResultRecordsEl.innerHTML = '<tr><td colspan="6" class="empty" style="text-align:center;padding:20px">아직 저장된 플레이 기록이 없습니다.</td></tr>';
-        return;
+      if (refreshActivity) {
+        renderDailyActivityHome();
+        refreshHomeDirectiveArtwork(records);
       }
-      homeResultRecordsEl.innerHTML = [...filtered].reverse().map((r, i) => {
-        const idx = records.indexOf(filtered[filtered.length - 1 - i]);
-        // 모드별 표시 (인격 두들 daily/random, 덱 퀴즈 deck, 스킬 퀴즈 skill, EGO 퀴즈 ego, EGO 기프트 퀴즈 egogift)
+      const filtered = records.map((record, index) => ({ record, index })).filter(({ record }) => recordMatchesFilter(record));
+      const pageCount = Math.max(1, Math.ceil(filtered.length / RECORD_PAGE_SIZE));
+      homeRecordPage = Math.min(homeRecordPage, pageCount);
+      const pageStart = (homeRecordPage - 1) * RECORD_PAGE_SIZE;
+      const pageRecords = filtered.reverse().slice(pageStart, pageStart + RECORD_PAGE_SIZE);
+      homeRecordPagination.hidden = pageCount === 1;
+      homeRecordPageCount.textContent = `${homeRecordPage} / ${pageCount}`;
+      homeRecordPrevious.disabled = homeRecordPage === 1;
+      homeRecordNext.disabled = homeRecordPage === pageCount;
+      const empty = document.getElementById('homeRecordsEmpty');
+      const hasResults = filtered.length > 0;
+      homeResultRecordsEl.hidden = !hasResults;
+      empty.hidden = hasResults;
+      clearRecordsBtn.disabled = !hasResults;
+      clearRecordsBtn.textContent = recordFilterSelect.value === 'all' ? '기록 초기화' : `${recordFilterSelect.selectedOptions[0].textContent} 기록 초기화`;
+      document.getElementById('exportRecordsBtn').disabled = records.length === 0;
+      empty.innerHTML = records.length ? '이 모드의 플레이 기록이 없습니다.' :
+        '아직 플레이 기록이 없습니다. <a href="#homeDailyGroupTitle">오늘의 지령으로 ↑</a>';
+      homeResultRecordsEl.innerHTML = pageRecords.map(({ record:r, index }) => {
         const isVisual = Object.hasOwn(VISUAL_MODE_LABELS, r.mode);
-        const modeLabel = isVisual ? VISUAL_MODE_LABELS[r.mode] : r.mode === 'daily' ? (r.challengeNo ? `#${r.challengeNo}` : '오늘')
-          : r.mode === 'random' ? '랜덤'
-          : r.mode === 'deck' ? '덱'
-          : r.mode === 'skill' ? '스킬'
-          : r.mode === 'ego' ? (r.daily && r.challengeNo ? `#${r.challengeNo}` : r.daily ? '오늘' : '랜덤')
-          : r.mode === 'egogift' ? (r.daily && r.challengeNo ? `#${r.challengeNo}` : r.daily ? '오늘' : '랜덤') : escapeHtml(r.mode || '-');
-        const resultLabel = isVisual ? (r.recordType === 'visual-session' ? `정답 ${Number(r.solved) || 0} / ${Number(r.total) || 0}` : (r.success ? '정답' : '오답')) : r.mode === 'deck' ? (r.success ? '클리어' : '포기')
-          : r.mode === 'skill' ? (r.success ? '완벽!' : '일부 포기')
-          : r.mode === 'ego' ? (r.success ? '정답' : Array.isArray(r.judges) ? (r.gaveUp ? '포기' : '실패') : '포기')
-          : r.mode === 'egogift' ? (r.success ? '정답' : Array.isArray(r.judges) ? (r.gaveUp ? '포기' : '실패') : '포기')
-          : (r.success ? '성공' : '실패');
-        const performanceCell = isDirectiveRecord(r) ? `<span class="record-performance"><span>${directiveRecordGrade(r) === '미획득' ? '등급 미획득' : managerGradeImageHTML(directiveRecordGrade(r))}</span><span class="record-performance-enk">+${recordEnkephalin(r)} ENK</span></span>`
-          : isVisual ? (r.recordType === 'visual-session' ? `정답률 ${Math.round((Number(r.solved) || 0) / (Number(r.total) || 1) * 100)}%` : (r.success ? '정답' : '오답'))
-          : r.mode === 'skill' ? `${r.solved ?? '-'} / ${r.total ?? '-'} 정답`
-          : r.mode === 'deck' ? (r.success ? '클리어' : '포기')
-          : r.success ? '완료' : '실패';
-        const answerCell = isVisual ? escapeHtml(r.answerName || '-') : r.mode === 'deck' ? escapeHtml(r.deckName || '-')
-          : r.mode === 'skill' || r.mode === 'ego' || r.mode === 'egogift' ? escapeHtml(r.answerName || '-')
-          : escapeHtml(r.answer?.['인격명'] || '-');
-        const cardBtn = (r.mode === 'daily' || r.mode === 'random' || r.mode === 'deck' || r.mode === 'skill' || r.mode === 'ego' || r.mode === 'egogift') ? `<button class="copy-btn" data-ridx="${idx}" title="결과 카드 보기">📋</button> ` : '';
-        return `<tr>
-          <td>${recordModeHTML(r, modeLabel)}</td>
-          <td>${escapeHtml(r.date || '-')}</td>
-          <td class="${r.success ? 'record-success' : 'record-fail'}">${resultLabel}</td>
-          <td>${performanceCell}</td>
-          <td>${answerCell}</td>
-          <td>${cardBtn}<button class="copy-btn rec-del-btn" data-ridx="${idx}" title="이 기록 삭제">🗑️</button></td>
-        </tr>`;
+        const isVisualSession = isVisual && r.recordType === 'visual-session';
+        const isDirective = isDirectiveRecord(r);
+        const modeLabel = isVisual ? VISUAL_MODE_LABELS[r.mode] : r.mode === 'deck' ? '덱 퀴즈' : r.mode === 'skill' ? '스킬 퀴즈' :
+          isDirective ? (r.challengeNo ? `#${escapeHtml(r.challengeNo)}` : '지령') : '랜덤';
+        const resultLabel = isVisualSession ? `정답 ${Number(r.solved) || 0} / ${Number(r.total) || 0}` :
+          isVisual ? (r.success ? '정답' : '오답') :
+          r.mode === 'deck' ? (r.success ? '클리어' : '포기') :
+          r.mode === 'skill' ? (r.success ? '완벽' : '일부 포기') :
+          r.success ? '정답' : r.gaveUp ? '포기' : '실패';
+        const grade = isDirective ? directiveRecordGrade(r) : '';
+        const performance = isDirective ? `<span class="record-performance">${grade === '미획득' ? '' : managerGradeImageHTML(grade)}
+            <span class="record-performance-enk">+${recordEnkephalin(r)} ENK</span></span>` :
+          r.mode === 'skill' ? `${escapeHtml(r.solved ?? '-')} / ${escapeHtml(r.total ?? '-')} 정답` : '';
+        const answer = r.mode === 'deck' ? r.deckName : r.answerName || r.answer?.['인격명'];
+        const name = escapeHtml(answer || (isVisualSession ? '식별 기록' : isVisual ? VISUAL_MODE_LABELS[r.mode] : '플레이 기록'));
+        const canOpenCard = ['daily', 'random', 'deck', 'skill', 'ego', 'egogift'].includes(r.mode);
+        const resultClass = isVisualSession ? '' : r.success ? 'record-success' : 'record-fail';
+        return `<li class="record-entry">
+          <div class="record-entry-main">
+            <strong class="record-entry-name">${name}</strong>
+            <div class="record-entry-meta">${recordModeHTML(r, modeLabel)}<span>${escapeHtml(r.date || '-')}</span></div>
+          </div>
+          <div class="record-entry-result"><strong class="${resultClass}">${resultLabel}</strong>${performance}</div>
+          <div class="record-entry-actions">
+            ${canOpenCard ? `<button class="copy-btn rec-view-btn" type="button" data-ridx="${index}" aria-label="${name} 결과 보기">결과 보기 ›</button>` : ''}
+            <button class="copy-btn rec-del-btn" type="button" data-ridx="${index}" aria-label="${name} 기록 삭제">삭제</button>
+          </div>
+        </li>`;
       }).join('');
-      homeResultRecordsEl.querySelectorAll('.copy-btn:not(.rec-del-btn)').forEach(btn => {
+      homeResultRecordsEl.querySelectorAll('.rec-view-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const rec = records[Number(btn.dataset.ridx)];
           if (rec) showResultCard(rec);
@@ -2174,7 +2470,7 @@
       homeResultRecordsEl.querySelectorAll('.rec-del-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.ridx);
-          if (!(idx >= 0 && idx < records.length)) return;
+          if (!(idx >= 0 && idx < records.length) || !confirm('이 플레이 기록을 삭제할까요?')) return;
           records.splice(idx, 1);
           saveResultRecordsV2(records);
           renderRecordsHome();
@@ -2263,131 +2559,101 @@
 
     function buildStatsHTML() {
       const records = loadResultRecordsV2();
-      const daily = records.filter(r => r.mode === 'daily');
-      const random = records.filter(r => r.mode === 'random');
-      const deck = records.filter(r => r.mode === 'deck');
-      const skill = records.filter(r => r.mode === 'skill');
-      const ego = records.filter(r => r.mode === 'ego');
-      const egogift = records.filter(r => r.mode === 'egogift');
+      if (!records.length) return '<p class="stats-empty">아직 집계할 플레이 기록이 없습니다.</p>';
 
-      // 데일리 스트릭: 연속된 챌린지 번호를 연달아 성공한 길이.
-      // 실패하거나 하루를 건너뛰면 끊긴다. 현재 스트릭은 마지막 성공이
-      // 오늘 또는 어제 챌린지일 때만 살아있는 것으로 본다.
-      const byNo = new Map();
-      daily.forEach(r => { if (r.challengeNo) byNo.set(r.challengeNo, r); });
-      const nos = [...byNo.keys()].sort((a, b) => a - b);
-      let maxStreak = 0, run = 0, prevWinNo = null;
-      nos.forEach(no => {
-        if (byNo.get(no).success) {
-          run = (prevWinNo === no - 1) ? run + 1 : 1;
-          prevWinNo = no;
-          if (run > maxStreak) maxStreak = run;
-        } else { run = 0; prevWinNo = null; }
+      const byMode = new Map();
+      records.forEach(record => {
+        if (!byMode.has(record.mode)) byMode.set(record.mode, []);
+        byMode.get(record.mode).push(record);
       });
-      const currentStreak = (prevWinNo !== null && getDailyChallengeNo() - prevWinNo <= 1) ? run : 0;
+      const daily = byMode.get('daily') || [];
 
-      const distOf = list => {
+      // 인격 지령의 연속 정답은 챌린지 번호를 기준으로 계산한다.
+      const byNo = new Map(daily.filter(record => record.challengeNo).map(record => [Number(record.challengeNo), record]));
+      let maxStreak = 0, run = 0, prevWinNo = null;
+      [...byNo.keys()].sort((a, b) => a - b).forEach(no => {
+        if (byNo.get(no).success) {
+          run = prevWinNo === no - 1 ? run + 1 : 1;
+          prevWinNo = no;
+          maxStreak = Math.max(maxStreak, run);
+        } else {
+          run = 0;
+          prevWinNo = null;
+        }
+      });
+      const currentStreak = prevWinNo !== null && getDailyChallengeNo() - prevWinNo <= 1 ? run : 0;
+
+      const metrics = items => `<dl class="stats-metrics">${items.map(([label, value]) =>
+        `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+      const section = (label, count, content) => `<details class="stats-section">
+        <summary><strong>${label}</strong><span>${count}건</span></summary>
+        <div class="stats-section-body">${content}</div>
+      </details>`;
+      const dist = list => {
         const counts = [];
-        list.filter(r => r.success && r.tries >= 1).forEach(r => { counts[r.tries] = (counts[r.tries] || 0) + 1; });
-        return counts;
+        list.forEach(record => { if (record.success && record.tries >= 1) counts[record.tries] = (counts[record.tries] || 0) + 1; });
+        return `<div class="stats-dist-title">시도 횟수 분포 · 정답 기준</div>${statDist(counts, MAX_TRIES)}`;
       };
-      const avg = (arr, f) => arr.length ? (arr.reduce((s, r) => s + (f(r) || 0), 0) / arr.length).toFixed(1) : '-';
-      const dailyWins = daily.filter(r => r.success).length;
-      const randomWins = random.filter(r => r.success).length;
-      const deckClears = deck.filter(r => r.success).length;
-      const skillPerfect = skill.filter(r => r.success).length;
-      const solvedSum = skill.reduce((s, r) => s + (r.solved || 0), 0);
-      const totalSum = skill.reduce((s, r) => s + (r.total || 0), 0);
-      const egoWins = ego.filter(r => r.success).length;
-      const egogiftWins = egogift.filter(r => r.success).length;
+      const avg = (list, key) => (list.reduce((sum, r) => sum + (Number(r[key]) || 0), 0) / list.length).toFixed(1) + '회';
+      const wins = list => list.filter(record => record.success).length;
+      const triesTrend = records.filter(r => (r.mode === 'daily' || r.mode === 'random') && r.tries >= 1).slice(-12).map(r => r.tries);
+      const modes = [
+        ['daily', '오늘의 인격'], ['random', '인격 랜덤'], ['ego', 'EGO'], ['egogift', 'EGO 기프트'],
+        ['skill', '스킬 퀴즈'], ['deck', '덱 퀴즈'], ...Object.entries(VISUAL_MODE_LABELS),
+      ];
+      const sections = modes.flatMap(([mode, label]) => {
+        const list = byMode.get(mode);
+        if (!list?.length) return [];
 
-      const section = (title, inner) => `<div class="stats-section"><div class="stats-section-title">${title}</div>${inner}</div>`;
-      const empty = '<div class="stats-empty">아직 기록이 없습니다.</div>';
-      // 승률 도넛 + 타일을 한 줄로 묶는 공통 레이아웃
-      const modeRow = (pct, sub, color, tiles) =>
-        `<div class="stats-mode-row">${chartDonut(pct, { sub, color, size: 92 })}<div class="stats-tiles">${tiles}</div></div>`;
-
-      const totalPlays = records.length;
-      const totalWins = records.filter(r => r.success).length;
-      const overview = totalPlays ? `
-        <div class="stats-overview">
-          ${chartDonut(statRatio(totalWins, totalPlays), { sub: '전체 성공률', color: '#ffd98a', size: 112, stroke: 12 })}
-          <div class="stats-overview-tiles">
-            ${statTile('🎮', '총 플레이', `<span data-count-to="${totalPlays}">0</span>`, true)}
-            ${statTile('🏆', '성공', `<span data-count-to="${totalWins}">0</span>`)}
-            ${statTile('🔥', '현재 연속', `<span data-count-to="${currentStreak}">0</span>`)}
-            ${statTile('⭐', '최고 연속', `<span data-count-to="${maxStreak}">0</span>`)}
-          </div>
-        </div>
-        <div class="stats-chart-title">모드별 플레이 비중</div>
-        ${chartSplitBar([
-          { label: '오늘의 인격', value: daily.length, color: '#ffd98a' },
-          { label: '랜덤', value: random.length, color: '#c9a86a' },
-          { label: '덱 퀴즈', value: deck.length, color: '#8b9c15' },
-          { label: '스킬 퀴즈', value: skill.length, color: '#4090c8' },
-          { label: 'EGO', value: ego.length, color: '#c07858' },
-          { label: 'EGO 기프트', value: egogift.length, color: '#9060c0' },
-          ...Object.entries(VISUAL_MODE_LABELS).map(([mode, label], i) => ({ label, value: records.filter(r => r.mode === mode).length, color: ['#c9a86a','#8096aa','#b881a6'][i] })),
-        ])}
-        <div class="stats-chart-title">최근 14일 플레이</div>
-        ${chartActivity(statRecentDays(records, 14))}` : empty;
-
-      // 최근 판들의 시도 횟수 추이 (오래된 것 → 최신, 최대 12판)
-      const triesTrend = daily.concat(random).filter(r => r.tries >= 1).slice(-12).map(r => r.tries);
-
-      return [
-        section('📈 전체 요약', overview),
-        section('🎯 오늘의 인격', daily.length ? `
-          ${modeRow(statRatio(dailyWins, daily.length), '승률', 'var(--green)', `
-            ${statTile('🎮', '플레이', `<span data-count-to="${daily.length}">0</span>`)}
-            ${statTile('🔥', '현재 연속', `<span data-count-to="${currentStreak}">0</span>`, true)}
-            ${statTile('⭐', '최고 연속', `<span data-count-to="${maxStreak}">0</span>`)}`)}
-          <div class="stats-dist-title">시도 횟수 분포 (성공 기준)</div>
-          ${statDist(distOf(daily), MAX_TRIES)}
-          ${triesTrend.length >= 2 ? `<div class="stats-chart-title">최근 시도 횟수 추이</div>${chartSpark(triesTrend, { caption: `최근 ${triesTrend.length}판 · 낮을수록 좋음` })}` : ''}` : empty),
-        section('🎲 랜덤 플레이', random.length ? `
-          ${modeRow(statRatio(randomWins, random.length), '승률', 'var(--green)', `
-            ${statTile('🎮', '플레이', `<span data-count-to="${random.length}">0</span>`)}
-            ${statTile('🏆', '성공', `<span data-count-to="${randomWins}">0</span>`)}`)}
-          <div class="stats-dist-title">시도 횟수 분포 (성공 기준)</div>
-          ${statDist(distOf(random), MAX_TRIES)}` : empty),
-        section('🃏 덱 퀴즈', deck.length ? `
-          ${modeRow(statRatio(deckClears, deck.length), '클리어율', '#8b9c15', `
-            ${statTile('🎮', '플레이', `<span data-count-to="${deck.length}">0</span>`)}
-            ${statTile('🔁', '평균 제출', `${avg(deck, r => r.submits)}회`)}
-            ${statTile('💡', '평균 힌트', `${avg(deck, r => r.hints)}회`)}`)}` : empty),
-        section('🎓 스킬 퀴즈', skill.length ? `
-          ${modeRow(statRatio(solvedSum, totalSum), '정답률', '#4090c8', `
-            ${statTile('🎮', '플레이', `<span data-count-to="${skill.length}">0</span>`)}
-            ${statTile('💯', '완벽 클리어', statPct(skillPerfect, skill.length))}
-            ${statTile('🔁', '평균 제출', `${avg(skill, r => r.submits)}회`)}`)}` : empty),
-        section('🔥 EGO 퀴즈', ego.length ? `
-          ${modeRow(statRatio(egoWins, ego.length), '정답률', '#c07858', `
-            ${statTile('🎮', '플레이', `<span data-count-to="${ego.length}">0</span>`)}
-            ${statTile('🏆', '정답', `<span data-count-to="${egoWins}">0</span>`)}`)}` : empty),
-        section('🎁 EGO 기프트 퀴즈', egogift.length ? `
-          ${modeRow(statRatio(egogiftWins, egogift.length), '정답률', '#9060c0', `
-            ${statTile('🎮', '플레이', `<span data-count-to="${egogift.length}">0</span>`)}
-            ${statTile('🏆', '정답', `<span data-count-to="${egogiftWins}">0</span>`)}`)}` : empty),
-        ...Object.entries(VISUAL_MODE_LABELS).map(([mode, label]) => {
-          const list = records.filter(r => r.mode === mode);
-          const total = list.reduce((sum, r) => sum + (r.recordType === 'visual-session' ? Number(r.total) || 0 : 1), 0);
+        let values = [['정답률', statPct(wins(list), list.length)], ['정답', wins(list)]];
+        let extra = '';
+        if (mode === 'daily' || mode === 'random') {
+          extra = dist(list);
+          if (mode === 'daily') {
+            values.push(['연속 정답', `${currentStreak}일`], ['최고 연속 정답', `${maxStreak}일`]);
+            if (triesTrend.length >= 2) extra += `<div class="stats-dist-title">최근 인격 시도 횟수</div>${chartSpark(triesTrend)}`;
+          }
+        } else if (mode === 'deck') {
+          values = [['클리어율', statPct(wins(list), list.length)], ['평균 제출', avg(list, 'submits')], ['평균 힌트', avg(list, 'hints')]];
+        } else if (mode === 'skill') {
+          const solved = list.reduce((sum, r) => sum + (Number(r.solved) || 0), 0);
+          const total = list.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+          values = [['정답률', statPct(solved, total)], ['완벽 클리어', statPct(wins(list), list.length)], ['평균 제출', avg(list, 'submits')]];
+        } else if (Object.hasOwn(VISUAL_MODE_LABELS, mode)) {
           const solved = list.reduce((sum, r) => sum + (r.recordType === 'visual-session' ? Number(r.solved) || 0 : Number(!!r.success)), 0);
-          return section(label, list.length ? modeRow(statRatio(solved, total), '정답률', '#c9a86a', `${statTile('🎮', '푼 문제', total)}${statTile('🏆', '정답', solved)}${statTile('✕', '오답', total - solved)}`) : empty);
-        }),
-        ].join('');
+          const total = list.reduce((sum, r) => sum + (r.recordType === 'visual-session' ? Number(r.total) || 0 : 1), 0);
+          values = [['정답률', statPct(solved, total)], ['푼 문제', total], ['정답', solved]];
+        }
+        return section(label, list.length, metrics(values) + extra);
+      }).join('');
+
+      return `
+        ${metrics([['저장 기록', records.length], ['성공 기록', wins(records)], ['인격 연속 정답', `${currentStreak}일`]])}
+        <div class="stats-recent">
+          <div class="stats-dist-title">최근 14일 기록</div>
+          ${chartActivity(statRecentDays(records, 14))}
+        </div>
+        ${sections ? `<section class="stats-by-mode" aria-label="모드별 통계">${sections}</section>` : ''}`;
     }
     function openStats() {
       const body = document.getElementById('statsBody');
       body.innerHTML = buildStatsHTML();
       document.getElementById('statsModal').style.display = '';
       document.body.style.overflow = 'hidden';
-      animRiseIn(body.querySelectorAll('.stats-section'), 60);
-      animateCharts(body);
+      body.scrollTop = 0;
+      document.getElementById('statsCloseBtn').focus();
+      animRiseIn(body.children, 45);
+      animateCharts(body.querySelector('.stats-recent'));
+      body.querySelectorAll('details').forEach(section => {
+        section.addEventListener('toggle', () => {
+          if (section.open) animateCharts(section);
+        });
+      });
     }
     function closeStats() {
       document.getElementById('statsModal').style.display = 'none';
       document.body.style.overflow = '';
+      document.getElementById('statsBtn').focus();
     }
 
     function goToGame(newMode) {
@@ -2430,75 +2696,89 @@
       return `<div class="card-stat-meter"><div class="card-stat-meter-track">${segs}</div>${caption ? `<div class="card-stat-meter-caption">${escapeHtml(caption)}</div>` : ''}</div>`;
     }
 
+    function identityAttemptHistoryHTML(record) {
+      const attempts = Array.isArray(record.guesses) ? record.guesses : [];
+      if (!attempts.length) return '<section class="card-attempts"><h3>TRY 기록</h3><span class="result-art-placeholder">저장된 추측이 없습니다.</span></section>';
+
+      const shortLabels = ['수감','인격','성급','소1','소2','소3','키1','키2','키3'];
+      const marks = { hit:['✓','일치'], moved:['↔','순서 다름'], miss:['×','불일치'], unknown:['–','기록 없음'] };
+      const rows = attempts.map((attempt, index) => {
+        const name = record.guessNames?.[index] || attempt?.row?.['인격명'];
+        const cells = FIELDS.map((field, fieldIndex) => {
+          const value = attempt?.[field] ?? attempt?.hits?.[fieldIndex];
+          const state = value === true || value === 'hit' ? 'hit' : value === 'moved' ? 'moved' :
+            value === false || value === 'miss' ? 'miss' : 'unknown';
+          const [mark, description] = marks[state];
+          return `<td><span class="identity-attempt-mark ${state}" title="${field} · ${description}">
+            <span aria-hidden="true">${mark}</span><span class="home-sr-only">${description}</span></span></td>`;
+        }).join('');
+        return `<tr><th scope="row">TRY ${index + 1}${name ? `<span class="identity-attempt-name">${escapeHtml(name)}</span>` : ''}</th>${cells}</tr>`;
+      }).join('');
+
+      return `<section class="card-attempts" aria-label="인격 TRY 기록">
+        <h3>TRY 기록</h3>
+        <div class="card-attempt-legend">${Object.entries(marks).filter(([state]) => state !== 'unknown')
+          .map(([state, [mark, description]]) => `<span><strong data-judge="${state}">${mark}</strong> ${description}</span>`).join('')}</div>
+        <table class="identity-attempt-table" aria-label="시도별 인격 판정">
+          <thead><tr><th scope="col">시도</th>${FIELDS.map((field, index) => `<th scope="col" title="${field}" aria-label="${field}">${shortLabels[index]}</th>`).join('')}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </section>`;
+    }
+
     function buildCardHTML(record) {
       const ans = record.answer || {};
+      const current = DATA.find(row => (ans.ID != null && String(row.ID) === String(ans.ID)) || row['인격명'] === ans['인격명']);
       const sinnerColor = SINNER_COLOR[ans['수감자']] || '#555';
-      const sinnerColorDark = sinnerColor + '33';
-      const slug = ans['slug'];
-      const cdnUrl = ans['이미지(각성)'] || ans['이미지(일반)'] || (slug ? `https://assets.limbusdeck.com/identities/full/${slug}.webp` : '');
+      const src = current?.['이미지(각성)'] || current?.['이미지(일반)'] || ans['이미지(각성)'] || ans['이미지(일반)'] ||
+        (ans.slug ? `https://assets.limbusdeck.com/identities/full/${encodeURIComponent(ans.slug)}.webp` : '');
+      const name = escapeHtml(ans['인격명'] || '알 수 없음');
       const affilParts = [ans['소속1'], ans['소속2'], ans['소속3']].filter(Boolean);
       const kws = [ans['키워드1'], ans['키워드2'], ans['키워드3']].filter(Boolean);
       const modeLabel = record.mode === 'daily' ? `오늘의 인격 #${record.challengeNo ?? '?'}` : '랜덤 플레이';
-      // v0.13.82 이전 기록은 칸마다 불리언(일치 여부)만 저장했고, 이후 기록은
-      // 'hit' | 'moved' | 'miss' 문자열을 저장한다. 옛 기록도 그대로 열려야 하므로
-      // 두 형태를 모두 받아 정규화한다 (옛 기록엔 '순서 다름'이 존재하지 않는다).
-      const cellCls = v => v === true || v === 'hit' ? 'hit' : v === 'moved' ? 'moved' : 'miss';
-      const CELL_MARK = { hit: '✅', moved: '🟨', miss: '❌' };
-      const guessRows = (record.guesses || []).map(g => {
-        return `<div class="card-grid-row">${FIELDS.map(f => `<span style="width:36px;text-align:center;flex-shrink:0">${CELL_MARK[cellCls(g[f])]}</span>`).join('')}</div>`;
-      }).join('');
-      // 제출한 칸 중 몇 개를 일치시켰는지 (추리가 얼마나 좁혀졌는지 한눈에)
-      const guessList = record.guesses || [];
-      const cellTotal = guessList.length * FIELDS.length;
-      const countCls = want => guessList.reduce((s, g) => s + FIELDS.filter(f => cellCls(g[f]) === want).length, 0);
-      const cellHits = countCls('hit');
-      const cellMoved = countCls('moved');
-      const SHORT_LABELS = ['수감','인격','성급','소1','소2','소3','K1','K2','K3'];
-      const fieldLabels = FIELDS.map((f, i) => `<div style="font-size:13px;color:var(--muted);text-align:center;width:36px;overflow:hidden">${SHORT_LABELS[i]}</div>`).join('');
+      const attempts = record.tries ?? (Array.isArray(record.guesses) ? record.guesses.length : '?');
+      const sameDay = record.mode === 'daily' && record.date === todayKey() && !record.guessNames?.length && loadDailyResult();
+      const review = sameDay?.answerName === ans['인격명'] && Array.isArray(sameDay?.guesses) && sameDay.guesses.length === record.guesses?.length
+        ? { ...record, guessNames:sameDay.guesses.map(attempt => attempt?.row?.['인격명']) }
+        : record;
       return `
         <div class="card-header">
           <div class="card-title-text">림퀴즈 · 인격 두들</div>
           <div class="card-subtitle-text">${escapeHtml(modeLabel)} · ${escapeHtml(record.date || '')}</div>
         </div>
         <div class="card-identity-wrap">
-          <div class="card-identity" id="cardIdentityBlur" style="background:${sinnerColorDark};min-height:340px">
-            ${cdnUrl ? `<img src="${escapeHtml(cdnUrl)}" alt="${escapeHtml(ans['인격명'] || '')}" onerror="this.style.display='none'" />` : ''}
+          <div class="card-identity" id="cardIdentityBlur" style="background:${sinnerColor}33">
+            ${src ? `<img src="${escapeHtml(src)}" alt="${name}" onerror="this.remove()">` : ''}
             <div class="card-identity-overlay">
-              <div class="card-identity-name">${escapeHtml(ans['인격명'] || '알 수 없음')}</div>
+              <div class="card-identity-name">${name}</div>
               <div class="card-identity-sinner">${escapeHtml(ans['수감자'] || '')} ${gradeSpan(ans['성급'] || '')}</div>
             </div>
-            <div class="card-spoiler-badge">🔒 정답이 가려져 있습니다<br>위 버튼을 눌러 확인하세요</div>
+            <div class="card-spoiler-badge">정답이 가려져 있습니다</div>
           </div>
-          <button class="card-spoiler-toggle" id="cardSpoilerToggle" type="button">🙈 정답 가리기</button>
+          <button class="card-spoiler-toggle" id="cardSpoilerToggle" type="button" aria-controls="cardIdentityBlur">정답 가리기</button>
         </div>
-        <div class="card-info-row" id="cardInfoRow">
+        ${affilParts.length || kws.length ? `<div class="card-info-row" id="cardInfoRow">
           ${affilParts.length ? `<span class="card-info-item spoiler-info"><strong>소속</strong> ${escapeHtml(affilParts.join(' · '))}</span>` : ''}
           ${kws.length ? `<span class="card-info-item spoiler-info"><strong>키워드</strong> ${escapeHtml(kws.join(', '))}</span>` : ''}
-          ${(affilParts.length || kws.length) ? `<span class="card-info-item spoiler-placeholder">🔒 가려짐</span>` : ''}
-        </div>
+          <span class="card-info-item spoiler-placeholder">정답 정보 가려짐</span>
+        </div>` : ''}
         <div class="card-result-row">
-          <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '성공! 🎉' : '실패'}</span>
-          <span class="card-tries-text">${record.tries ?? '?'}/${record.maxTries ?? MAX_TRIES}회 시도${record.mode === 'daily' ? ` · ${directiveRecordGrade(record)} · 엔케팔린 ${recordEnkephalin(record)} 획득` : ''}</span>
+          <span class="card-result-label">${escapeHtml(attempts)}회 시도</span>
+          ${record.mode === 'daily' ? `<span class="card-tries-text">${escapeHtml(directiveRecordGrade(record))} · 엔케팔린 ${recordEnkephalin(record)}</span>` : ''}
         </div>
-        ${cellTotal ? cardStatStrip([
-          { label: '시도', value: `${record.tries ?? '?'}<span style="font-size:12px;color:#b8b0a3">/${record.maxTries ?? MAX_TRIES}</span>` },
-          { label: '일치 칸', value: `${cellHits}<span style="font-size:12px;color:#b8b0a3">/${cellTotal}</span>` },
-          { label: cellMoved ? '순서 다름' : '일치율', value: cellMoved ? `${cellMoved}<span style="font-size:12px;color:#b8b0a3">칸</span>` : `${Math.round(cellHits / cellTotal * 100)}%` },
-        ]) + cardMeter([
-          { value: cellHits, color: CARD_STAT_GREEN },
-          { value: cellMoved, color: CARD_STAT_YELLOW },
-          { value: cellTotal - cellHits - cellMoved, color: CARD_STAT_GREY },
-        ], `제출 ${guessList.length}회 · 일치 ${cellHits}칸${cellMoved ? ` · 순서 다름 ${cellMoved}칸` : ''} / 전체 ${cellTotal}칸`) : ''}
-        <div class="card-grid">
-          <div style="display:flex;gap:5px;margin-left:0;margin-bottom:6px;padding-left:0">${fieldLabels}</div>
-          ${guessRows || '<div style="color:var(--muted);font-size:13px">추측 기록 없음</div>'}
-        </div>
+        ${identityAttemptHistoryHTML(review)}
       `;
     }
 
     // ── 덱 퀴즈 공유 카드 ────────────────────────────────────
     function buildDeckCardHTML(record) {
-      const judges = record.judges || [];
+      const judges = Array.isArray(record.judges) ? record.judges : [];
+      const deck = DECKS.find(item => record.deckId != null && String(item.id) === String(record.deckId)) ||
+        DECKS.find(item => item.deckName === record.deckName);
+      const lineup = Array.isArray(record.lineup) ? record.lineup : (deck?.slots || []).filter(slot => slot.type !== 'Null').map(slot =>
+        DATA.find(row => row['인격명'] === slot.인격명) || { '인격명':slot.인격명 });
+      const fixedOrders = new Set(Array.isArray(record.fixedOrders) ? record.fixedOrders : []);
+      const portraits = dbAnswerLineupHTML(lineup, fixedOrders);
       const rows = judges.map((s, i) => `
         <div class="deck-card-row"><span class="deck-card-row-num">${i + 1}</span>${[...s].map(ch =>
           `<span class="deck-card-cell ${ch === 'g' ? 'g' : ch === 'y' ? 'y' : 'r'}"></span>`).join('')}</div>`).join('');
@@ -2513,6 +2793,7 @@
           <div class="card-subtitle-text">${escapeHtml(record.date || '')}</div>
         </div>
         <div class="deck-card-name">🃏 ${escapeHtml(record.deckName || '')}</div>
+        ${portraits ? `<section class="result-deck-lineup"><h3>정답 편성</h3><ol class="db-result-lineup" role="list">${portraits}</ol></section>` : ''}
         <div class="card-result-row">
           <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '클리어! 🎉' : '포기'}</span>
           <span class="card-tries-text">제출 ${record.submits ?? '?'}회 · 힌트 ${record.hints ?? 0}회</span>
@@ -2535,9 +2816,11 @@
 
     // ── 스킬 퀴즈 공유 카드 ───────────────────────────────────
     function buildSkillCardHTML(record) {
-      const skills = record.skills || [];
-      const sinnerColor = SINNER_COLOR[record.sinner] || '#555';
-      const rows = skills.map((s, i) => {
+      const skills = Array.isArray(record.skills) ? record.skills : [];
+      const identity = DATA.find(row => record.identityId != null && String(row.ID) === String(record.identityId)) ||
+        DATA.find(row => row['인격명'] === record.answerName);
+      const art = pickIdImg(identity) || record.img;
+      const rows = skills.map(s => {
         const sc = SQ_SIN_COLOR[s.sin] || {bg:'#1e1e1e',text:'#888',border:'#555'};
         const slug = SQ_TYPE_SLUG[s.type];
         const typeHtml = slug
@@ -2555,15 +2838,16 @@
           <div class="card-title-text">림퀴즈 · 스킬 퀴즈</div>
           <div class="card-subtitle-text">${escapeHtml(record.date || '')}</div>
         </div>
-        <div class="card-identity-wrap">
-          <div class="card-identity" style="background:${sinnerColor}33;min-height:260px">
-            ${record.img ? `<img src="${escapeHtml(record.img)}" alt="${escapeHtml(record.answerName || '')}" onerror="this.style.display='none'" />` : ''}
-            <div class="card-identity-overlay">
-              <div class="card-identity-name">${escapeHtml(record.answerName || '알 수 없음')}</div>
-              <div class="card-identity-sinner">${escapeHtml(record.sinner || '')} ${gradeSpan(record.grade || '')}</div>
-            </div>
+        <section class="result-answer" aria-label="정답 인격">
+          <figure class="result-answer-image">
+            ${art ? `<img src="${escapeHtml(art)}" alt="${escapeHtml(record.answerName || '')}" onerror="this.remove()">` : ''}
+            <span class="result-art-placeholder">정답 이미지 없음</span>
+          </figure>
+          <div class="result-answer-info">
+            <h2>${escapeHtml(record.answerName || '알 수 없음')}</h2>
+            <div class="result-answer-meta">${escapeHtml(record.sinner || '')} ${gradeSpan(record.grade || '')}</div>
           </div>
-        </div>
+        </section>
         <div class="card-result-row">
           <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '완벽 클리어! 🎉' : '일부 포기'}</span>
           <span class="card-tries-text">${record.solved ?? '?'}/${record.total ?? '?'} 맞힘 · 제출 ${record.submits ?? '?'}회 · 힌트 ${record.hints ?? 0}회</span>
@@ -2581,103 +2865,82 @@
     }
 
     // ── EGO 퀴즈 공유 카드 ────────────────────────────────────
-    function buildEgoCardHTML(record) {
-      if (Array.isArray(record.guessIds) || Array.isArray(record.judges)) {
-        const isDaily = record.daily === true;
-        const tries = record.tries ?? record.submits ?? 0;
-        const hints = record.hints ?? 0;
-        const cost = record.cost ?? (tries + hints);
-        const assessment = isDaily ? directiveRecordGrade(record) : managerGradeFor(cost, record.success, 'ego');
-        const cells = (record.judges || []).map((row, i) => `<div class="deck-card-row"><span class="deck-card-row-num">${i + 1}</span>${[...row].map(ch => `<span class="deck-card-cell ${ch === 'g' ? 'g' : ch === 'y' ? 'y' : 'r'}"></span>`).join('')}</div>`).join('');
-        return `
-          <div class="card-header">
-            <div class="card-title-text">림퀴즈 · ${isDaily ? '오늘의 EGO' : 'EGO 랜덤 플레이'}</div>
-            <div class="card-subtitle-text">${isDaily ? `#${record.challengeNo ?? '?'} · ` : ''}${escapeHtml(record.date || '')}</div>
-          </div>
-          <div class="card-result-row">
-            <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '정답! 🎉' : record.gaveUp ? '포기' : '실패'}</span>
-            <span class="card-tries-text">추측 ${tries} + 힌트 ${hints} · 엔케팔린 ${cost} 소모</span>
-          </div>
-          ${cardStatStrip([
-            { label:'회수 등급', value:`<span style="color:${managerGradeColor(assessment)}">${escapeHtml(assessment)}</span>` },
-            { label:'엔케팔린 획득', value:`${isDaily ? recordEnkephalin(record) : enkephalinEarned('ego', cost, record.success)}` },
-            { label:'모드', value:isDaily ? 'DAILY' : 'RANDOM' },
-          ])}
-          <div class="deck-card-grid" style="padding:4px 0 20px">${cells || `<div style="color:var(--muted);font-size:13px">추측 ${tries}회</div>`}</div>
-          <div style="padding:0 22px 20px;text-align:center;color:var(--muted);font-size:13px">정보 힌트를 선택해 정답을 찾는 EGO 퀴즈</div>
-        `;
-      }
-      const gc = EQ_GRADE_COLOR[record.grade] || {bg:'#1e1e1e',text:'#888',border:'#555'};
-      const nameBadge = record.success ? '<span class="sq-correct-badge">✅ 정답</span>' : '<span class="sq-gaveup-badge">👀 포기</span>';
-      return `
-        <div class="card-header">
-          <div class="card-title-text">림퀴즈 · EGO 퀴즈</div>
-          <div class="card-subtitle-text">${escapeHtml(record.date || '')}</div>
-        </div>
-        <div class="gq-icon-wrap" style="margin-top:16px">
-          ${record.img ? `<img src="${escapeHtml(record.img)}" alt="${escapeHtml(record.answerName || '')}" onerror="this.style.display='none'">` : ''}
-        </div>
-        <div class="card-result-row">
-          <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '정답! 🎉' : '포기'}</span>
-          <span class="card-tries-text">제출 ${record.submits ?? '?'}회 · 힌트 ${record.hints ?? 0}회</span>
-        </div>
-        <div class="sq-result-skills" style="padding:12px 20px">
-          <div class="sq-result-skill-row">
-            <div class="sq-result-skill-name">${escapeHtml(record.answerName || '')}${nameBadge}</div>
-            ${record.grade ? `<span class="eq-grade-chip" style="background:${gc.bg};color:${gc.text};border-color:${gc.border}">${escapeHtml(record.grade)}</span>` : ''}
-            ${sinChipHTML(record.sin)}
-            ${record.sinner ? sinnerDot(record.sinner) : ''}
-          </div>
-        </div>
-        ${record.resource ? `<div class="eq-resource-row"><span class="eq-resource-label">자원</span>${resourceChipsHTML(record.resource)}</div>` : ''}
-      `;
-    }
-    function eqShareResult() { if (eqLastRecord) showResultCard(eqLastRecord); }
+    function buildClueQuizCardHTML(record, isGift) {
+      const catalog = isGift ? EGO_GIFTS : EGO_LIST;
+      const title = isGift ? 'EGO 기프트' : 'EGO';
+      const id = isGift ? record.giftId : record.egoId;
+      const nameOf = row => isGift ? row['이름'] : eqAnswerText(row);
+      const savedName = record.answerName;
+      const matches = savedName ? catalog.filter(row => nameOf(row) === savedName) : [];
+      const answer = catalog.find(row => id != null && String(row.ID) === String(id)) || (matches.length === 1 ? matches[0] : null);
+      const name = answer ? nameOf(answer) : savedName || '정답 정보 없음';
+      const src = answer?.['아이콘'] || record.img;
+      const tries = Number(record.tries ?? record.submits ?? record.guessIds?.length) || 0;
+      const hints = Number(record.hints) || 0;
+      const cost = Number(record.cost ?? (tries + hints)) || 0;
+      const mode = isGift ? 'egogift' : 'ego';
+      const assessment = record.daily
+        ? directiveRecordGrade(record)
+        : record.managerGrade || managerGradeFor(cost, record.success, mode);
+      const earned = record.daily ? recordEnkephalin(record) : enkephalinEarned(mode, cost, record.success);
+      const chapter = record.daily ? `#${record.challengeNo ?? '?'} · ` : '';
+      const grade = answer?.['등급'] || record.grade;
+      const sin = answer?.['속성'] || record.sin;
+      const resource = isGift ? '' : answer?.['자원'] || record.resource;
+      const keyword = isGift && answer ? gqGiftMetrics(answer).keyword : '';
+      const byId = new Map(catalog.map(row => [String(row.ID), row]));
+      const guesses = Array.isArray(record.guessIds) ? record.guessIds : [];
+      const guessRows = guesses.map((id, index) => {
+        const item = byId.get(String(id));
+        const correct = record.success && index === guesses.length - 1;
+        return `<li><span class="result-try-no">${index + 1}차</span>
+          <span class="result-try-text">${escapeHtml(item ? nameOf(item) : correct ? name : '제출 정보 없음')}</span>
+          ${correct ? '<strong class="result-try-verdict correct">정답</strong>' : ''}</li>`;
+      }).join('');
+      const legacyRows = Array.isArray(record.judges) ? record.judges.map((judges, index) =>
+        `<div class="deck-card-row"><span class="deck-card-row-num">${index + 1}</span>${[...String(judges)].map(mark =>
+          `<span class="deck-card-cell ${mark === 'g' ? 'g' : mark === 'y' ? 'y' : 'r'}"></span>`).join('')}</div>`).join('') : '';
 
-    // ── EGO 기프트 퀴즈 공유 카드 ─────────────────────────────
-    function buildEgoGiftCardHTML(record) {
-      if (Array.isArray(record.guessIds) || Array.isArray(record.judges)) {
-        const isDaily = record.daily === true;
-        const tries = record.tries ?? record.submits ?? 0;
-        const hints = record.hints ?? 0;
-        const cost = record.cost ?? (tries + hints);
-        const assessment = isDaily ? directiveRecordGrade(record) : managerGradeFor(cost, record.success, 'egogift');
-        return `
-          <div class="card-header"><div class="card-title-text">림퀴즈 · ${isDaily ? '오늘의 EGO 기프트' : '기프트 랜덤 플레이'}</div><div class="card-subtitle-text">${isDaily ? `#${record.challengeNo ?? '?'} · ` : ''}${escapeHtml(record.date || '')}</div></div>
-          <div class="card-result-row"><span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '정답! 🎉' : record.gaveUp ? '포기' : '실패'}</span><span class="card-tries-text">추측 ${tries} + 힌트 ${hints} · 엔케팔린 ${cost} 소모</span></div>
-          ${cardStatStrip([
-            { label:'회수 등급', value:`<span style="color:${managerGradeColor(assessment)}">${escapeHtml(assessment)}</span>` },
-            { label:'엔케팔린 획득', value:`${isDaily ? recordEnkephalin(record) : enkephalinEarned('egogift', cost, record.success)}` },
-            { label:'모드', value:isDaily ? 'DAILY' : 'RANDOM' },
-          ])}
-          <div style="padding:0 22px 20px;text-align:center;color:var(--muted);font-size:13px">효과 기록과 정보 힌트를 선택해 정답을 찾는 기프트 퀴즈</div>
-        `;
-      }
-      const nameBadge = record.success ? '<span class="sq-correct-badge">✅ 정답</span>' : '<span class="sq-gaveup-badge">👀 포기</span>';
       return `
         <div class="card-header">
-          <div class="card-title-text">림퀴즈 · EGO 기프트 퀴즈</div>
-          <div class="card-subtitle-text">${escapeHtml(record.date || '')}</div>
+          <div class="card-title-text">림퀴즈 · ${record.daily ? '오늘의 ' : ''}${title}</div>
+          <div class="card-subtitle-text">${escapeHtml(chapter)}${escapeHtml(record.date || '')}</div>
         </div>
-        <div class="gq-icon-wrap" style="margin-top:16px">
-          ${record.img ? `<img src="${escapeHtml(record.img)}" alt="${escapeHtml(record.answerName || '')}" onerror="this.style.display='none'">` : ''}
-        </div>
-        <div class="card-result-row">
-          <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '정답! 🎉' : '포기'}</span>
-          <span class="card-tries-text">제출 ${record.submits ?? '?'}회 · 힌트 ${record.hints ?? 0}회</span>
-        </div>
-        <div class="sq-result-skills" style="padding:12px 20px">
-          <div class="sq-result-skill-row">
-            <div class="sq-result-skill-name">${escapeHtml(record.answerName || '')}${nameBadge}</div>
-            ${record.grade ? `<span class="gq-badge">${escapeHtml(record.grade)}</span>` : ''}
-            ${sinChipHTML(record.sin)}
+        <section class="result-answer${isGift ? ' gift' : ''}" aria-label="정답">
+          <figure class="result-answer-image">
+            ${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" onerror="this.remove()">` : ''}
+            <span class="result-art-placeholder">정답 이미지 없음</span>
+          </figure>
+          <div class="result-answer-info">
+            <h2>${escapeHtml(name)}</h2>
+            <div class="result-answer-meta">
+              ${grade ? `<strong>${escapeHtml(grade)}</strong>` : ''}${sin ? sinChipHTML(sin) : ''}
+              ${keyword ? kwChip(keyword) : ''}
+            </div>
+            ${resource ? `<div class="eq-resource-row"><span class="eq-resource-label">자원</span>${resourceChipsHTML(resource)}</div>` : ''}
           </div>
+        </section>
+        <div class="card-result-row">
+          <span class="card-result-label ${record.success ? 'card-result-success' : 'card-result-fail'}">${record.success ? '정답' : record.gaveUp ? '포기' : '실패'}</span>
+          <span class="card-tries-text">추측 ${tries}회 · 힌트 ${hints}회</span>
         </div>
+        ${cardStatStrip([
+          { label:'회수 등급', value:`<span style="color:${managerGradeColor(assessment)}">${escapeHtml(assessment)}</span>` },
+          { label:'엔케팔린 회수', value:earned },
+          { label:'엔케팔린 소모', value:cost },
+        ])}
+        ${guessRows || legacyRows ? `<section class="card-attempts"><h3>TRY 기록</h3>
+          ${guessRows ? `<ol class="result-tries">${guessRows}</ol>` : `<div class="deck-card-grid">${legacyRows}</div>`}
+        </section>` : ''}
       `;
     }
+    function buildEgoCardHTML(record) { return buildClueQuizCardHTML(record, false); }
+    function eqShareResult() { if (eqLastRecord) showResultCard(eqLastRecord); }
+    function buildEgoGiftCardHTML(record) { return buildClueQuizCardHTML(record, true); }
     function gqShareResult() { if (gqLastRecord) showResultCard(gqLastRecord); }
 
     let cardSpoilerHidden = false;
+    let cardPreviousOverflow = '';
 
     function applyCardSpoilerState() {
       const blurEl = document.getElementById('cardIdentityBlur');
@@ -2686,7 +2949,9 @@
       if (!blurEl || !btn) return;
       blurEl.classList.toggle('spoiler', cardSpoilerHidden);
       if (infoRow) infoRow.classList.toggle('spoiler', cardSpoilerHidden);
-      btn.textContent = cardSpoilerHidden ? '👁️ 정답 보기' : '🙈 정답 가리기';
+      resultCardEl.classList.toggle('is-spoiler-hidden', cardSpoilerHidden);
+      btn.textContent = cardSpoilerHidden ? '정답 보기' : '정답 가리기';
+      btn.setAttribute('aria-expanded', String(!cardSpoilerHidden));
     }
 
     function toggleCardSpoiler() {
@@ -2696,72 +2961,67 @@
 
     function showResultCard(record) {
       currentCardRecord = record;
-      cardSpoilerHidden = record.mode === 'daily';
+      cardSpoilerHidden = false;
+      resultCardEl.classList.remove('is-spoiler-hidden');
       resultCardEl.innerHTML = record.mode === 'deck' ? buildDeckCardHTML(record) : record.mode === 'skill' ? buildSkillCardHTML(record)
         : record.mode === 'ego' ? buildEgoCardHTML(record) : record.mode === 'egogift' ? buildEgoGiftCardHTML(record) : buildCardHTML(record);
       applyCardSpoilerState();
-      cardModal.style.display = '';
-      document.body.style.overflow = 'hidden';
+      if (!cardModal.open) {
+        cardPreviousOverflow = document.body.style.overflow;
+        cardModal.showModal();
+        document.body.style.overflow = 'hidden';
+      }
+      resultCardEl.parentElement.scrollTop = 0;
+      document.getElementById('closeCardBtn').focus({ preventScroll:true });
       animRiseIn(resultCardEl.querySelectorAll(':scope > *'), 55);
     }
 
     function closeResultCard() {
-      cardModal.style.display = 'none';
-      document.body.style.overflow = '';
+      cardModal.close();
+      document.body.style.overflow = cardPreviousOverflow;
       currentCardRecord = null;
-    }
-
-    function corsProxyUrl(url) {
-      if (!url) return '';
-      const noScheme = url.replace(/^https:\/\//i, 'ssl:').replace(/^http:\/\//i, '');
-      return `https://images.weserv.nl/?url=${encodeURIComponent(noScheme)}`;
     }
 
     async function captureCardCanvas() {
       // 등장 연출이 남긴 인라인 transform/opacity를 걷어내고 캡처한다
       // (애니메이션이 끝나지 않은 상태로 저장하면 카드가 어긋나거나 흐리게 찍힌다).
       resultCardEl.querySelectorAll('*').forEach(el => { el.style.transform = ''; el.style.opacity = ''; });
-      const imgEl = resultCardEl.querySelector('.card-identity img');
-      const originalSrc = imgEl ? imgEl.src : null;
-      if (imgEl && originalSrc) {
-        await new Promise(resolve => {
-          imgEl.onload = resolve;
-          imgEl.onerror = resolve;
-          imgEl.crossOrigin = 'anonymous';
-          imgEl.src = corsProxyUrl(originalSrc);
-        });
-      }
-      try {
-        return await html2canvas(resultCardEl, { backgroundColor: '#1a1714', scale: 2, useCORS: true, allowTaint: true, logging: false });
-      } finally {
-        if (imgEl && originalSrc) {
-          imgEl.removeAttribute('crossorigin');
-          imgEl.src = originalSrc;
-        }
-      }
+      await Promise.allSettled([...resultCardEl.querySelectorAll('img')].map(img => {
+        img.loading = 'eager';
+        return img.decode();
+      }));
+      return html2canvas(resultCardEl, { backgroundColor:'#1a1714', scale:2, useCORS:true, logging:false,
+        onclone: doc => {
+          const pane = doc.querySelector('.result-card-scroll');
+          pane.scrollTop = 0;
+          pane.style.overflow = 'visible';
+          pane.parentElement.style.maxHeight = 'none';
+        },
+      });
     }
 
     async function saveCardAsImage() {
-      if (!currentCardRecord) return;
+      const record = currentCardRecord;
+      if (!record) return;
       const btn = document.getElementById('saveCardBtn');
       btn.disabled = true;
       btn.textContent = '저장 중...';
-      modalActionsEl.style.display = 'none';
       try {
         const canvas = await captureCardCanvas();
         const link = document.createElement('a');
-        const no = currentCardRecord.mode === 'deck' ? '덱' : currentCardRecord.mode === 'skill' ? '스킬'
-          : currentCardRecord.mode === 'ego' ? 'EGO' : currentCardRecord.mode === 'egogift' ? '기프트'
-          : currentCardRecord.challengeNo ? `#${currentCardRecord.challengeNo}` : 'R';
-        const date = (currentCardRecord.date || todayKey()).replace(/-/g, '');
+        const no = record.mode === 'deck' ? '덱' : record.mode === 'skill' ? '스킬'
+          : record.mode === 'ego' ? 'EGO' : record.mode === 'egogift' ? '기프트'
+          : record.challengeNo ? `#${record.challengeNo}` : 'R';
+        const date = String(record.date || todayKey()).replace(/-/g, '');
         link.download = `limbus-두들-${no}-${date}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       } catch(e) {
         console.error('이미지 저장 실패:', e);
-        alert('이미지 저장에 실패했습니다.');
+        alert(location.protocol === 'file:' && e.name === 'SecurityError'
+          ? '파일로 연 화면에서는 이미지 저장이 제한됩니다. limquiz.vercel.app에서 저장해 주세요.'
+          : '이미지 저장에 실패했습니다.');
       } finally {
-        modalActionsEl.style.display = '';
         btn.disabled = false;
         btn.textContent = '이미지 저장';
       }
@@ -2773,7 +3033,6 @@
       const orig = btn.textContent;
       btn.disabled = true;
       btn.textContent = '복사 중...';
-      modalActionsEl.style.display = 'none';
       try {
         const canvas = await captureCardCanvas();
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
@@ -2786,7 +3045,6 @@
         alert('클립보드 복사에 실패했습니다. 이미지 저장을 이용해주세요.');
         btn.textContent = orig;
       } finally {
-        modalActionsEl.style.display = '';
         btn.disabled = false;
       }
     }
@@ -2853,43 +3111,7 @@
     }
 
     // ── anime.js 연출 공통 헬퍼 ───────────────────────────────
-    // 모든 연출은 "있으면 좋은 것"이다. CDN 로드 실패나 OS의 '동작 줄이기' 설정에서도
-    // 게임 진행엔 지장이 없어야 하므로, 실패는 조용히 무시하고 최종 상태만 보장한다.
-    const animMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    // OS의 '동작 줄이기'(Windows: 설정 > 접근성 > 시각 효과 > 애니메이션 효과)를 기본값으로
-    // 따르되, 그걸 켜둔 채로 이 사이트의 연출만 보고 싶은 경우를 위해 토글로 덮어쓸 수 있게
-    // 한다. 저장값이 없으면(null) OS 설정을 그대로 따른다.
-    const MOTION_PREF_KEY = 'limbus_motion_pref';
-    function motionPref() {
-      try { const v = localStorage.getItem(MOTION_PREF_KEY); return v === 'on' || v === 'off' ? v : null; }
-      catch (e) { return null; }
-    }
-    // 기본값은 '켜짐'. OS의 '동작 줄이기'를 켜둔 사람도 이 사이트의 연출은 보고 싶다는
-    // 요청이 있었다. 대신 토글로 언제든 끌 수 있고, 그 선택은 저장된다.
-    function motionOn() {
-      const p = motionPref();
-      if (p) return p === 'on';
-      return true;
-    }
-    // CSS(.reduce-motion)와 JS(animEnabled) 양쪽이 같은 판단을 쓰도록 루트 클래스로 반영
-    function applyMotionPref() {
-      document.documentElement.classList.toggle('reduce-motion', !motionOn());
-      const on = motionOn();
-      const auto = !motionPref();
-      document.querySelectorAll('.motion-toggle-btn').forEach(btn => {
-        btn.textContent = on ? '✨ 연출 켜짐' : '💤 연출 꺼짐';
-        btn.title = on
-          ? '판정 칸 뒤집기 등 연출이 재생됩니다. 눌러서 끄기' + (auto ? ' (현재 시스템 설정을 따르는 중)' : '')
-          : '연출이 꺼져 있습니다. 눌러서 켜기' + (auto ? ' (시스템의 \'동작 줄이기\' 설정을 따르는 중)' : '');
-      });
-    }
-    function toggleMotionPref() {
-      try { localStorage.setItem(MOTION_PREF_KEY, motionOn() ? 'off' : 'on'); } catch (e) {}
-      applyMotionPref();
-    }
-    // CSS 키프레임 연출은 anime 로드 여부와 무관하게 돌아가므로 '동작 줄이기'만 본다.
-    function motionEnabled() { return motionOn(); }
-    function animEnabled() { return typeof anime !== 'undefined' && motionEnabled(); }
+    function animEnabled() { return typeof anime !== 'undefined'; }
     function animEls(target) {
       if (!target) return [];
       if (typeof target === 'string') return [...document.querySelectorAll(target)];
@@ -3022,17 +3244,6 @@
       </div>`;
     }
 
-    // 모드별 플레이 비중을 가로 한 줄로 (누적 막대)
-    function chartSplitBar(parts) {
-      const total = parts.reduce((s, p) => s + p.value, 0);
-      if (!total) return '';
-      const segs = parts.filter(p => p.value > 0).map(p =>
-        `<div class="chart-split-seg" style="background:${p.color}" data-split-w="${(p.value / total * 100).toFixed(2)}" title="${escapeHtml(p.label)} ${p.value}"></div>`).join('');
-      const legend = parts.filter(p => p.value > 0).map(p =>
-        `<span class="chart-legend-item"><i style="background:${p.color}"></i>${escapeHtml(p.label)} <strong>${p.value}</strong></span>`).join('');
-      return `<div class="chart-split"><div class="chart-split-track">${segs}</div><div class="chart-legend">${legend}</div></div>`;
-    }
-
     // 최근 N일 플레이 수 (세로 막대). days: [{label, count}]
     function chartActivity(days) {
       const max = Math.max(1, ...days.map(d => d.count));
@@ -3070,7 +3281,6 @@
       if (!root) return;
       const arcs = [...root.querySelectorAll('.chart-donut-arc')];
       const bars = [...root.querySelectorAll('[data-bar-h]')];
-      const splits = [...root.querySelectorAll('[data-split-w]')];
       const dists = [...root.querySelectorAll('[data-dist-w]')];
       const lines = [...root.querySelectorAll('.chart-spark-line')];
       const counts = [...root.querySelectorAll('[data-count-to]')];
@@ -3080,7 +3290,6 @@
       const applyFinal = () => {
         arcs.forEach(a => { a.style.strokeDashoffset = a.dataset.arcTo; });
         bars.forEach(b => { b.style.height = `${b.dataset.barH}%`; });
-        splits.forEach(s => { s.style.width = `${s.dataset.splitW}%`; });
         dists.forEach(d => { d.style.width = `${d.dataset.distW}%`; });
         lines.forEach(l => { l.style.strokeDashoffset = '0'; });
         counts.forEach(c => { c.textContent = `${c.dataset.countTo}${c.dataset.countSuffix || ''}`; });
@@ -3094,7 +3303,6 @@
         duration: 1100, delay: 120 + i * 80, ease: 'outExpo',
       }));
       bars.forEach((b, i) => { b.style.height = '0%'; animRun('bar', b, { height: `${b.dataset.barH}%`, duration: 620, delay: i * 28, ease: 'outCubic' }); });
-      splits.forEach((s, i) => { s.style.width = '0%'; animRun('split', s, { width: `${s.dataset.splitW}%`, duration: 760, delay: i * 70, ease: 'outCubic' }); });
       dists.forEach((d, i) => { d.style.width = '0%'; animRun('dist', d, { width: `${d.dataset.distW}%`, duration: 640, delay: 80 + i * 55, ease: 'outCubic' }); });
       lines.forEach(l => {
         try {
@@ -3123,10 +3331,10 @@
       scrollAnswerRevealIntoCenter();
       // 정답 공개 등장(패널 페이드 → 정보 카드 스태거 → 이미지 팝)은 .answer-reveal
       // CSS 키프레임이 전담한다. 결과를 못 보게 되는 실패가 없어야 하기 때문.
-      if (won) {
-        fireFanfare();
-        const shareSlot = document.getElementById('answerShareSlot');
-        if (shareSlot) shareSlot.appendChild(shareBtn);
+      if (won) fireFanfare();
+      const shareSlot = document.getElementById('answerShareSlot');
+      if (shareSlot && lastGameRecord) {
+        shareSlot.appendChild(shareBtn);
         shareBtn.style.display = 'inline-block';
       }
       if (mode === 'daily') {
@@ -3242,14 +3450,12 @@
             ? managerResultSummaryHTML(grade, savedAttempts, savedAttempts, 0, 'daily', balanced)
             : managerAssessmentHTML(grade, savedAttempts, savedAttempts, 0, 'daily'));
           updateImgPrefButtons();
-          if (saved.won) {
-            const records = loadResultRecordsV2();
-            lastGameRecord = [...records].reverse().find(r => r.mode === 'daily' && r.date === todayKey()) || null;
-            if (lastGameRecord) {
-              const shareSlot = document.getElementById('answerShareSlot');
-              if (shareSlot) shareSlot.appendChild(shareBtn);
-              shareBtn.style.display = 'inline-block';
-            }
+          const records = loadResultRecordsV2();
+          lastGameRecord = records.findLast(r => r.mode === 'daily' && r.date === todayKey()) || null;
+          if (lastGameRecord) {
+            const shareSlot = document.getElementById('answerShareSlot');
+            if (shareSlot) shareSlot.appendChild(shareBtn);
+            shareBtn.style.display = 'inline-block';
           }
         }
         messageEl.insertAdjacentHTML('beforeend', dailyDirectiveNavigationHTML('daily'));
@@ -3290,34 +3496,26 @@
     document.getElementById('homeEgoGiftQuizCard').addEventListener('click', () => gqGoToEgoGiftQuiz('daily'));
     document.getElementById('homeEgoGiftRandomCard').addEventListener('click', () => gqGoToEgoGiftQuiz('random'));
     document.getElementById('gqBackBtn').addEventListener('click', gqGoHome);
-    // 기록 초기화는 현재 선택된 탭의 기록만 지운다 (전체 탭이면 전부)
-    function recordFilterLabel() {
-      return Object.hasOwn(VISUAL_MODE_LABELS, recordFilter) ? VISUAL_MODE_LABELS[recordFilter] : recordFilter === 'directives' ? '오늘의 지령' : recordFilter === 'random' ? '인격 랜덤'
-        : recordFilter === 'deck' ? '덱 퀴즈' : recordFilter === 'skill' ? '스킬 퀴즈'
-        : recordFilter === 'ego-random' ? 'EGO 랜덤' : recordFilter === 'egogift-random' ? '기프트 랜덤' : '';
-    }
-    function updateClearRecordsBtn() {
-      const label = recordFilterLabel();
-      clearRecordsBtn.textContent = label ? `${label} 기록 초기화` : '기록 초기화';
-    }
-    ['recTabDirectives','recTabAll','recTabRandom','recTabDeck','recTabSkill','recTabEgo','recTabEgoGift','recTabCharacter','recTabBoss','recTabPanic'].forEach(id => {
-      document.getElementById(id).addEventListener('click', e => {
-        recordFilter = id === 'recTabCharacter' ? 'character' : id === 'recTabBoss' ? 'boss' : id === 'recTabPanic' ? 'panic' : id === 'recTabDirectives' ? 'directives' : id === 'recTabAll' ? 'all'
-          : id === 'recTabRandom' ? 'random' : id === 'recTabDeck' ? 'deck'
-          : id === 'recTabSkill' ? 'skill' : id === 'recTabEgo' ? 'ego-random' : 'egogift-random';
-        document.querySelectorAll('.rec-tab').forEach(t => t.classList.remove('active'));
-        e.currentTarget.classList.add('active');
-        updateClearRecordsBtn();
-        renderRecordsHome();
+    recordFilterSelect.addEventListener('change', () => {
+      homeRecordPage = 1;
+      renderRecordsHome(false);
+    });
+    [[homeRecordPrevious, -1], [homeRecordNext, 1]].forEach(([button, step]) => {
+      button.addEventListener('click', () => {
+        homeRecordPage += step;
+        renderRecordsHome(false);
+        homeResultRecordsEl.focus({ preventScroll:true });
+        homeResultRecordsEl.scrollIntoView({ block:'start' });
       });
     });
     clearRecordsBtn.addEventListener('click', () => {
-      const label = recordFilterLabel();
-      if (!confirm(label ? `${label} 플레이 기록을 모두 삭제할까요?` : '저장된 플레이 기록을 모두 삭제할까요?')) return;
-      if (recordFilter === 'all') {
+      const filter = recordFilterSelect.value;
+      const label = filter === 'all' ? '저장된' : recordFilterSelect.selectedOptions[0].textContent;
+      if (!confirm(`${label} 플레이 기록을 모두 삭제할까요?`)) return;
+      if (filter === 'all') {
         localStorage.removeItem(RESULT_STORAGE_KEY_V2);
       } else {
-        saveResultRecordsV2(loadResultRecordsV2().filter(r => !recordMatchesFilter(r)));
+        saveResultRecordsV2(loadResultRecordsV2().filter(r => !recordMatchesFilter(r, filter)));
       }
       renderRecordsHome();
     });
@@ -3331,10 +3529,12 @@
     document.getElementById('statsBtn').addEventListener('click', openStats);
     document.getElementById('statsCloseBtn').addEventListener('click', closeStats);
     document.getElementById('statsBackdrop').addEventListener('click', closeStats);
+    document.getElementById('statsModal').addEventListener('keydown', e => { if (e.key === 'Escape') closeStats(); });
     document.getElementById('closeCardBtn').addEventListener('click', closeResultCard);
     document.getElementById('saveCardBtn').addEventListener('click', saveCardAsImage);
     document.getElementById('copyCardBtn').addEventListener('click', copyCardToClipboard);
-    document.getElementById('modalBackdrop').addEventListener('click', closeResultCard);
+    cardModal.addEventListener('click', event => { if (event.target === cardModal) closeResultCard(); });
+    cardModal.addEventListener('cancel', event => { event.preventDefault(); closeResultCard(); });
     resultCardEl.addEventListener('click', e => {
       if (e.target.closest('#cardSpoilerToggle')) toggleCardSpoiler();
     });
@@ -3698,7 +3898,7 @@
       sqStopRoulette();
       const answer = sqIdentity;
       const answerImg = pickIdImg(answer);
-      if (!motionEnabled() || !answerImg) return false;
+      if (!answerImg) return false;
       const pool = DATA.filter(d => d !== answer && pickIdImg(d));
       if (pool.length < 3) return false;
       for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
@@ -3994,7 +4194,7 @@
         sqResultSaved = true;
         const records = loadResultRecordsV2();
         const record = {
-          mode: 'skill', date: todayKey(), answerName: id['인격명'],
+          mode: 'skill', date: todayKey(), answerName: id['인격명'], identityId:id.ID,
           total: totalItems, solved: totalItems - gaveUpItems, success: !anyGaveUp,
           submits: sqSubmitCount, hints: sqHintsUsed,
           sinner: id['수감자'], grade: id['성급'], img: pickIdImg(id),
@@ -4540,7 +4740,7 @@
       });
       if (result.every(j => j === 'green')) {
         dbRenderResult(false);
-        if (motionEnabled()) fireFanfare();
+        fireFanfare();
         return;
       }
       dbRenderSlots();
@@ -4582,9 +4782,8 @@
       dbRenderResult(true);
     }
 
-    function dbAnswerLineupHTML() {
-      const fixedOrders = new Set(dbMainSlotsSorted().map(slot => slot.order));
-      return dbSlots.map((card, index) => {
+    function dbAnswerLineupHTML(cards = dbSlots, fixedOrders = new Set(dbMainSlotsSorted().map(slot => slot.order))) {
+      return cards.map((card, index) => {
         if (!card || card['인격명'] === '없음') return '';
         const name = escapeHtml(card['인격명']);
         const img = pickIdImg(card);
@@ -4663,8 +4862,12 @@
       dbResultShown = true;
       const records = loadResultRecordsV2();
       dbLastRecord = {
-        mode: 'deck', date: todayKey(), deckName: dbDeck.deckName,
+        mode: 'deck', date: todayKey(), deckName: dbDeck.deckName, deckId:dbDeck.id,
         submits: dbSubmitCount, hints: dbHintsUsed, success: !gaveUp,
+        lineup:dbSlots.map(card => card && card['인격명'] !== '없음' ? {
+          '인격명':card['인격명'], '이미지(일반)':card['이미지(일반)'], '이미지(각성)':card['이미지(각성)'],
+        } : null),
+        fixedOrders:dbMainSlotsSorted().map(slot => slot.order),
         judges: dbJudgeHistory.slice(),
       };
       records.push(dbLastRecord);
@@ -5207,17 +5410,12 @@
     function updateEqCardState() {
       const card = document.getElementById('homeEgoQuizCard');
       const randomCard = document.getElementById('homeEgoRandomCard');
-      const desc = document.getElementById('homeEgoQuizDesc');
-      const no = document.getElementById('homeEgoNo');
       const ready = EGO_LIST.length > 0;
-      card.classList.toggle('mode-card-disabled', !ready);
-      randomCard.classList.toggle('mode-card-disabled', !ready);
-      no.textContent = `오늘의 EGO #${getDailyChallengeNo()}`;
-      if (desc) desc.textContent = ready ? '힌트를 선택하고 오늘의 EGO를 맞혀보세요' : '데이터 준비 중입니다';
+      card.disabled = randomCard.disabled = !ready;
       const state = eqLoadDailyState();
       const record = eqFindTodayRecord();
       const spent = record ? directiveRecordCost(record) : (state?.guessIds?.length || 0) + eqSavedHintCount(state);
-      updateClueDirectiveScore('Ego', 'ego', record || (state?.done ? state : null), spent);
+      updateHomeDirectiveScore('Ego', 'ego', record || (state?.done ? state : null), spent);
     }
     function eqGoToEgoQuiz(nextMode = 'daily') {
       if (!EGO_LIST.length) return;
@@ -5241,8 +5439,12 @@
     }
     function eqPickEgo() {
       const previousId = eqEgo?.ID;
+      const state = eqMode === 'daily' ? eqLoadDailyState() : null;
+      const existing = eqMode === 'daily' ? eqFindTodayRecord() : null;
       if (eqMode === 'daily') {
-        eqEgo = getDailyAnswer(EGO_LIST);
+        const savedId = existing?.egoId ?? state?.answerId;
+        eqEgo = EGO_LIST.find(e => savedId != null && String(e.ID) === String(savedId)) ||
+          EGO_LIST.find(e => !!existing?.answerName && eqAnswerText(e) === existing.answerName) || getDailyAnswer(EGO_LIST);
       } else {
         const pool = EGO_LIST.length > 1 ? EGO_LIST.filter(e => String(e.ID) !== String(previousId)) : EGO_LIST;
         eqEgo = pool[Math.floor(Math.random() * pool.length)];
@@ -5250,7 +5452,6 @@
       eqNameDone = false; eqNameGaveUp = false; eqSubmitCount = 0; eqLastRecord = null; eqResultSaved = false;
       eqGuessHistory = []; eqWrongGuesses = new Set(); eqOpenedHints = new Set(); eqResourceHints = {}; eqLegacyHintCost = 0; eqEffectRevealCount = 0;
       if (eqMode !== 'daily') return;
-      const state = eqLoadDailyState();
       if (state && String(state.answerId) === String(eqEgo.ID)) {
         const restoredHints = eqRestoredHintState(state);
         eqOpenedHints = restoredHints.keys; eqResourceHints = restoredHints.resources; eqLegacyHintCost = restoredHints.legacyCost; eqEffectRevealCount = restoredHints.effectReveals;
@@ -5261,7 +5462,6 @@
         eqSubmitCount = eqGuessHistory.length;
         eqNameDone = !!state.done; eqNameGaveUp = !!state.gaveUp;
       }
-      const existing = eqFindTodayRecord();
       if (existing) {
         if (!eqTotalHints()) {
           const restoredHints = eqRestoredHintState(existing);
@@ -5397,10 +5597,10 @@
         <div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 EGO' : 'EGO'} 정답!` : eqNameGaveUp ? `${daily ? '오늘' : '이번'} 문제를 포기했습니다` : '엔케팔린 소진 · 지령 실패'}</div>
         <div class="sq-result-name">${escapeHtml(eqAnswerText(e))}</div>
         ${managerResultSummaryHTML(managerGrade, totalCost, eqSubmitCount, hintsUsed, 'ego', balanced)}
-        ${daily ? dailyDirectiveNavigationHTML('ego') : ''}
         ${resultImage}
         <div class="qz-panel">${rows}</div>
         <div class="eq-wordle-shell" style="margin-top:18px">${eqGuessBoardHTML(false)}</div>
+        ${daily ? dailyDirectiveNavigationHTML('ego') : ''}
         <div class="sq-result-stat">${daily ? '내일 새로운 EGO가 출제됩니다' : '다음 문제는 새로운 무작위 EGO입니다'}</div>
         <div class="sq-result-actions"><button class="secondary" onclick="eqShareResult()">📋 결과 공유</button>${daily ? '' : '<button onclick="eqNextRandom()">다음 랜덤 EGO</button>'}<button onclick="eqGoHome()">홈으로</button></div>
       </div>`;
@@ -5528,13 +5728,6 @@
       animSlideIn(el.firstElementChild);
     }
 
-    function updateGqCardState() {
-      const card = document.getElementById('homeEgoGiftQuizCard');
-      const desc = document.getElementById('homeEgoGiftQuizDesc');
-      const ready = EGO_GIFTS.length > 0;
-      card.classList.toggle('mode-card-disabled', !ready);
-      desc.textContent = ready ? '아무 정보 없이 EGO 기프트 이름을 맞혀라 (힌트로 정보 공개)' : '데이터 준비 중입니다';
-    }
     function gqGoToEgoGiftQuiz() {
       if (!EGO_GIFTS.length) return;
       homeScreen.style.display = 'none';
@@ -5826,7 +6019,7 @@
     }
     function gqAnimateHintReveal(key) {
       const button = document.querySelector(`#gq-hint-panel [data-hint-key="${key}"]`);
-      if (!button || !motionEnabled()) return;
+      if (!button) return;
       button.classList.remove('gq-hint-revealing');
       void button.offsetWidth;
       button.classList.add('gq-hint-revealing');
@@ -5968,18 +6161,13 @@
     function updateGqCardState() {
       const card = document.getElementById('homeEgoGiftQuizCard');
       const randomCard = document.getElementById('homeEgoGiftRandomCard');
-      const desc = document.getElementById('homeEgoGiftQuizDesc');
-      const no = document.getElementById('homeEgoGiftNo');
       const ready = EGO_GIFTS.length > 0;
-      card?.classList.toggle('mode-card-disabled', !ready);
-      randomCard?.classList.toggle('mode-card-disabled', !ready);
-      if (no) no.textContent = `오늘의 기프트 #${getDailyChallengeNo()}`;
-      if (desc) desc.textContent = ready ? '힌트를 열고 오늘의 기프트를 맞혀보세요' : '데이터 준비 중입니다';
+      card.disabled = randomCard.disabled = !ready;
       const state = gqLoadDailyState();
       const record = gqFindTodayRecord();
       const tries = state?.guessIds?.length || 0;
       const hints = (state?.hintKeys?.length || 0) + (state?.effectRevealCount || 0);
-      updateClueDirectiveScore('EgoGift', 'egogift', record || (state?.done ? state : null), record ? directiveRecordCost(record) : tries + hints);
+      updateHomeDirectiveScore('EgoGift', 'egogift', record || (state?.done ? state : null), record ? directiveRecordCost(record) : tries + hints);
     }
     function gqGoToEgoGiftQuiz(nextMode = 'daily') {
       if (!EGO_GIFTS.length) return;
@@ -5999,8 +6187,14 @@
     }
     function gqPickGift() {
       const previousId = gqGift?.ID;
-      if (gqMode === 'daily') gqGift = getDailyAnswer(EGO_GIFTS);
-      else {
+      const state = gqMode === 'daily' ? gqLoadDailyState() : null;
+      const existing = gqMode === 'daily' ? gqFindTodayRecord() : null;
+      if (gqMode === 'daily') {
+        const savedId = existing?.giftId ?? state?.answerId;
+        const nameMatches = existing?.answerName ? EGO_GIFTS.filter(g => g['이름'] === existing.answerName) : [];
+        gqGift = EGO_GIFTS.find(g => savedId != null && String(g.ID) === String(savedId)) ||
+          (nameMatches.length === 1 ? nameMatches[0] : getDailyAnswer(EGO_GIFTS));
+      } else {
         const pool = EGO_GIFTS.length > 1 ? EGO_GIFTS.filter(g => String(g.ID) !== String(previousId)) : EGO_GIFTS;
         gqGift = pool[Math.floor(Math.random() * pool.length)];
       }
@@ -6008,7 +6202,6 @@
       gqOpenedHints = new Set(); gqEffectRevealCount = 0;
       gqGuessHistory = []; gqWrongGuesses = new Set();
       if (gqMode !== 'daily') return;
-      const state = gqLoadDailyState();
       if (state && String(state.answerId) === String(gqGift.ID)) {
         (state.guessIds || []).forEach(id => {
           const gift = EGO_GIFTS.find(g => String(g.ID) === String(id));
@@ -6018,7 +6211,6 @@
         gqEffectRevealCount = Math.max(0, Number(state.effectRevealCount) || 0);
         gqSubmitCount = gqGuessHistory.length; gqHintsUsed = gqTotalHints(); gqNameDone = !!state.done; gqNameGaveUp = !!state.gaveUp;
       }
-      const existing = gqFindTodayRecord();
       if (existing) {
         if (!gqGuessHistory.length && Array.isArray(existing.guessIds)) existing.guessIds.forEach(id => {
           const gift = EGO_GIFTS.find(g => String(g.ID) === String(id));
@@ -6092,7 +6284,7 @@
         document.getElementById('gq-card').querySelectorAll('button').forEach(button => button.disabled = true);
         animCorrectPop(hint);
         if (gqMode === 'daily') gqSaveDailyState(true);
-        setTimeout(gqRenderResult, motionEnabled() ? 520 : 0); return;
+        setTimeout(gqRenderResult, 520); return;
       }
       if (gqSubmitCount + gqTotalHints() >= ENKEPHALIN_ALLOCATION.egogift) {
         gqNameDone = true; gqNameGaveUp = false;
@@ -6153,7 +6345,8 @@
       ].join('');
       const resultImage = g['아이콘'] ? `<div class="qz-image-row qz-result-image"><img src="${escapeHtml(g['아이콘'])}" alt="${escapeHtml(g['이름'])}" onerror="this.style.display='none'"></div>` : '';
       const failText = gqNameGaveUp ? `${daily ? '오늘' : '이번'} 문제를 포기했습니다` : '엔케팔린 소진 · 지령 실패';
-      resultEl.innerHTML = `<div class="panel"><div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 기프트' : '기프트'} 정답!` : failText}</div><div class="sq-result-name">${escapeHtml(g['이름'])}</div>${managerResultSummaryHTML(managerGrade, totalCost, gqSubmitCount, hintsUsed, 'egogift', balanced)}${daily ? dailyDirectiveNavigationHTML('egogift') : ''}${resultImage}<div class="qz-panel">${rows}</div><div class="eq-wordle-shell" style="margin-top:18px">${gqGuessBoardHTML(false)}</div>
+      resultEl.innerHTML = `<div class="panel"><div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 기프트' : '기프트'} 정답!` : failText}</div><div class="sq-result-name">${escapeHtml(g['이름'])}</div>${managerResultSummaryHTML(managerGrade, totalCost, gqSubmitCount, hintsUsed, 'egogift', balanced)}${resultImage}<div class="qz-panel">${rows}</div><div class="eq-wordle-shell" style="margin-top:18px">${gqGuessBoardHTML(false)}</div>
+        ${daily ? dailyDirectiveNavigationHTML('egogift') : ''}
         <div class="sq-result-actions"><button class="secondary" onclick="gqShareResult()">📋 결과 공유</button>${daily ? '' : '<button onclick="gqNextRandom()">다음 랜덤 기프트</button>'}<button onclick="gqGoHome()">홈으로</button></div></div>`;
       updateGqCardState(); renderDailyActivityHome();
       animResultStagger(resultEl.querySelector('.panel'));
@@ -6193,9 +6386,7 @@
     }
     // 일반 업데이트 기록은 자동으로 띄우지 않고 사용자가 버튼을 눌렀을 때만 연다.
     // 연출 토글은 스타일만 changelog-btn을 빌려 쓰므로 업데이트 기록 열기에서 제외한다.
-    document.querySelectorAll('.changelog-btn:not(.motion-toggle-btn)').forEach(btn => btn.addEventListener('click', () => openChangelog()));
-    document.querySelectorAll('.motion-toggle-btn').forEach(btn => btn.addEventListener('click', toggleMotionPref));
-    applyMotionPref();
+    document.querySelectorAll('.changelog-btn').forEach(btn => btn.addEventListener('click', () => openChangelog()));
     document.getElementById('changelogCloseBtn').addEventListener('click', closeChangelog);
     document.getElementById('changelogBackdrop').addEventListener('click', closeChangelog);
 
@@ -6254,7 +6445,6 @@
       modal.classList.remove('is-opening', 'is-closing');
       modal.style.display = '';
       document.body.style.overflow = 'hidden';
-      if (!motionEnabled()) return;
       void modal.offsetWidth;
       modal.classList.add('is-opening');
       newIdentityAnimationTimer = setTimeout(() => modal.classList.remove('is-opening'), 700);
@@ -6268,7 +6458,6 @@
         modal.style.display = 'none';
         document.body.style.overflow = '';
       };
-      if (!motionEnabled()) { finish(); return; }
       modal.classList.remove('is-opening');
       modal.classList.add('is-closing');
       newIdentityAnimationTimer = setTimeout(finish, 240);
@@ -6387,6 +6576,7 @@
           : [LATEST_EGO_ID].filter(Boolean);
         identityUpdatesLoadFinished = true;
         updateLatestContentStatus();
+        refreshHomeDirectiveArtwork();
         maybeShowNewIdentityPopup();
       })
       .catch(err => {
@@ -6396,6 +6586,16 @@
       });
 
     // ── 데이터 로드 ──────────────────────────────────────────
+    const homeDirectiveObserver = new IntersectionObserver(([entry]) => {
+      homeDirectiveInView = entry.isIntersecting;
+      if (entry.isIntersecting) refreshHomeDirectiveArtwork();
+      else syncHomeDirectiveRotation();
+    });
+    homeDirectiveObserver.observe(document.querySelector('.daily .home-mode-grid'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) syncHomeDirectiveRotation();
+      else refreshHomeDirectiveArtwork();
+    });
     updateImgPrefButtons();
     updateHomeDailyStatus();
     updateEqCardState();
@@ -6413,6 +6613,7 @@
         countEl.textContent = DATA.length;
         updateLatestContentStatus();
         updateHomeDailyStatus();
+        refreshHomeDirectiveArtwork();
         if (gameScreen.style.display !== 'none') { switchMode(mode, true); }
         if (skillQuizScreen.style.display !== 'none' && !sqIdentity) { sqInit(); }
         dbTryAutoInit();
@@ -6431,6 +6632,7 @@
         EQ_EGO_NAMES = EGO_LIST.filter(e => e['이름']).map(eqAnswerText).sort((a, b) => a.localeCompare(b, 'ko-KR'));
         updateLatestContentStatus();
         updateEqCardState();
+        refreshHomeDirectiveArtwork();
         maybeShowNewIdentityPopup();
       })
       .catch(err => {
@@ -6444,6 +6646,7 @@
         EGO_GIFTS.forEach(g => { if (g['이름']) giftNameSet.add(g['이름']); });
         GQ_GIFT_NAMES = [...giftNameSet].sort((a, b) => a.localeCompare(b, 'ko-KR'));
         updateGqCardState();
+        refreshHomeDirectiveArtwork();
       })
       .catch(err => {
         console.error('EGO 기프트 데이터 로드 실패:', err);

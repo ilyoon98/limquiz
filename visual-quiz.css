@@ -38,7 +38,7 @@ select{max-width:360px}
 .setup .scope-note{font-size:13px;margin:8px 0 24px}
 .setup-actions{display:flex;gap:10px;flex-wrap:wrap}
 .setup .rules{margin-top:22px;font-size:13px}
-.game-bar{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}
+.game-bar{padding:14px 24px;border-bottom:1px solid var(--border);color:var(--muted);font-size:13px}
 .quiz-layout{display:grid;grid-template-columns:36% 64%;align-items:start}
 .portrait{margin:0;display:flex;flex-direction:column;padding:28px;border-right:1px solid var(--border);background:#171513;align-self:stretch}
 .image-well{min-height:300px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#302b25,transparent 72%)}
@@ -81,7 +81,6 @@ h2{font-size:24px;line-height:1.4;word-break:keep-all}
 footer{font-size:12px;color:var(--muted);line-height:1.9;padding-bottom:16px}
 footer a{color:var(--muted)}
 .notice{padding:12px 16px;border:1px solid var(--button);border-radius:10px;color:#ffd98a;font-size:13px}
-.game-bar button{font-size:11px;padding:4px 8px;min-height:32px;white-space:nowrap}
 .entry-panel{padding:16px;border:1px solid #554a3b;border-radius:14px;background:#191816}
 .entry-panel label{font-size:12px;color:var(--muted)}
 .answer-input-wrap{flex:1;min-width:0;position:relative}
@@ -114,7 +113,6 @@ footer a{color:var(--muted)}
 .session-entry span{letter-spacing:0;line-height:1.6}
 .try-card.incorrect{border-color:#87564f;background:#302320}
 .try-card.incorrect span{color:#efafa3}
-.reduce-motion *{scroll-behavior:auto!important;transition:none!important}
 
 @media(max-width:640px){body{padding:16px}
 .topbar{margin-bottom:20px}
@@ -142,5 +140,5 @@ figcaption{margin-top:12px}
 .clue-panel{padding:0 12px 12px}
 .quiz-cost-ledger strong{font-size:12px}
 .quiz-cost-ledger span{font-size:10px}
-.game-bar{gap:8px;font-size:11px}
+.game-bar{font-size:11px}
 }

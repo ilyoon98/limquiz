@@ -47,6 +47,10 @@ gqMode='daily';gqOpenedHints=new Set(['packs','keyword','affinities']);gqSaveDai
 assert(gqOpenedHints.has('packs'));assert.equal(gqTotalHints(),3);assert.equal(gqGuessHistory.length,1);
 assert.equal(gqGuessRowHTML(gqGuessHistory[0],0),dailyRow);
 assert(gqEffectDiscoveries().keyword);assert(gqEffectDiscoveries().affinities.has('분노'));
+EGO_GIFTS.unshift({ ID:2, '이름':'새 기프트' });
+gqPickGift();
+assert.equal(gqGift.ID,1);
+assert.equal(gqGuessHistory.length,1);
 `, {assert});
 assert(!extract('gqRenderCard').includes('eq-wordle-legend'));
 assert(!extract('gqRenderResult').includes('gqJudgeCode'));
@@ -111,22 +115,52 @@ for (const renderName of ['eqRenderResult', 'gqRenderResult']) {
   assert(renderSource.indexOf('${resultImage}') < renderSource.indexOf('<div class="qz-panel">${rows}</div>'));
 }
 console.log('PASS: EGO and gift result images appear below the grade table and above details');
+vm.runInNewContext(`
+const FIELDS = ['수감자','인격명','성급','소속1','소속2','소속3','키워드1','키워드2','키워드3'];
+const EGO_LIST = [{ ID:17, '이름':'EGO 예시', '수감자':'이상', '아이콘':'./images/ego/17.webp' }];
+const EGO_GIFTS = [{ ID:23, '이름':'기프트 예시', '아이콘':'./images/ego-gifts/23.webp' }];
+const eqAnswerText = row => row['이름'] + ' (' + row['수감자'] + ')';
+const escapeHtml = value => String(value).replaceAll('<', '&lt;');
+const gqGiftMetrics = () => ({}), managerGradeFor = () => 'HE', directiveRecordGrade = () => 'ALEPH';
+const managerGradeColor = () => '#fff', recordEnkephalin = () => 16, enkephalinEarned = () => 5;
+const cardStatStrip = () => '';
+${extract('identityAttemptHistoryHTML')}
+${extract('buildClueQuizCardHTML')}
+${extract('buildEgoCardHTML')}
+${extract('buildEgoGiftCardHTML')}
+const identity = identityAttemptHistoryHTML({ guessNames:['<첫 추측>', '둘째'], guesses:[
+  {수감자:true, 인격명:false, 소속1:'moved'}, {수감자:'hit', 인격명:'hit'},
+] });
+assert(identity.includes('TRY 1') && identity.includes('TRY 2'));
+assert(identity.includes('&lt;첫 추측>') && identity.includes('소속1 · 순서 다름'));
+assert(identity.includes('인격명 · 불일치') && identity.includes('성급 · 기록 없음'));
+
+const ego = buildEgoCardHTML({ egoId:'17', guessIds:['17'], success:true });
+assert(ego.includes('./images/ego/17.webp') && ego.includes('EGO 예시 (이상)'));
+assert(ego.includes('result-try-verdict correct'));
+const gift = buildEgoGiftCardHTML({ giftId:23, guessIds:[999], success:false });
+assert(gift.includes('./images/ego-gifts/23.webp') && gift.includes('기프트 예시'));
+assert(gift.includes('제출 정보 없음') && !gift.includes('result-try-verdict correct'));
+const legacy = buildEgoGiftCardHTML({ answerName:'구버전 기프트', img:'./images/ego-gifts/24.webp', judges:['gry'] });
+assert(legacy.includes('./images/ego-gifts/24.webp') && legacy.includes('구버전 기프트'));
+assert(legacy.includes('deck-card-cell g'));
+`, {assert});
+console.log('PASS: saved result artwork and legacy/modern per-attempt details');
 const managerSummary = extract('managerResultSummaryHTML');
 assert(managerSummary.includes('managerAssessmentHTML'));
 assert(managerSummary.includes('gqGradeTableHTML'));
 console.log('PASS: recovery assessment and grade scale share one result card');
 
-// Hint feedback works without anime, while respecting the site's motion toggle.
+// Hint feedback works without anime.
 vm.runInNewContext(`
-let enabled=true,finished;
+let finished;
 const classes=new Set();const button={offsetWidth:100,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)},removeEventListener:()=>{},addEventListener:(event,callback)=>finished=callback};
-const document={querySelector:()=>button},motionEnabled=()=>enabled;
+const document={querySelector:()=>button};
 ${extract('gqAnimateHintReveal')}
 gqAnimateHintReveal('grade');assert(classes.has('gq-hint-revealing'));
 finished({target:button});assert.equal(classes.size,0);
-enabled=false;gqAnimateHintReveal('grade');assert.equal(classes.size,0);
 `,{assert});
-console.log('PASS: hint animation without external library, cleanup, motion-off preference');
+console.log('PASS: hint animation without external library and cleanup');
 
 vm.runInNewContext(`
 let gqGift={ID:1,'이름':'정답'};
@@ -155,6 +189,7 @@ ${extract('dailyActivityEarned')}
 ${extract('dailyActivityStreak')}
 ${extract('localDateKey')}
 ${extract('renderDailyActivityHome')}
+${extract('renderDailyActivityDay')}
 ${extract('gqGradeTableHTML')}
 ${extract('quizCostLedgerHTML')}
 assert.equal(enkephalinEarned('ego',10,true),15);
@@ -214,18 +249,35 @@ const records = [
   {date:localDateKey(yesterday),mode:'ego',daily:true,success:true,cost:3},
   {date:localDateKey(yesterday),mode:'egogift',daily:true,success:true,cost:1},
 ];
-const elements = Object.fromEntries(['dailyActivityGrid','dailyActivityStats','dailyActivityAxis','dailyActivityGradeCuts']
+const elements = Object.fromEntries(['dailyActivityGrid','dailyActivityDay','dailyActivityWeek','dailyActivityTotals','dailyActivityCuts','dailyActivityOutcomes']
   .map(id => [id, {}]));
+const columns = Array.from({length:7}, (_, index) => {
+  const date = new Date(today);
+  date.setDate(today.getDate() - (6 - index));
+  return {
+    dataset:{date:localDateKey(date)},
+    setAttribute(name, value) { this[name] = value; },
+    addEventListener(event, callback) { this[event] = callback; },
+  };
+});
+elements.dailyActivityGrid.querySelector = () => null;
+elements.dailyActivityGrid.querySelectorAll = () => columns;
 const document = {getElementById: id => elements[id]};
 const loadResultRecordsV2 = () => records;
 const escapeHtml = value => String(value);
 const managerGradeImageHTML = grade => grade;
 const managerGradeColor = () => '';
 renderDailyActivityHome();
-assert(elements.dailyActivityStats.innerHTML.includes('<strong>36</strong>'));
-assert(elements.dailyActivityStats.innerHTML.includes('오늘의 종합 등급: ALEPH'));
-assert(elements.dailyActivityGrid.innerHTML.includes('엔케팔린 36 획득 · 종합 등급 WAW'));
-assert(elements.dailyActivityGradeCuts.textContent.includes('ALEPH 36+'));
+assert.equal(elements.dailyActivityWeek.textContent,72);
+assert(elements.dailyActivityDay.innerHTML.includes('>ALEPH</span>'));
+assert(elements.dailyActivityGrid.innerHTML.includes('엔케팔린 36, 종합 등급 WAW'));
+assert(elements.dailyActivityCuts.innerHTML.includes('<dt>ALEPH</dt><dd>36+</dd>'));
+assert.equal(columns[6]['aria-pressed'],'true');
+columns[5].click();
+assert.equal(columns[6]['aria-pressed'],'false');
+assert.equal(columns[5]['aria-pressed'],'true');
+assert(elements.dailyActivityDay.innerHTML.includes('>WAW</span>'));
+assert(elements.dailyActivityCuts.innerHTML.includes('<dt>ALEPH</dt><dd>40+</dd>'));
 assert(quizCostLedgerHTML(1,2,'egogift',true).includes('다음 추측 정답 시 12 획득 · WAW'));
 assert(quizCostLedgerHTML(1,2,'egogift').includes('다음 추측 정답 시 11 획득 · WAW'));
 assert(gqGradeTableHTML('WAW','ego',true).includes('4 소모<br>획득 12'));
