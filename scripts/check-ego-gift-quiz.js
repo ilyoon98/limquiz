@@ -52,6 +52,14 @@ gqPickGift();
 assert.equal(gqGift.ID,1);
 assert.equal(gqGuessHistory.length,1);
 `, {assert});
+const giftCatalog = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'egoGiftData.json'), 'utf8'));
+const parentheticalEffect = giftCatalog.find(gift => String(gift.ID) === '463')['효과'];
+const effectChunks = vm.runInNewContext(`${extractConstant('GQ_MAX_EFFECT_CLUES')}\n${extract('gqEffectClueChunks')}\ngqEffectClueChunks`);
+assert.equal(effectChunks(parentheticalEffect).join('|'), parentheticalEffect);
+const nestedEffect = 'E.G.O 피해 3.5 증가 (조건 충족 시. (중첩 조건?)\n턴당 1회).';
+assert.equal(effectChunks(`${nestedEffect} 다음 효과.\r\n별도 효과!`).join('|'), `${nestedEffect}|다음 효과.|별도 효과!`);
+const longNote = `(조건 설명. ${'추가 조건 '.repeat(32).trim()})`;
+assert(effectChunks(`${'효과 설명 '.repeat(30)}${longNote}`).some(chunk => chunk.includes(longNote)));
 assert(!extract('gqRenderCard').includes('eq-wordle-legend'));
 assert(!extract('gqRenderResult').includes('gqJudgeCode'));
 assert(!extract('buildEgoGiftCardHTML').includes('deck-card-cell'));
@@ -89,12 +97,22 @@ console.log('PASS: daily/random hint order, separate packs, neutral TRY images, 
 // The two modes must render the same hints/effect controls for the same game state.
 vm.runInNewContext(`
 let gqMode='daily',gqSubmitCount=8,gqOpenedHints=new Set(),gqEffectRevealCount=0;
-const gqGift={'이름':'예시','아이콘':'test.webp','효과':'첫 효과. 다음 효과.','키워드':'출혈','조건속성':[]};
+const gqGift={'이름':'예시','아이콘':'test.webp','효과':'첫 효과. 다음 효과.','키워드':'출혈','조건속성':[],'전용팩':['새벽 뒤 꿰뚫어 오는 쐐기','워프특급 살인사건 BokGak']};
 const GQ_MAX_EFFECT_CLUES=6;
 const ENKEPHALIN_ALLOCATION={egogift:15};
 ${source.slice(defsStart, defsEnd)}
 const managerGradeFor=c=>c>=9?'ZAYIN':'TETH',escapeHtml=s=>String(s),kwChip=s=>s,sinChipHTML=s=>s,quizCostLedgerHTML=(tries,hints)=>tries+':'+hints,gqMaskedEffectHTML=s=>s;
 ${['gqGiftMetrics','gqHintDefs','gqTotalHints','gqCanOpenImageHint','gqHintValueHTML','gqHintPanelHTML','gqEffectClueChunks','gqEffectClueVisibleCount','gqEffectClueHTML'].map(extract).join('\n')}
+assert(!gqHintPanelHTML().includes('새벽 뒤 꿰뚫어 오는 쐐기'));
+gqOpenedHints.add('packs');
+const packPanel = gqHintPanelHTML();
+const packButton = packPanel.slice(packPanel.indexOf('data-hint-key="packs"')).split('</button>')[0];
+assert(packButton.includes('aria-describedby="gq-pack-hint-value"'));
+assert(!packButton.includes('quiz-hint-value'));
+assert(packPanel.slice(packPanel.indexOf('id="gq-pack-hint-value"')).includes('새벽 뒤 꿰뚫어 오는 쐐기'));
+assert(packPanel.slice(packPanel.indexOf('id="gq-pack-hint-value"')).includes('워프특급 살인사건 BokGak'));
+delete gqGift['전용팩'];
+assert(gqHintPanelHTML().includes('공용 기프트'));
 for(const opened of [[],['keyword','packs'],['image']]) {
  gqOpenedHints=new Set(opened);
  for(const count of [0,1,2]) {

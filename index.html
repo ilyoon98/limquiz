@@ -782,6 +782,8 @@
     #gq-hint-panel .quiz-hint-btn { min-height:64px; padding:12px 6px; text-align:center; }
     #gq-hint-panel .quiz-hint-label { color:var(--text); font-size:18px; font-weight:900; letter-spacing:0; word-break:keep-all; }
     #gq-hint-panel .quiz-hint-value { justify-content:center; font-size:16px; overflow-wrap:anywhere; }
+    .gq-pack-hint { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding:12px 16px; border-top:1px solid #39332b; }
+    #gq-hint-panel .gq-pack-hint .quiz-hint-value { justify-content:flex-start; min-width:0; margin:0; word-break:keep-all; }
     .gq-top-giveup { width:auto; flex-shrink:0; padding:0 14px; }
     .gq-help-button { margin-left:auto; width:auto; flex-shrink:0; padding:0 14px; }
     :is(#gqHelpDialog, #eqHelpDialog) { box-sizing:border-box; width:min(760px,calc(100% - 24px)); max-height:85dvh; padding:24px; border:1px solid #6b5b40; border-radius:16px; background:var(--panel); color:var(--text); overflow:auto; }
@@ -6030,9 +6032,15 @@
         const opened = gqOpenedHints.has(def.key);
         const reserveGuess = gqSubmitCount + hints >= ENKEPHALIN_ALLOCATION.egogift - 1;
         const locked = reserveGuess || (def.key === 'image' && !opened && !gqCanOpenImageHint());
-        return `<button type="button" data-hint-key="${def.key}" class="quiz-hint-btn${opened ? ' revealed' : ''}" ${opened || locked ? 'disabled' : `onclick="gqOpenHint('${def.key}')"`}><span class="quiz-hint-label">${escapeHtml(def.label)}</span>${locked && !opened ? `<span class="gq-image-lock">${reserveGuess ? '추측 1회분 보존' : '8 소모 후'}</span>` : ''}${opened ? `<span class="quiz-hint-value">${gqHintValueHTML(def.key)}</span>` : ''}</button>`;
+        const packs = def.key === 'packs';
+        const description = opened && packs ? ' aria-describedby="gq-pack-hint-value"' : '';
+        const value = opened && !packs ? `<span class="quiz-hint-value">${gqHintValueHTML(def.key)}</span>` : '';
+        return `<button type="button" data-hint-key="${def.key}" class="quiz-hint-btn${opened ? ' revealed' : ''}" ${opened || locked ? 'disabled' : `onclick="gqOpenHint('${def.key}')"`}${description}><span class="quiz-hint-label">${escapeHtml(def.label)}</span>${locked && !opened ? `<span class="gq-image-lock">${reserveGuess ? '추측 1회분 보존' : '8 소모 후'}</span>` : ''}${value}</button>`;
       }).join('');
-      return `<div class="quiz-intel-panel"><div class="quiz-intel-head"><div><div class="quiz-intel-kicker">GIFT INTELLIGENCE</div><div class="quiz-intel-title">E.G.O 기프트 전용 정보만 선택해서 열어보세요</div></div>${quizCostLedgerHTML(gqSubmitCount, hints, 'egogift', gqMode === 'daily')}</div><div class="quiz-intel-grid">${buttons}</div></div>`;
+      const packHint = gqOpenedHints.has('packs')
+        ? `<div class="gq-pack-hint"><span class="quiz-hint-label">${GQ_PACK_HINT_DEF.label}</span><div class="quiz-hint-value" id="gq-pack-hint-value">${gqHintValueHTML('packs')}</div></div>`
+        : '';
+      return `<div class="quiz-intel-panel"><div class="quiz-intel-head"><div><div class="quiz-intel-kicker">GIFT INTELLIGENCE</div><div class="quiz-intel-title">E.G.O 기프트 전용 정보만 선택해서 열어보세요</div></div>${quizCostLedgerHTML(gqSubmitCount, hints, 'egogift', gqMode === 'daily')}</div><div class="quiz-intel-grid">${buttons}</div>${packHint}</div>`;
     }
     function gqRenderHintPanel() {
       gqHintsUsed = gqTotalHints();
@@ -6073,28 +6081,31 @@
     }
     function gqEffectClueChunks(effect, gift = null) {
       const text = String(effect || '').replace(/\r/g, '').trim();
-      // E.G.O 같은 영문 약어와 3.5 같은 소수의 점은 문장 경계로 취급하지 않는다.
-      const protectedDot = '\uE000';
-      const units = (text ? text.split(/\n+/) : []).flatMap(line => {
-        const protectedLine = line
-          .replace(/\b(?:[A-Za-z]\.)+[A-Za-z]\b/g, abbreviation => abbreviation.replaceAll('.', protectedDot))
-          .replace(/(?<=\d)\.(?=\d)/g, protectedDot);
-        return (protectedLine.match(/[^.!?]+(?:[.!?]+|$)/g) || [])
-          .map(sentence => sentence.replaceAll(protectedDot, '.'));
-      }).map(s => s.trim()).filter(Boolean);
+      const protectedChar = '\uE000';
+      // 경계를 찾을 때 괄호 안 설명과 약어·소수의 마침표를 가린 뒤 원문에서 단서를 잘라낸다.
+      const boundaryChars = text.split('');
+      const openingParens = [];
+      for (const match of text.matchAll(/[()]/g)) {
+        if (match[0] === '(') openingParens.push(match.index);
+        else if (openingParens.length) boundaryChars.fill(protectedChar, openingParens.pop(), match.index + 1);
+      }
+      const boundaryText = boundaryChars.join('')
+        .replace(/\b(?:[A-Za-z]\.)+[A-Za-z]\b/g, abbreviation => abbreviation.replaceAll('.', protectedChar))
+        .replace(/(?<=\d)\.(?=\d)/g, protectedChar);
       const pieces = [];
-      units.forEach(unit => {
-        let rest = unit;
-        while (rest.length > 190) {
-          const sample = rest.slice(0, 190);
-          const comma = sample.lastIndexOf(', ');
-          const space = sample.lastIndexOf(' ');
-          const cut = Math.max(comma, space) > 95 ? Math.max(comma, space) + 1 : 190;
-          pieces.push(rest.slice(0, cut).trim());
-          rest = rest.slice(cut).trim();
+      for (const unit of boundaryText.matchAll(/[^.!?\n]+[.!?]*/g)) {
+        let start = unit.index;
+        const end = start + unit[0].length;
+        while (end - start > 190) {
+          const space = boundaryText.lastIndexOf(' ', start + 189);
+          const cut = space > start + 95 ? space : boundaryText.indexOf(' ', start + 190);
+          if (cut < 0 || cut >= end) break;
+          pieces.push(text.slice(start, cut).trim());
+          start = cut + 1;
         }
+        const rest = text.slice(start, end).trim();
         if (rest) pieces.push(rest);
-      });
+      }
 
       if (pieces.length <= GQ_MAX_EFFECT_CLUES) return pieces;
       return Array.from({length:GQ_MAX_EFFECT_CLUES}, (_, i) => {
