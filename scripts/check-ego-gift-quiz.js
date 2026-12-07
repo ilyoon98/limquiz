@@ -110,6 +110,8 @@ console.log('PASS: identical daily/random hint and effect markup across reveal s
 
 for (const renderName of ['eqRenderResult', 'gqRenderResult']) {
   const renderSource = extract(renderName);
+  const navigationIndex = renderSource.indexOf('dailyDirectiveNavigationHTML(');
+  assert(navigationIndex >= 0 && navigationIndex < renderSource.indexOf('managerResultSummaryHTML'));
   assert(renderSource.includes('qz-result-image'));
   assert(renderSource.indexOf('managerResultSummaryHTML') < renderSource.indexOf('${resultImage}'));
   assert(renderSource.indexOf('${resultImage}') < renderSource.indexOf('<div class="qz-panel">${rows}</div>'));
@@ -146,6 +148,28 @@ assert(legacy.includes('./images/ego-gifts/24.webp') && legacy.includes('구버�
 assert(legacy.includes('deck-card-cell g'));
 `, {assert});
 console.log('PASS: saved result artwork and legacy/modern per-attempt details');
+vm.runInNewContext(`
+const date = '2026-12-07';
+const answer = { ID:1, '이름':'정답 기프트', '아이콘':'./images/ego-gifts/1.webp' };
+const other = { ID:2, '이름':'다른 기프트', '아이콘':'./images/ego-gifts/2.webp' };
+let saved = { answerId:'1', done:false }; let homeDirectiveArtDate = '';
+const gif = { mode:'egogift', catalog:() => [answer,other], saved:() => saved,
+  surface:{ replaceChildren() {} }, current:other['아이콘'] };
+const homeDirectiveArtCards = [gif];
+const todayKey = () => date, getDailyAnswer = catalog => catalog[0], syncHomeDirectiveRotation = () => {};
+${extract('refreshHomeDirectiveArtwork')}
+refreshHomeDirectiveArtwork([]);
+assert.equal(gif.locked,false);
+assert(!gif.pool.includes(answer['아이콘']));
+refreshHomeDirectiveArtwork([{ mode:'egogift', date, daily:true, giftId:'1', gaveUp:true, success:false }]);
+assert.equal(gif.locked,true);
+assert.equal(gif.pinned,answer['아이콘']);
+assert.equal(gif.current,'');
+saved = { answerId:'1', done:true, gaveUp:true, success:false };
+refreshHomeDirectiveArtwork([]);
+assert.equal(gif.pinned,answer['아이콘']);
+`,{assert});
+console.log('PASS: completed daily gift artwork is pinned after giving up');
 const managerSummary = extract('managerResultSummaryHTML');
 assert(managerSummary.includes('managerAssessmentHTML'));
 assert(managerSummary.includes('gqGradeTableHTML'));
@@ -242,12 +266,15 @@ assert.equal(recordEnkephalin({...balanced,mode:'egogift',cost:15,success:false}
 const today = new Date();
 const yesterday = new Date(today);
 yesterday.setDate(yesterday.getDate()-1);
+const twoDaysAgo = new Date(today);
+twoDaysAgo.setDate(twoDaysAgo.getDate()-2);
 const records = [
   {...balanced,date:localDateKey(today),mode:'daily',tries:3},
   {...balanced,date:localDateKey(today),mode:'ego',cost:4},
   {...balanced,date:localDateKey(today),mode:'egogift',cost:4},
   {date:localDateKey(yesterday),mode:'ego',daily:true,success:true,cost:3},
   {date:localDateKey(yesterday),mode:'egogift',daily:true,success:true,cost:1},
+  {...balanced,date:localDateKey(twoDaysAgo),mode:'egogift',success:false},
 ];
 const elements = Object.fromEntries(['dailyActivityGrid','dailyActivityDay','dailyActivityWeek','dailyActivityTotals','dailyActivityCuts','dailyActivityOutcomes']
   .map(id => [id, {}]));
@@ -271,6 +298,10 @@ renderDailyActivityHome();
 assert.equal(elements.dailyActivityWeek.textContent,72);
 assert(elements.dailyActivityDay.innerHTML.includes('>ALEPH</span>'));
 assert(elements.dailyActivityGrid.innerHTML.includes('엔케팔린 36, 종합 등급 WAW'));
+assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade[^>]*>ALEPH</);
+assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade[^>]*>WAW</);
+assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade unrated[^>]*>미획득</);
+assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade unrated[^>]*>–</);
 assert(elements.dailyActivityCuts.innerHTML.includes('<dt>ALEPH</dt><dd>36+</dd>'));
 assert.equal(columns[6]['aria-pressed'],'true');
 columns[5].click();

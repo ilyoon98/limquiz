@@ -448,7 +448,7 @@
     .activity-head strong { color:#fff0d2; }
     .activity-grid { grid-area:chart; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; min-width:0; }
     .activity-column {
-      display:grid; justify-items:center; grid-template-rows:109px 19px; gap:3px; min-width:0;
+      display:grid; justify-items:center; grid-template-rows:109px auto; gap:4px; min-width:0;
       width:100%; height:auto; padding:0 1px; border:1px solid transparent; border-radius:3px;
       background:transparent; color:#bfb49e; font-size:11px; font-variant-numeric:tabular-nums; line-height:1;
     }
@@ -481,7 +481,9 @@
     @keyframes activity-fill-in { from { transform:scaleY(0); } }
     @keyframes activity-slosh { from { transform:translateX(-14%) rotate(-10deg); } to { transform:translateX(14%) rotate(10deg); } }
     .directive-meter .activity-wave { height:8px; }
-    .activity-date { align-self:center; white-space:nowrap; }
+    .activity-day-label { display:grid; justify-items:center; gap:4px; padding:1px 0 4px; white-space:nowrap; }
+    .activity-day-grade { color:var(--day-grade-color); font-size:12px; font-weight:850; }
+    .activity-day-grade.unrated { color:var(--muted); font-size:11px; }
     .activity-reading { grid-area:day; display:flex; align-items:center; gap:8px; color:#d8c4a6; font-size:12px; }
     .activity-score { color:#8effbc; font-size:clamp(30px,4vw,48px); font-weight:850; line-height:1; text-shadow:0 0 10px #34e68442; }
     .activity-grade { display:inline-flex; align-items:center; font-size:11px; line-height:1; }
@@ -525,7 +527,8 @@
       .activity-reading { gap:5px; }
       .activity-score { font-size:30px; }
       .activity-grade .grade-emblem { width:39px; height:24px; }
-      .activity-column { grid-template-rows:82px 16px; font-size:10px; }
+      .activity-column { grid-template-rows:82px auto; font-size:10px; }
+      .activity-day-grade,.activity-day-grade.unrated { font-size:10px; }
       .activity-vial { border-top-width:5px; border-bottom-width:4px; }
       .activity-rules summary { min-height:42px; }
     }
@@ -606,13 +609,11 @@
     .sq-sin-chip img { width:18px; height:18px; object-fit:contain; }
     .sq-result-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
     .sq-result-actions button { height:48px; padding:0 28px; font-size:16px; font-weight:800; border-radius:12px; }
-    .directive-next { margin:20px 0; padding:18px; border:1px solid color-mix(in srgb,var(--green) 35%,var(--border)); border-radius:14px; background:linear-gradient(120deg,rgba(53,255,154,.06),var(--panel2)); text-align:left; }
+    .directive-next { margin:0 0 14px; padding:12px; border:1px solid color-mix(in srgb,var(--green) 35%,var(--border)); border-radius:10px; background:linear-gradient(120deg,rgba(53,255,154,.06),var(--panel2)); text-align:left; scroll-margin-top:12px; }
     .directive-next-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-weight:900; }
     .directive-next-count { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
-    .directive-next-desc { margin:8px 0 14px; color:var(--muted); font-size:14px; line-height:1.5; }
-    .directive-next-actions { display:flex; gap:10px; flex-wrap:wrap; }
-    .directive-next-actions button { flex:1 1 200px; min-height:48px; height:auto; padding:12px 16px; border-radius:10px; white-space:normal; }
-    .directive-next-status { display:flex; gap:8px 14px; flex-wrap:wrap; margin-top:14px; color:var(--muted); font-size:12px; }
+    .directive-next-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .directive-next-actions button { flex:1 1 140px; min-height:44px; height:auto; padding:8px 12px; border-radius:6px; white-space:normal; }
     .sq-progress-stats { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:15px; font-weight:700; margin-top:12px; }
     .sq-progress-stats strong { color:#ffd98a; }
     .sq-stage-progress { flex:1; min-width:210px; display:grid; grid-template-columns:auto minmax(90px,1fr) auto; align-items:center; gap:8px; }
@@ -1407,6 +1408,8 @@
         <button class="tab" id="tabRandom">랜덤 플레이</button>
       </div>
 
+      <div id="identityDirectiveNext"></div>
+
       <section class="panel">
         <div class="already-played" id="alreadyPlayed">오늘은 이미 참여하셨습니다. 내일 다시 오세요! ⏰</div>
         <div class="filter-block">
@@ -1872,7 +1875,12 @@
       const remaining = [...states.slice(currentIndex + 1), ...states.slice(0, currentIndex)].filter(state => !state.done);
       const doneCount = states.filter(state => state.done).length;
       const buttons = remaining.map((state, index) => `<button${index ? ' class="secondary"' : ''} onclick="goToDailyDirective('${state.mode}')"${state.ready ? '' : ' disabled'}>${state.label} ${state.ready ? '→' : '· 데이터 준비 중'}</button>`).join('');
-      return `<nav class="directive-next" data-directive-current="${currentMode}" aria-label="다음 오늘의 지령"><div class="directive-next-head"><span>${remaining.length ? '다음 지령 이어하기' : '오늘의 지령 모두 종료'}</span><span class="directive-next-count">${doneCount} / 3 종료</span></div><p class="directive-next-desc">${remaining.length ? '남은 지령을 홈으로 돌아가지 않고 바로 수행하세요.' : '세 지령의 수행을 마쳤습니다. 내일 새로운 지령이 도착합니다.'}</p>${buttons ? `<div class="directive-next-actions">${buttons}</div>` : ''}<div class="directive-next-status">${states.map(state => `<span>${state.done ? '✓' : '○'} ${state.label} · ${state.done ? '종료' : '남음'}</span>`).join('')}</div></nav>`;
+      return `<nav class="directive-next" data-directive-current="${currentMode}" aria-label="다음 지령"><div class="directive-next-head"><span>${remaining.length ? '다음 지령 이어하기' : '오늘의 지령 모두 종료'}</span><span class="directive-next-count">${doneCount} / 3 종료</span></div>${buttons ? `<div class="directive-next-actions">${buttons}</div>` : ''}</nav>`;
+    }
+    function showIdentityDirectiveNavigation() {
+      const slot = document.getElementById('identityDirectiveNext');
+      slot.innerHTML = dailyDirectiveNavigationHTML('daily');
+      slot.firstElementChild?.scrollIntoView({ behavior:'smooth', block:'start' });
     }
     function refreshDailyDirectiveNavigation() {
       document.querySelectorAll('[data-directive-current]').forEach(nav => {
@@ -2157,18 +2165,18 @@
         const identity = card.mode === 'daily';
         const imageOf = row => identity ? (row?.['이미지(각성)'] || row?.['이미지(일반)']) : row?.['아이콘'];
         const today = getDailyAnswer(catalog);
-        const record = records.findLast(item => item?.success && item.date === date && item.mode === card.mode && (identity || item.daily === true));
+        const record = records.findLast(item => item?.date === date && item.mode === card.mode && (identity || item.daily === true));
         const saved = card.saved();
-        const savedWon = identity ? saved?.won : saved?.done && saved.success;
-        const savedIdentity = identity && savedWon ? saved.guesses?.at(-1)?.row : undefined;
-        const solvedId = identity ? record?.answer?.ID ?? savedIdentity?.ID : record?.egoId ?? record?.giftId ?? (savedWon ? saved.answerId : undefined);
-        const solvedName = record?.answerName ?? record?.answer?.['인격명'] ?? (savedWon ? saved.answerName : undefined);
-        const solvedMatches = solvedName ? catalog.filter(row => (identity ? row['인격명'] : card.mode === 'ego' ? eqAnswerText(row) : row['이름']) === solvedName) : [];
-        const solvedRow = catalog.find(row => solvedId != null && String(row.ID) === String(solvedId)) ||
-          (solvedMatches.length === 1 ? solvedMatches[0] : null);
+        const savedDone = identity ? !!saved : !!saved?.done;
+        const savedIdentity = identity && saved?.won ? saved.guesses?.at(-1)?.row : undefined;
+        const revealedId = identity ? record?.answer?.ID ?? savedIdentity?.ID : record?.egoId ?? record?.giftId ?? (savedDone ? saved.answerId : undefined);
+        const revealedName = record?.answerName ?? record?.answer?.['인격명'] ?? (savedDone ? saved.answerName : undefined);
+        const matches = revealedName ? catalog.filter(row => (identity ? row['인격명'] : card.mode === 'ego' ? eqAnswerText(row) : row['이름']) === revealedName) : [];
+        const revealed = catalog.find(row => revealedId != null && String(row.ID) === String(revealedId)) ||
+          (matches.length === 1 ? matches[0] : null);
         const savedImage = identity ? imageOf(record?.answer || savedIdentity) : record?.img;
-        card.locked = !!(record || savedWon);
-        card.pinned = card.locked ? imageOf(solvedRow) || (typeof savedImage === 'string' && savedImage.startsWith('./images/') ? savedImage : '') : '';
+        card.locked = !!record || savedDone;
+        card.pinned = card.locked ? imageOf(revealed) || (typeof savedImage === 'string' && savedImage.startsWith('./images/') ? savedImage : '') : '';
 
         const savedAnswer = catalog.find(row => identity ? !!saved?.answerName && row['인격명'] === saved.answerName :
           saved?.answerId != null && String(row.ID) === String(saved.answerId));
@@ -2367,13 +2375,18 @@
       grid.innerHTML = days.map((day, index) => {
         const gradeLabel = day.entry ? `엔케팔린 ${day.earned}, 종합 등급 ${day.grade}` : '미참여';
         const dayLabel = day.isToday ? `오늘 ${day.key}` : day.key;
+        const gradeMarker = day.entry ? day.grade : '–';
+        const isRated = day.grade !== '미획득';
         return `<button type="button" class="activity-column${day.isToday ? ' is-today' : ''}"
           data-date="${day.key}" aria-pressed="false" aria-controls="dailyActivityDay"
-          aria-label="${dayLabel}, ${gradeLabel}" title="${dayLabel} · ${day.entry ? `${day.earned} ENK` : '미참여'}">
+          aria-label="${dayLabel}, ${gradeLabel}" title="${dayLabel} · ${gradeLabel}">
           <span class="activity-vial" aria-hidden="true">
             ${day.earned ? `<span class="activity-fill" style="--fill:${day.earned / chartMax * 100}%;--wave-delay:${index * -.47}s"><span class="activity-wave back"></span><span class="activity-wave"></span></span>` : ''}
           </span>
-          <span class="activity-date" aria-hidden="true">${day.isToday ? '오늘' : day.label}</span>
+          <span class="activity-day-label" aria-hidden="true">
+            <span class="activity-day-grade${isRated ? '' : ' unrated'}"${isRated ? ` style="--day-grade-color:${managerGradeColor(day.grade)}"` : ''}>${gradeMarker}</span>
+            <span>${day.isToday ? '오늘' : day.label}</span>
+          </span>
         </button>`;
       }).join('');
 
@@ -3336,7 +3349,6 @@
       const dailyAssessment = mode === 'daily' ? managerResultSummaryHTML(managerGradeFor(guesses.length, won, 'daily', true), guesses.length, guesses.length, 0, 'daily', true) : '';
       messageEl.innerHTML = buildEndMessage(won) + dailyAssessment;
       updateImgPrefButtons();
-      scrollAnswerRevealIntoCenter();
       // 정답 공개 등장(패널 페이드 → 정보 카드 스태거 → 이미지 팝)은 .answer-reveal
       // CSS 키프레임이 전담한다. 결과를 못 보게 되는 실패가 없어야 하기 때문.
       if (won) fireFanfare();
@@ -3347,8 +3359,9 @@
       }
       if (mode === 'daily') {
         saveDailyResult(won);
-        messageEl.insertAdjacentHTML('beforeend', dailyDirectiveNavigationHTML('daily'));
+        showIdentityDirectiveNavigation();
       } else {
+        scrollAnswerRevealIntoCenter();
         restartBtn.style.display = 'inline-block';
       }
     }
@@ -3395,6 +3408,7 @@
       guessInput.disabled = false; guessBtn.disabled = false;
       restartBtn.style.display = 'none'; shareBtn.style.display = 'none';
       alreadyPlayedEl.style.display = 'none';
+      document.getElementById('identityDirectiveNext').replaceChildren();
       triesEl.textContent = MAX_TRIES;
       updateTriesMeter();
       messageEl.textContent = '정답 인격을 추리해보세요.';
@@ -3466,7 +3480,7 @@
             shareBtn.style.display = 'inline-block';
           }
         }
-        messageEl.insertAdjacentHTML('beforeend', dailyDirectiveNavigationHTML('daily'));
+        showIdentityDirectiveNavigation();
         startCountdown();
       } else {
         resetGameState();
@@ -5601,14 +5615,13 @@
         e['자원'] ? statBadgeHTML('자원', true, resourceChipsHTML(e['자원'])) : '',
       ].join('');
       const resultImage = e['아이콘'] ? `<div class="qz-image-row qz-result-image"><img src="${escapeHtml(e['아이콘'])}" alt="${escapeHtml(eqAnswerText(e))}" onerror="this.style.display='none'"></div>` : '';
-      resultEl.innerHTML = `<div class="panel">
+      resultEl.innerHTML = `${daily ? dailyDirectiveNavigationHTML('ego') : ''}<div class="panel">
         <div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 EGO' : 'EGO'} 정답!` : eqNameGaveUp ? `${daily ? '오늘' : '이번'} 문제를 포기했습니다` : '엔케팔린 소진 · 지령 실패'}</div>
         <div class="sq-result-name">${escapeHtml(eqAnswerText(e))}</div>
         ${managerResultSummaryHTML(managerGrade, totalCost, eqSubmitCount, hintsUsed, 'ego', balanced)}
         ${resultImage}
         <div class="qz-panel">${rows}</div>
         <div class="eq-wordle-shell" style="margin-top:18px">${eqGuessBoardHTML(false)}</div>
-        ${daily ? dailyDirectiveNavigationHTML('ego') : ''}
         <div class="sq-result-stat">${daily ? '내일 새로운 EGO가 출제됩니다' : '다음 문제는 새로운 무작위 EGO입니다'}</div>
         <div class="sq-result-actions"><button class="secondary" onclick="eqShareResult()">📋 결과 공유</button>${daily ? '' : '<button onclick="eqNextRandom()">다음 랜덤 EGO</button>'}<button onclick="eqGoHome()">홈으로</button></div>
       </div>`;
@@ -5616,7 +5629,8 @@
       animResultStagger(resultEl.querySelector('.panel'));
       animCorrectPop(resultEl.querySelector('.sq-result-banner'));
       animRiseIn(resultEl.querySelectorAll('.qz-panel > *'), 70, 160);
-      window.scrollTo({ top:0, behavior:'smooth' });
+      if (daily) resultEl.querySelector('.directive-next')?.scrollIntoView({ behavior:'smooth', block:'start' });
+      else window.scrollTo({ top:0, behavior:'smooth' });
     }
 
     // ── EGO 기프트 퀴즈 ──────────────────────────────────────
@@ -6353,8 +6367,7 @@
       ].join('');
       const resultImage = g['아이콘'] ? `<div class="qz-image-row qz-result-image"><img src="${escapeHtml(g['아이콘'])}" alt="${escapeHtml(g['이름'])}" onerror="this.style.display='none'"></div>` : '';
       const failText = gqNameGaveUp ? `${daily ? '오늘' : '이번'} 문제를 포기했습니다` : '엔케팔린 소진 · 지령 실패';
-      resultEl.innerHTML = `<div class="panel"><div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 기프트' : '기프트'} 정답!` : failText}</div><div class="sq-result-name">${escapeHtml(g['이름'])}</div>${managerResultSummaryHTML(managerGrade, totalCost, gqSubmitCount, hintsUsed, 'egogift', balanced)}${resultImage}<div class="qz-panel">${rows}</div><div class="eq-wordle-shell" style="margin-top:18px">${gqGuessBoardHTML(false)}</div>
-        ${daily ? dailyDirectiveNavigationHTML('egogift') : ''}
+      resultEl.innerHTML = `${daily ? dailyDirectiveNavigationHTML('egogift') : ''}<div class="panel"><div class="sq-result-banner">${success ? `🎉 ${daily ? '오늘의 기프트' : '기프트'} 정답!` : failText}</div><div class="sq-result-name">${escapeHtml(g['이름'])}</div>${managerResultSummaryHTML(managerGrade, totalCost, gqSubmitCount, hintsUsed, 'egogift', balanced)}${resultImage}<div class="qz-panel">${rows}</div><div class="eq-wordle-shell" style="margin-top:18px">${gqGuessBoardHTML(false)}</div>
         <div class="sq-result-actions"><button class="secondary" onclick="gqShareResult()">📋 결과 공유</button>${daily ? '' : '<button onclick="gqNextRandom()">다음 랜덤 기프트</button>'}<button onclick="gqGoHome()">홈으로</button></div></div>`;
       updateGqCardState(); renderDailyActivityHome();
       animResultStagger(resultEl.querySelector('.panel'));
@@ -6364,7 +6377,8 @@
           { opacity:[0.4,1], translateY:[5,0], duration:420, delay:260, ease:'outQuad' }, true);
       }
       animRiseIn(resultEl.querySelectorAll('.qz-panel > *'), 70, 160);
-      window.scrollTo({ top:0, behavior:'smooth' });
+      if (daily) resultEl.querySelector('.directive-next')?.scrollIntoView({ behavior:'smooth', block:'start' });
+      else window.scrollTo({ top:0, behavior:'smooth' });
     }
 
     // ── 업데이트 기록 ────────────────────────────────────────
