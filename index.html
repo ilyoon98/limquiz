@@ -515,7 +515,8 @@
     }
     @keyframes activity-fill-in { from { transform:scaleY(0); } }
     @media (prefers-reduced-motion:reduce) {
-      .activity-fill,.enk-liquid::before,.enk-liquid::after,.activity-bubbles::before { animation:none; }
+      /* 초기 충전 연출만 생략하고 물결과 기포는 계속 움직인다. */
+      .activity-fill { animation:none; }
       .directive-fill { transition:none; }
     }
     .activity-day-label { display:grid; grid-template-rows:1em 1em; justify-items:center; gap:5px; white-space:nowrap; }
