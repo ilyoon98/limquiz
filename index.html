@@ -336,7 +336,7 @@
     }
     .daily .home-mode-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
     .daily .mode-card {
-      position:relative; isolation:isolate; grid-template-rows:1fr auto; gap:4px 7px; overflow:hidden;
+      position:relative; isolation:isolate; grid-template-rows:1fr auto auto; gap:4px 7px; overflow:hidden;
       min-height:clamp(165px,18vw,214px); padding:8px 12px 9px; border:1px solid var(--directive-edge); border-top:3px double var(--directive-edge);
       border-radius:5px 14px 5px 5px; box-shadow:inset 0 0 0 2px #15100b,0 3px 0 #080706;
       background:radial-gradient(ellipse at 50% 38%,var(--directive-plate),#201813 85%);
@@ -350,10 +350,10 @@
     }
     .directive-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 39%; }
     .directive-ego .directive-art img { scale:1.14; }
-    .directive-gift .directive-art img { object-fit:contain; padding:13px 42px 34px 13px; }
+    .directive-gift .directive-art img { object-fit:contain; padding:10px 12px 50px; }
     .daily .mode-card::before {
       content:""; position:absolute; z-index:-1; inset:1px; border-radius:inherit; pointer-events:none;
-      background:linear-gradient(180deg,#09070566,transparent 24%,transparent 55%,#0b0907e8 86%,#0c0a08);
+      background:linear-gradient(180deg,#09070566,transparent 24%,transparent 50%,#0b0907e8 81%,#0c0a08);
     }
     .daily .mode-card-title { grid-area:2 / 1; color:#fff1d5; font-size:18px; text-shadow:0 1px 3px #000; }
     .directive-start {
@@ -366,17 +366,27 @@
     .directive-status.is-failed { color:#ffad9d; }
     .directive-status .grade-emblem { width:47px; height:25px; }
     .grade-emblem { display:block; width:64px; height:44px; object-fit:contain; }
-    .directive-meter {
-      position:absolute; right:11px; bottom:40px; display:grid; justify-items:center; gap:3px; min-width:50px;
+    .directive-meter { grid-area:3 / 1 / 4 / -1; display:flex; align-items:center; gap:10px; }
+    .directive-track {
+      flex:1; height:9px; overflow:hidden; border-radius:2px; background:#18231e;
+      box-shadow:0 0 0 1px #090b09,0 1px 0 1px #ffffff1f;
     }
-    .directive-meter .activity-vial { width:27px; height:79px; border-top-width:4px; border-bottom-width:4px; border-radius:5px 5px 7px 7px; }
-    .directive-meter .activity-fill { animation:none; transition:height .55s cubic-bezier(.2,.75,.25,1); }
-    .directive-meter .activity-fill[hidden] { display:none; }
-    .directive-meter.is-projected .activity-fill { opacity:.62; }
+    .directive-fill {
+      position:relative; display:block; width:var(--fill,0%); height:100%; overflow:hidden;
+      --wavelength:58px; --wave-depth:40px; --surface:0%; --fade:12px;
+      transition:width .45s ease-out;
+    }
+    .directive-meter.is-projected .directive-fill {
+      --water-back:#b57529; --water-light:#ffefba; --water:#f5bd5b; --water-dark:#996128;
+    }
+    .directive-meter:not(.is-earned,.is-projected) .directive-fill { display:none; }
+    .directive-ego { --phase:-.7s; }
+    .directive-gift { --phase:-1.3s; }
     .directive-meter-label {
-      padding:1px 3px; border-radius:2px; background:#0d1410e5; color:#d9f9e5; font-size:11px;
-      font-variant-numeric:tabular-nums; white-space:nowrap;
+      color:#d0c8ba; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap;
     }
+    .directive-meter.is-earned .directive-meter-label { color:#8effbc; }
+    .directive-meter.is-projected .directive-meter-label { color:#ffda99; }
     .home-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
     .record-log { border-top:1px solid var(--home-frame); margin:20px 0 8px; padding-top:10px; }
     .record-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
@@ -442,49 +452,76 @@
       background:linear-gradient(135deg,#392c20,#201a14 36%,#171914 65%,#2b2219);
       box-shadow:inset 0 1px #af8a5559,0 3px #0c0a08;
     }
-    .activity-head { grid-area:heading; display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 10px; color:#c9bda8; font-size:12px; }
+    .activity-head { grid-area:heading; display:grid; align-self:end; gap:3px; color:#c9bda8; font-size:13px; }
     .activity-head h2 { margin:0; color:#f4dcae; font-size:18px; font-weight:850; }
     .activity-head strong,.activity-score,.activity-totals dd { font-variant-numeric:tabular-nums; }
-    .activity-head strong { color:#fff0d2; }
+    .activity-head strong { color:#fff0d2; margin-left:3px; }
     .activity-grid { grid-area:chart; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; min-width:0; }
     .activity-column {
-      display:grid; justify-items:center; grid-template-rows:109px auto; gap:4px; min-width:0;
-      width:100%; height:auto; padding:0 1px; border:1px solid transparent; border-radius:3px;
-      background:transparent; color:#bfb49e; font-size:11px; font-variant-numeric:tabular-nums; line-height:1;
+      display:grid; justify-items:center; grid-template-rows:auto 76px auto; gap:6px; min-width:0;
+      width:100%; height:auto; padding:6px 0; border:1px solid transparent; border-radius:3px;
+      background:transparent; color:#cec3af; font-size:12px; font-variant-numeric:tabular-nums; line-height:1;
     }
-    .activity-column:hover,.activity-column[aria-pressed="true"] { color:#ffe1a6; }
-    .activity-column[aria-pressed="true"] { border-bottom-color:#bda070; }
-    .activity-vial {
-      position:relative; display:block; align-self:stretch; width:83%; max-width:61px; overflow:hidden;
-      border:1px solid #627968; border-top:6px solid #8c7654; border-bottom:5px solid #5e513b;
-      border-radius:8px 8px 11px 11px; background:linear-gradient(90deg,#152a1d,#071610 38%,#1a3023);
-      box-shadow:inset 0 0 8px #050a06,0 0 0 1px #060604,0 2px 3px #000b;
+    .activity-column:hover { background:#ffe1a610; color:#ffe1a6; }
+    .activity-column[aria-pressed="true"] {
+      background:linear-gradient(#e4c38a0a,#e4c38a1f); color:#ffe1a6;
+      border-color:#95734880; box-shadow:inset 0 -2px var(--home-brass);
     }
-    .activity-column[aria-pressed="true"] .activity-vial { border-top-color:#c1a372; border-bottom-color:#917751; }
-    .activity-vial::after {
-      content:""; position:absolute; inset:0 0 0 0; pointer-events:none;
-      background:linear-gradient(90deg,transparent 7%,#d1f9d550 11%,transparent 19%,transparent 83%,#cbe9d52a 86%,transparent 93%),
-        repeating-linear-gradient(0deg,transparent 0 10px,#c7e5c332 10px 11px) 100% 0 / 10% 100% no-repeat;
+    .activity-amount { color:#8effbc; font-size:17px; font-weight:850; }
+    .activity-amount.unrated { color:var(--muted); }
+    .activity-track {
+      position:relative; width:68%; max-width:46px; overflow:hidden; border-radius:3px;
+      background:#0c1c15; box-shadow:0 0 0 1px #6279687a;
+    }
+    .activity-track::after {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(90deg,#03100c44,transparent 8%,#d1ffe51a 12%,transparent 19%,transparent 84%,#03100c55),
+        linear-gradient(to top,transparent calc(100% - 1px),#c3e7ce55 0) right bottom / 18% 25% repeat-y;
     }
     .activity-fill {
       position:absolute; inset:auto 0 0; height:var(--fill); transform-origin:bottom;
-      background:linear-gradient(90deg,#078347,#0ca658 20%,#38e288 49%,#0a9751 83%,#06733d);
-      box-shadow:0 -2px 8px #28ec8945,inset 0 -4px 8px #065333;
-      animation:activity-fill-in .65s cubic-bezier(.2,.75,.25,1) both;
+      animation:activity-fill-in .5s cubic-bezier(.2,.75,.25,1);
     }
-    .activity-wave {
-      position:absolute; inset:-4px auto auto -53%; width:206%; height:12px; border-radius:46% 54% 22% 21%;
-      background:linear-gradient(#bcffd5,#3ce486 43%,#12af62 91%);
-      animation:activity-slosh 1.15s ease-in-out var(--wave-delay,0s) infinite alternate;
+    /* 물결의 중심을 실제 수위에 맞추고, 남은 양이 적으면 진폭도 줄인다. */
+    .enk-liquid::before,.enk-liquid::after {
+      content:""; position:absolute; left:0; top:0;
+      width:calc(100% + var(--wavelength,100%)); height:var(--wave-depth,clamp(18px,250%,96px));
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q25 -4 50 6T100 6V100H0Z'/%3E%3C/svg%3E") 0 0 / var(--wavelength,50%) 100% repeat-x;
+      transform:translateY(var(--surface,-6%));
+      animation:enk-wave 2s linear var(--phase,0s) infinite;
     }
-    .activity-wave.back { inset:-5px auto auto -47%; background:#089b60; animation-direction:alternate-reverse; animation-duration:1.65s; }
+    .enk-liquid::before {
+      background:var(--water-back,#109e6b);
+      animation-direction:reverse; animation-duration:3s;
+    }
+    .enk-liquid::after {
+      background:linear-gradient(var(--water-light,#c1ffe0),var(--water,var(--enk)) 10%,var(--water-dark,#08754c) var(--fade,76px));
+    }
+    @keyframes enk-wave {
+      to { transform:translate(calc(-1 * var(--wavelength,50%)),var(--surface,-6%)); }
+    }
+    .activity-bubbles { position:absolute; z-index:1; inset:5px 0 0; overflow:hidden; }
+    .activity-bubbles::before {
+      content:""; position:absolute; inset:0 0 -48px;
+      background:radial-gradient(circle at 31% 23%,#e0ffef99 1px,transparent 1.6px),
+        radial-gradient(circle at 66% 56%,#dbffed80 .7px,transparent 1.3px),
+        radial-gradient(circle at 46% 80%,#dbffed66 .5px,transparent 1.2px);
+      background-size:100% 48px;
+      animation:enk-rise 3s linear var(--phase,0s) infinite;
+    }
+    @keyframes enk-rise {
+      50% { transform:translate(4%,-24px); }
+      to { transform:translateY(-48px); }
+    }
     @keyframes activity-fill-in { from { transform:scaleY(0); } }
-    @keyframes activity-slosh { from { transform:translateX(-14%) rotate(-10deg); } to { transform:translateX(14%) rotate(10deg); } }
-    .directive-meter .activity-wave { height:8px; }
-    .activity-day-label { display:grid; justify-items:center; gap:4px; padding:1px 0 4px; white-space:nowrap; }
-    .activity-day-grade { color:var(--day-grade-color); font-size:12px; font-weight:850; }
-    .activity-day-grade.unrated { color:var(--muted); font-size:11px; }
-    .activity-reading { grid-area:day; display:flex; align-items:center; gap:8px; color:#d8c4a6; font-size:12px; }
+    @media (prefers-reduced-motion:reduce) {
+      .activity-fill,.enk-liquid::before,.enk-liquid::after,.activity-bubbles::before { animation:none; }
+      .directive-fill { transition:none; }
+    }
+    .activity-day-label { display:grid; grid-template-rows:1em 1em; justify-items:center; gap:5px; white-space:nowrap; }
+    .activity-day-grade { color:var(--day-grade-color); font-weight:850; }
+    .activity-day-grade.unrated { color:var(--muted); }
+    .activity-reading { grid-area:day; display:flex; align-self:start; align-items:center; padding-top:10px; gap:8px; color:#d8c4a6; font-size:13px; }
     .activity-score { color:#8effbc; font-size:clamp(30px,4vw,48px); font-weight:850; line-height:1; text-shadow:0 0 10px #34e68442; }
     .activity-grade { display:inline-flex; align-items:center; font-size:11px; line-height:1; }
     .activity-grade .grade-emblem { width:55px; height:34px; }
@@ -510,27 +547,31 @@
       #homeScreen .top-actions .version-badge { position:absolute; top:2px; right:0; min-height:31px; font-size:12px; }
       #homeScreen .top-actions button,#homeScreen .top-actions a { padding:0 4px; height:34px; font-size:12px; }
       .daily .home-mode-grid { gap:5px; }
-      .daily .mode-card { min-height:clamp(134px,37vw,170px); grid-template-rows:1fr auto auto; padding:4px 5px 5px; gap:3px 1px; border-radius:5px 12px 5px 5px; }
+      .daily .mode-card { min-height:clamp(134px,37vw,170px); grid-template-rows:1fr auto auto auto; padding:4px 5px 7px; gap:3px 1px; border-radius:5px 12px 5px 5px; }
       .daily .mode-card-title { grid-area:2 / 1 / 3 / -1; font-size:clamp(11px,3.35vw,15px); white-space:nowrap; }
-      .directive-start { grid-area:3 / 2; min-width:35px; padding:2px 5px; font-size:10px; }
+      .directive-start { grid-area:3 / 2; min-width:31px; padding:2px 3px; font-size:10px; }
       .directive-status .grade-emblem { width:32px; height:19px; }
-      .directive-meter { right:5px; bottom:47px; min-width:30px; gap:2px; }
-      .directive-meter .activity-vial { width:17px; height:45px; border-top-width:3px; border-bottom-width:3px; }
-      .directive-meter-label { font-size:10px; }
-      .directive-gift .directive-art img { padding:12px 21px 47px 2px; }
+      .directive-meter { display:contents; }
+      .directive-track { grid-area:4 / 1 / 5 / -1; height:7px; margin-top:2px; }
+      .directive-meter-label { grid-area:3 / 1; font-size:clamp(10px,2.85vw,12px); }
+      .directive-gift .directive-art img { padding:8px 4px 53px; }
       .daily-activity {
         grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"heading day" "chart chart" "details details";
         padding:8px 8px 4px; gap:3px 5px;
       }
-      .activity-head { display:grid; align-self:center; gap:0; font-size:11px; }
+      .activity-head { align-self:center; gap:0; font-size:11px; }
       .activity-head h2 { font-size:15px; }
-      .activity-reading { gap:5px; }
+      .activity-reading { align-self:center; padding-top:0; gap:5px; font-size:11px; }
       .activity-score { font-size:30px; }
       .activity-grade .grade-emblem { width:39px; height:24px; }
-      .activity-column { grid-template-rows:82px auto; font-size:10px; }
-      .activity-day-grade,.activity-day-grade.unrated { font-size:10px; }
-      .activity-vial { border-top-width:5px; border-bottom-width:4px; }
+      .activity-grid { gap:2px; }
+      .activity-column { grid-template-rows:auto 54px auto; font-size:clamp(10px,2.8vw,12px); }
+      .activity-amount { font-size:14px; }
       .activity-rules summary { min-height:42px; }
+    }
+    @media (max-width:374px) {
+      .directive-start { grid-area:1 / 2; align-self:start; }
+      .directive-meter-label { grid-column:1 / -1; }
     }
 
     /* ── 스킬 퀴즈 화면 ─────────────────────────── */
@@ -1271,7 +1312,7 @@
             <span class="directive-status" id="homeDailyGrade"></span>
             <span class="directive-start">시작</span>
             <span class="directive-meter" id="homeDailyMeter">
-              <span class="activity-vial" aria-hidden="true"><span class="directive-meter-fill activity-fill" hidden><span class="activity-wave back"></span><span class="activity-wave"></span></span></span>
+              <span class="directive-track" aria-hidden="true"><span class="directive-fill enk-liquid"></span></span>
               <span class="home-sr-only">엔케팔린 </span><span class="directive-meter-label">0 / 16</span>
             </span>
           </button>
@@ -1281,7 +1322,7 @@
             <span class="directive-status" id="homeEgoGrade"></span>
             <span class="directive-start">시작</span>
             <span class="directive-meter" id="homeEgoMeter">
-              <span class="activity-vial" aria-hidden="true"><span class="directive-meter-fill activity-fill" hidden><span class="activity-wave back"></span><span class="activity-wave"></span></span></span>
+              <span class="directive-track" aria-hidden="true"><span class="directive-fill enk-liquid"></span></span>
               <span class="home-sr-only">엔케팔린 </span><span class="directive-meter-label">0 / 16</span>
             </span>
           </button>
@@ -1291,7 +1332,7 @@
             <span class="directive-status" id="homeEgoGiftGrade"></span>
             <span class="directive-start">시작</span>
             <span class="directive-meter" id="homeEgoGiftMeter">
-              <span class="activity-vial" aria-hidden="true"><span class="directive-meter-fill activity-fill" hidden><span class="activity-wave back"></span><span class="activity-wave"></span></span></span>
+              <span class="directive-track" aria-hidden="true"><span class="directive-fill enk-liquid"></span></span>
               <span class="home-sr-only">엔케팔린 </span><span class="directive-meter-label">0 / 16</span>
             </span>
           </button>
@@ -2122,9 +2163,8 @@
       const allocation = balanced ? DIRECTIVE_REWARDS.ALEPH : ENKEPHALIN_ALLOCATION[mode];
       const value = Math.min(allocation, earned);
       const meter = document.getElementById(`home${card}Meter`);
-      const fill = meter.querySelector('.directive-meter-fill');
-      fill.style.setProperty('--fill', `${value / allocation * 100}%`);
-      fill.hidden = value === 0;
+      meter.style.setProperty('--fill', `${value / allocation * 100}%`);
+      meter.classList.toggle('is-earned', !projected && value > 0);
       meter.querySelector('.directive-meter-label').textContent = `${projected ? '예상 ' : ''}${value} / ${allocation}`;
       meter.classList.toggle('is-projected', projected);
       meter.closest('button').querySelector('.directive-start').textContent = result ? '결과' : projected ? '계속' : '시작';
@@ -2361,7 +2401,8 @@
           grade:dailyEnkephalinGrade(earned, entry?.balanced),
         };
       });
-      const chartMax = Math.max(ENKEPHALIN_ALLOCATION.daily + ENKEPHALIN_ALLOCATION.ego + ENKEPHALIN_ALLOCATION.egogift, ...days.map(day => day.earned));
+      // 세 지령의 최고 보상을 기준으로 하되 이전 규칙이 섞인 기록도 잘리지 않게 한다.
+      const chartMax = Math.max(DIRECTIVE_REWARDS.ALEPH * Object.keys(DIRECTIVE_GRADE_COSTS).length, ...days.map(day => day.earned));
       const weekTotal = days.reduce((sum, day) => sum + day.earned, 0);
       const total = [...activity.values()].reduce((sum, entry) => sum + dailyActivityEarned(entry), 0);
       document.getElementById('dailyActivityWeek').textContent = weekTotal;
@@ -2377,13 +2418,16 @@
       grid.innerHTML = days.map((day, index) => {
         const gradeLabel = day.entry ? `엔케팔린 ${day.earned}, 종합 등급 ${day.grade}` : '미참여';
         const dayLabel = day.isToday ? `오늘 ${day.key}` : day.key;
-        const gradeMarker = day.entry ? day.grade : '–';
+        const gradeMarker = day.entry ? day.grade : '';
         const isRated = day.grade !== '미획득';
         return `<button type="button" class="activity-column${day.isToday ? ' is-today' : ''}"
           data-date="${day.key}" aria-pressed="false" aria-controls="dailyActivityDay"
           aria-label="${dayLabel}, ${gradeLabel}" title="${dayLabel} · ${gradeLabel}">
-          <span class="activity-vial" aria-hidden="true">
-            ${day.earned ? `<span class="activity-fill" style="--fill:${day.earned / chartMax * 100}%;--wave-delay:${index * -.47}s"><span class="activity-wave back"></span><span class="activity-wave"></span></span>` : ''}
+          <span class="activity-amount${day.earned ? '' : ' unrated'}" aria-hidden="true">${day.entry ? day.earned : '–'}</span>
+          <span class="activity-track" aria-hidden="true">
+            ${day.earned ? `<span class="activity-fill enk-liquid" style="--fill:${day.earned / chartMax * 100}%;--phase:${index * -.53}s">
+              <span class="activity-bubbles"></span>
+            </span>` : ''}
           </span>
           <span class="activity-day-label" aria-hidden="true">
             <span class="activity-day-grade${isRated ? '' : ' unrated'}"${isRated ? ` style="--day-grade-color:${managerGradeColor(day.grade)}"` : ''}>${gradeMarker}</span>
