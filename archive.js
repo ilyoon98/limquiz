@@ -23,7 +23,7 @@
   const skillGroups = ['sin', 'attack', 'skillTerm'];
   const slotNames = ['1스킬', '2스킬', '3스킬'];
   const filters = { emblems: new Set(), grade: new Set(), keyword: new Set(), extra: new Set(), affiliations: new Set() };
-  const newSlot = () => ({ sin: new Set(), attack: new Set(), skillTerm: new Set(), logic: 'or' });
+  const newSlot = () => ({ sin: new Set(), attack: new Set(), skillTerm: new Set(), logic: 'or', unbound: false });
   let slots, current, logic;
   const dialog = $('dialog');
   const giftRecipes = window.ARCHIVE_GIFT_RECIPES || {};
@@ -141,6 +141,7 @@
     $('#affiliation').setAttribute('aria-expanded', 'false');
     slots = slotNames.map(newSlot);
     current = 0;
+    slots[current].unbound = true;
     logic = 'or';
     filter();
   }
@@ -158,11 +159,33 @@
       && matchesTerms(skill.terms, condition.skillTerm, condition.logic);
   }
 
+  function selectSlot(number) {
+    const next = number - 1;
+    const editing = slots[current];
+    const reassign = editing.unbound && next !== current && !active(slots[next]);
+    // 번호 없이 고른 조합은 빈 번호로 옮긴다. 이미 지정된 조합은 각각 유지한다.
+    if (reassign) {
+      slots[next] = editing;
+      slots[current] = newSlot();
+    }
+    const wasUnbound = slots[next].unbound;
+    slots[next].unbound = next === current && !wasUnbound;
+    current = next;
+    if (wasUnbound !== slots[next].unbound && active(slots[next])) filter();
+    else syncControls();
+  }
+
   function syncControls() {
     $('#fusionOnly').setAttribute('aria-pressed', fusionOnly);
     $('#logic').setAttribute('aria-checked', logic === 'and');
     $('#skillLogic').setAttribute('aria-checked', slots[current].logic === 'and');
-    const groups = { ...filters, slots: new Set([String(current + 1)]) };
+    const unbound = slots[current].unbound;
+    const hint = unbound ? '번호 무관' : '다시 눌러 해제';
+    if ($('#slotHint').textContent !== hint) {
+      $('#slotHint').textContent = hint;
+      $('#slotHelp').textContent = unbound ? '한 스킬 안에서 조건을 조합합니다.' : '번호별로 지정한 조건을 모두 충족해야 합니다.';
+    }
+    const groups = { ...filters, slots: new Set(unbound ? [] : [String(current + 1)]) };
     for (const key of skillGroups) groups[key] = slots[current][key];
     for (const [id, values] of Object.entries(groups)) {
       for (const button of $('#' + id).children) {
@@ -174,19 +197,21 @@
     $('#affiliation').classList.toggle('chosen', Boolean(count));
     $('#summary').replaceChildren();
     slots.forEach((slot, i) => {
-      $('#slots').children[i].classList.toggle('chosen', active(slot));
+      $('#slots').children[i].classList.toggle('chosen', active(slot) && !slot.unbound);
       if (!active(slot)) return;
       const parts = skillGroups.map(group => [...slot[group]].join(
         group === 'skillTerm' && slot.logic === 'and' ? ' + ' : ' / '
       )).filter(Boolean);
       const remove = document.createElement('button');
-      const label = slotNames[i] + '　' + parts.join(' · ');
+      const label = (slot.unbound ? '번호 무관' : slotNames[i]) + '　' + parts.join(' · ');
       remove.textContent = label + '　×';
       remove.setAttribute('aria-label', label + ' 조건 삭제');
       remove.onclick = () => {
         slots[i] = newSlot();
+        slots[i].unbound = slot.unbound;
         filter();
-        $('#slots').children[i].focus();
+        if (slot.unbound) $('#sin button').focus();
+        else $('#slots').children[i].focus();
       };
       $('#summary').append(remove);
     });
@@ -202,7 +227,9 @@
       if (!matchesTerms(keywords, filters.keyword, logic)) return false;
       if (mode === 'identity') {
         if (!matchesTerms(affiliations, filters.affiliations, 'or')) return false;
-        if (!slots.every((slot, i) => matchesSkill(skills[i], slot))) return false;
+        if (!slots.every((slot, i) => !active(slot) || (slot.unbound
+          ? skills.some(skill => matchesSkill(skill, slot))
+          : matchesSkill(skills[i], slot)))) return false;
       } else {
         const extra = mode === 'ego' ? row.속성 : (effects.length > 1 ? '강화 가능' : '강화 불가');
         if (!accepts(filters.extra, extra)) return false;
@@ -237,7 +264,8 @@
   }
 
   function highlighted(skill) {
-    return active(slots[skill.number - 1]);
+    return slots.some((slot, i) => active(slot) && (slot.unbound
+      ? matchesSkill(skill, slot) : skill.number === i + 1));
   }
 
   function emblem(skill) {
@@ -539,11 +567,7 @@
     if (!button) return;
     const key = button.parentElement?.id;
     const value = button.value;
-    if (key === 'slots') {
-      current = Number(value) - 1;
-      syncControls();
-      return;
-    }
+    if (key === 'slots') return selectSlot(Number(value));
     if (button.id === 'logic') logic = logic === 'or' ? 'and' : 'or';
     else if (button.id === 'skillLogic') slots[current].logic = slots[current].logic === 'or' ? 'and' : 'or';
     else {

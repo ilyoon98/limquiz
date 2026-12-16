@@ -110,7 +110,10 @@ input::placeholder { color: #a99e90; }
 .toggle[aria-checked=true] i { background: #ab793c; justify-content: end; }
 .logic[aria-checked=false] span:first-child, .toggle[aria-checked=true] span:last-child { color: #ffda96; }
 .line small { font-size: 12px; color: var(--muted); }
-#slots .chosen::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+#slotHint { display: inline; min-width: 7em; color: var(--brass); white-space: nowrap; }
+#slotHelp { border-left: 1px solid var(--frame); padding-left: 10px; }
+#slots button { position: relative; }
+#slots .chosen::after { content: ""; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 #slots .chosen:not([aria-pressed=true]) { border-color: var(--button); color: var(--brass); }
 #summary:empty { display: none; }
 #summary button { height: auto; min-height: 32px; color: #ffdea5; padding: 5px 10px; background: #35271a; border-color: var(--frame); }
@@ -387,6 +390,7 @@ article:has(.preview.ego) {
   #sin button, #extra:has(img) button { flex-direction: column; height: 49px; gap: 2px; }
   #extra:not(:has(img)) button { padding-inline: 9px; }
   #slots { flex: 1; gap: 4px; }
+  #slotHint { text-align: center; font-size: 11px; }
   #slots button { flex: 1; padding-inline: 0; gap: 2px; }
   #slots .chosen::after { width: 4px; height: 4px; }
   #grade { flex: 1; }
@@ -454,5 +458,5 @@ article:has(.preview.ego) {
   #emblems button { height: 51px; font-size: 10px; }
   .line button { font-size: 11px; }
   #slots button { letter-spacing: -.06em; }
-  #slots .chosen::after { display: none; }
+  #slotHint { font-size: 10px; }
 }

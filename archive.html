@@ -64,10 +64,11 @@
         <section id="skillFilters" aria-label="스킬별 필터">
           <div class="line slots">
             <b>스킬 조건</b>
-            <div id="slots" role="group" aria-label="조건을 설정할 스킬">
+            <div id="slots" role="group" aria-label="조건을 설정할 스킬" aria-describedby="slotHint slotHelp">
               <button value="1">1스킬</button><button value="2">2스킬</button><button value="3">3스킬</button>
             </div>
-            <small>번호별로 지정한 조건을 모두 충족해야 합니다.</small>
+            <small id="slotHint" aria-live="polite"></small>
+            <small id="slotHelp"></small>
           </div>
           <div class="line group">
             <b>죄악 속성</b><div class="choices" id="sin" role="group" aria-label="죄악 속성"></div>
