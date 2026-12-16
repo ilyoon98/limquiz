@@ -44,8 +44,9 @@
     .contact-btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 14px; border-radius:999px; border:1px solid color-mix(in srgb, var(--button) 70%, transparent); background: color-mix(in srgb, var(--button) 92%, #fff 8%); color:var(--buttonText); font-weight:800; text-decoration:none; box-shadow:0 10px 24px rgba(0,0,0,.22); }
     .contact-btn:hover { filter:brightness(1.06); transform:translateY(-1px); }
     .contact-btn:active { transform:translateY(0); }
-    .changelog-btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--border); background:var(--panel2); color:var(--text); font:inherit; font-weight:800; cursor:pointer; }
-    .changelog-btn:hover { border-color:var(--button); color:#ffd98a; }
+    .changelog-btn,.archive-btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--border); background:var(--panel2); color:var(--text); font:inherit; font-weight:800; cursor:pointer; }
+    .changelog-btn:hover,.archive-btn:hover { border-color:var(--button); color:#ffd98a; }
+    .archive-btn { color:var(--home-brass); text-decoration:none; gap:6px; }
     .changelog-modal-box { position:relative; z-index:1; max-width:520px; width:100%; max-height:80vh; display:flex; flex-direction:column; background:#1a1714; border:1px solid var(--border); border-radius:20px; overflow:hidden; }
     .changelog-header { padding:20px 24px 14px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .changelog-title { font-size:19px; font-weight:900; }
@@ -295,7 +296,8 @@
     /* 바깥 그룹은 카드가 아니라 제목과 여백만 담당하고, 실제 선택 대상만 카드로 남긴다. */
     #homeScreen { --home-frame:#6f563c; --home-rule:#44372b; --home-plate:#211a15; --home-brass:#e4c38a; --home-ink:#171411; --enk:#52eba2; }
     #homeScreen h1 { background:none; -webkit-text-fill-color:currentColor; color:var(--home-brass); }
-    #homeScreen .top-actions > * { border-radius:3px; }
+    #homeScreen .top-actions > * { border-radius:3px; white-space:nowrap; }
+    @media (min-width:641px) { #homeScreen .top-actions button { width:auto; } }
     .home-modes { display:grid; gap:17px; margin:0 0 22px; }
     .latest-identity-status { margin:0 0 18px; border:1px solid var(--home-frame); border-radius:3px; background:var(--home-plate); overflow:hidden; }
     .latest-content-row { display:grid; grid-template-columns:8px 96px minmax(0,1fr) auto auto; align-items:center; gap:10px; padding:7px 12px; cursor:pointer; transition:background .15s,box-shadow .15s; }
@@ -544,7 +546,7 @@
     .activity-outcome.success { color:var(--enk); }
     .activity-outcome.fail { color:#e3a298; }
     @media (max-width:640px) {
-      #homeScreen .top-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+      #homeScreen .top-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
       #homeScreen .top-actions .version-badge { position:absolute; top:2px; right:0; min-height:31px; font-size:12px; }
       #homeScreen .top-actions button,#homeScreen .top-actions a { padding:0 4px; height:34px; font-size:12px; }
       .daily .home-mode-grid { gap:5px; }
@@ -1283,6 +1285,10 @@
         <h1>림퀴즈</h1>
         <div class="top-actions">
           <span class="version-badge"></span>
+          <a class="archive-btn" href="./archive.html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+            도감
+          </a>
           <button class="changelog-btn" type="button">업데이트 기록</button>
           <a class="contact-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfcpjEbCSsfHtbdQ80O_1E81G9XoUNBjvfNviAzJqvgjjjF4A/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">문의하기</a>
         </div>

@@ -28,6 +28,8 @@
   const dialog = $('dialog');
   const giftRecipes = window.ARCHIVE_GIFT_RECIPES || {};
   const giftEffects = window.ARCHIVE_GIFT_EFFECTS || {};
+  // 원본의 조건속성은 한 단계의 효과만 분석한다. 다른 단계 및 생략된 스킬 조건을 보완한다.
+  const extraGiftConditions = { 180: '나태', 244: '색욕', 265: '탐식', 485: '오만' };
   const giftResults = new Map();
   for (const [result, materials] of Object.entries(giftRecipes)) {
     for (const id of materials) {
@@ -55,16 +57,20 @@
       [...new Set((row.키워드 || '').split(',').map(s => s.trim().split(' ')[0]).filter(Boolean))];
     const affiliations = numbered(row, '소속');
     const effects = mode === 'gift' ? giftEffects[row.ID] || [row.효과] : null;
+    // 기프트의 속성은 내부 분류값이다. 목록은 전 단계의 발동 조건, 상세는 선택한 단계만 표시한다.
+    const emblems = effects ? Object.keys(sins).filter(sin =>
+      (row.조건속성?.includes(sin) || extraGiftConditions[row.ID] === sin) &&
+      effects.some(text => text.includes(sin))) : [row.수감자];
     const search = normalize([name, row.수감자, grade, ...affiliations, ...keywords,
       effects ? effects.join('|').replaceAll('**', '') : row.효과, row.자원,
-      row.속성, ...numbered(row, '스킬', '명'), ...(row.전용팩 || [])].join('|'));
+      effects ? emblems.join('|') : row.속성, ...numbered(row, '스킬', '명'), ...(row.전용팩 || [])].join('|'));
     const skills = row.인격명 ? [1, 2, 3].map(i => ({
       number: i, sin: row['스킬' + i + '속성'] || missingSins[row.ID]?.[i - 1], attack: row['스킬' + i + '유형'],
       name: row['스킬' + i + '명'], image: row['스킬' + i + '아이콘'],
       coins: window.ARCHIVE_SKILL_COINS?.[row.ID]?.[i - 1],
       terms: window.ARCHIVE_SKILL_KEYWORDS?.[row.ID]?.[i - 1] || []
     })) : [];
-    return { row, name, grade, keywords, affiliations, search, skills, effects };
+    return { row, name, grade, keywords, affiliations, search, skills, effects, emblems };
   }
 
   function icon(name) {
@@ -95,7 +101,7 @@
     $('#formulaKey').hidden = !identity;
     $('#cards').className = key;
     $('#emblems').classList.toggle('sins', gift);
-    $('#emblems').setAttribute('aria-label', gift ? '속성' : '수감자');
+    $('#emblems').setAttribute('aria-label', gift ? '조건 속성 (모든 강화 단계)' : '수감자');
     $('#emblems').innerHTML = `<button value=""><svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>전체</button>` +
       Object.keys(gift ? sins : sinners).map(name => `<button value="${name}">${icon(name)}${name}</button>`).join('');
@@ -182,9 +188,9 @@
     page = 1;
     syncControls();
     const query = $('#query').value.trim().split(/\s+/).map(normalize);
-    results = rows.filter(({row, grade, search, keywords, affiliations, skills, effects}) => {
+    results = rows.filter(({row, grade, search, keywords, affiliations, skills, effects, emblems}) => {
       if (fusionOnly && !giftRecipes[row.ID]) return false;
-      if (!accepts(filters.emblems, row.수감자 || row.속성) || !accepts(filters.grade, grade)) return false;
+      if (!matchesTerms(emblems, filters.emblems, 'or') || !accepts(filters.grade, grade)) return false;
       if (!matchesTerms(keywords, filters.keyword, logic)) return false;
       if (mode === 'identity') {
         if (!matchesTerms(affiliations, filters.affiliations, 'or')) return false;
@@ -260,12 +266,15 @@
   }
 
   function card(item, index) {
-    const {row, name, grade, keywords, skills} = item;
+    const {row, name, grade, keywords, skills, emblems} = item;
     const label = mode === 'ego' ? name + ' ' + row.수감자 : name;
+    const badge = mode === 'gift' && emblems.length
+      ? `<span class="gift-conditions" title="조건 속성 · ${emblems.join(' · ')}">${emblems.map(icon).join('')}</span>`
+      : icon(row.수감자);
     return `<button class="card" data-index="${index}" aria-haspopup="dialog">
       <span class="face">
       <img class="art" loading="lazy" src="${escape(art(row, awakened))}" alt="">
-      <span class="card-top">${escape(grade)}${icon(row.수감자 || row.속성)}</span>
+      <span class="card-top">${escape(grade)}${badge}</span>
       <span><span class="card-title">${escape(label)}</span>
       <span class="tags">${tags(keywords.length ? keywords : [mode === 'gift' ? '범용' : '키워드 없음'])}
         ${mode === 'gift' && giftRecipes[row.ID] ? '<span class="tag fusion-tag">조합</span>' : ''}</span></span>
@@ -335,16 +344,20 @@
     </section>`;
   }
 
-  function giftDetail({row, name, grade, keywords, effects}, level) {
+  function giftDetail({row, name, grade, keywords, effects, emblems}, level) {
     return `<div class="description gift-detail">
       <div class="gift-overview">
         <img src="${escape(row.아이콘)}" alt="">
         <div>
-          <div class="meta"><span>${escape(grade)}</span><span>${icon(row.속성)}${escape(row.속성)}</span>
-            ${tags(keywords.length ? keywords : ['범용'])}</div>
+          <div class="meta"><span>${escape(grade)}</span>${tags(keywords.length ? keywords : ['범용'])}</div>
           <h2 id="name">${escape(name)}</h2>
           <p>${effects.length > 1 ? '강화 가능' : '강화 불가'}</p>
-          ${row.조건속성?.length ? `<p>조건 속성　${escape(row.조건속성.join(' · '))}</p>` : ''}
+          ${emblems.length ? effects.map((text, i) => {
+            const activeSins = emblems.filter(sin => text.includes(sin));
+            const badges = activeSins.map(sin => `<span>${icon(sin)}${sin}</span>`).join('');
+            return `<p class="gift-conditions" data-condition-level="${i}" ${i === level ? '' : 'hidden'}>
+              조건 속성 ${badges || '<span>없음</span>'}</p>`;
+          }).join('') : ''}
           ${row.전용팩?.length ? `<p>전용 팩　${escape(row.전용팩.join(' · '))}</p>` : ''}
         </div>
       </div>
@@ -436,6 +449,9 @@
     const stage = event.target.closest('[data-level]');
     if (stage) {
       for (const button of stage.parentElement.children) button.setAttribute('aria-pressed', button === stage);
+      for (const condition of dialog.querySelectorAll('[data-condition-level]')) {
+        condition.hidden = condition.dataset.conditionLevel !== stage.dataset.level;
+      }
       const paragraphs = $('.effect-text').children;
       for (let i = 0; i < paragraphs.length; i++) paragraphs[i].setAttribute('aria-hidden', i !== Number(stage.dataset.level));
       return;

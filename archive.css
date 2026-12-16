@@ -200,6 +200,9 @@ h2 span { font-size: 14px; margin-left: 8px; font-weight: 700; color: var(--mute
 .gift .card { border-color: #799374; background: radial-gradient(ellipse, #304433, #141914 75%); }
 .gift .art { object-fit: contain; padding: 10px 14px 59px; }
 .gift .tag, .gift-detail .tag { display: inline-flex; align-items: center; gap: 4px; }
+.gift-conditions, .gift-conditions span { display: flex; align-items: center; gap: 3px; }
+.gift-detail .gift-conditions { flex-wrap: wrap; gap: 2px 8px; white-space: normal; }
+.gift-detail .gift-conditions img { width: 19px; height: 19px; object-fit: contain; }
 .gift .tag img, .gift-detail .tag img, .gift-link-type img { width: 17px; height: 17px; margin: 0; object-fit: contain; }
 .gift .tag .attack-icon, .gift-detail .attack-icon { filter: brightness(1.6); }
 .fusion-tag { color: #c6e7bc; background: #1b3120; border-color: #567452; }
