@@ -75,11 +75,13 @@ input::placeholder { color: #a99e90; }
 #affiliation[aria-expanded=true]::after { content: "−"; }
 #affiliation.chosen { border-color: var(--brass); background: #513c25; }
 .criteria, #skillFilters { display: grid; gap: 9px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
-.criteria { display: flex; flex-wrap: wrap; gap: 10px 26px; }
 .line, .group, .choices, .logic, #slots, #summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .line { gap: 10px; }
 .line b { width: 76px; color: var(--brass); font-size: 13px; font-weight: 800; }
-#gradeLabel, #extraLabel { width: auto; margin-right: 7px; }
+@media (min-width: 691px) {
+  .criteria:has(#extraGroup:not([hidden])) { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  .criteria:has(#extraGroup:not([hidden])) #gradeLabel, #extraLabel { width: auto; margin-right: 7px; }
+}
 .group { gap: 10px; }
 .group + .group { margin-left: 16px; }
 .group + .group b { width: auto; margin-right: 6px; }
@@ -185,7 +187,7 @@ h2 span { font-size: 14px; margin-left: 8px; font-weight: 700; color: var(--mute
 .card-top img { width: 27px; height: 27px; object-fit: contain; filter: drop-shadow(0 1px 3px #000) drop-shadow(0 0 2px #000); }
 .card-title { display: block; font-size: 16px; line-height: 1.3; color: #fff1d5; font-weight: 850; word-break: keep-all; overflow-wrap: anywhere; text-shadow: 0 1px 4px #000, 0 1px 3px #000; }
 .tags { margin-top: 7px; min-height: 21px; }
-.tag { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 750; line-height: 1.45; border: 1px solid #ffffff22; background: #292520; }
+.tag { display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 750; line-height: 1.45; border: 1px solid #ffffff22; background: #292520; }
 .화상 { background: #3a0c0c; color: #ff9090; }
 .출혈 { background: #3a1a08; color: #ff9955; }
 .진동 { background: #2e2200; color: #ffe066; }
@@ -196,14 +198,21 @@ h2 span { font-size: 14px; margin-left: 8px; font-weight: 700; color: var(--mute
 #cards.ego, #cards.gift { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .ego .face { aspect-ratio: .95; }
 .ego .card { border-color: #b67c66; }
+.ego .art, .preview.ego > img {
+  aspect-ratio: 1; height: auto; border-radius: 50%;
+  mask-image: radial-gradient(circle closest-side, black 94%, transparent 100%);
+}
+.card-top .ego-grade, .meta .ego-grade { width: 68px; height: 26px; margin: 0; object-fit: contain; }
+#grade button:has(.ego-grade) { padding: 0 4px; background: #100d0a; }
+#grade .ego-grade { width: 58px; height: 23px; filter: none; }
+#grade button[aria-pressed=true]:has(.ego-grade) { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); background: #513c25; }
 .gift .face { aspect-ratio: 1; }
 .gift .card { border-color: #799374; background: radial-gradient(ellipse, #304433, #141914 75%); }
 .gift .art { object-fit: contain; padding: 10px 14px 59px; }
-.gift .tag, .gift-detail .tag { display: inline-flex; align-items: center; gap: 4px; }
 .gift-conditions, .gift-conditions span { display: flex; align-items: center; gap: 3px; }
 .gift-detail .gift-conditions { flex-wrap: wrap; gap: 2px 8px; white-space: normal; }
 .gift-detail .gift-conditions img { width: 19px; height: 19px; object-fit: contain; }
-.gift .tag img, .gift-detail .tag img, .gift-link-type img { width: 17px; height: 17px; margin: 0; object-fit: contain; }
+.tag img, .meta .tag img, .gift-link-type img { width: 17px; height: 17px; margin: 0; object-fit: contain; }
 .gift .tag .attack-icon, .gift-detail .attack-icon { filter: brightness(1.6); }
 .fusion-tag { color: #c6e7bc; background: #1b3120; border-color: #567452; }
 #empty { text-align: center; padding: 54px 0; }
@@ -241,6 +250,31 @@ dialog::backdrop { background: #050403cd; }
 #name { margin: 8px 0; color: var(--text); font-size: clamp(20px, 3vw, 26px); word-break: keep-all; overflow-wrap: anywhere; }
 .description p { color: #d8ccbb; line-height: 1.7; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
 .description h3 { font-size: 16px; color: var(--brass); border-top: 1px solid var(--rule); margin: 16px 0 9px; padding-top: 14px; }
+article:has(.preview.ego) {
+  display: grid; grid-template-columns: 144px minmax(0, 1fr); align-items: center;
+  column-gap: 20px; padding: 18px 22px 22px;
+}
+.preview.ego { background: none; }
+.preview.ego + .description { padding: 0; }
+.ego-cost, .ego-cost span { display: flex; align-items: center; gap: 4px; }
+.ego-cost { flex-wrap: wrap; gap: 5px 12px; font-size: 13px; color: var(--muted); }
+.ego-cost span { color: var(--text); font-weight: 700; }
+.ego-cost img, .ego-effects .keyword-icon { width: 19px; height: 19px; object-fit: contain; }
+.ego-effects { grid-column: 1 / -1; color: #e0d6c6; font-size: 14px; line-height: 1.65; }
+.ego-effects h3 { font-size: 15px; color: var(--brass); margin: 14px 0 8px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.ego-effects p { word-break: keep-all; overflow-wrap: anywhere; }
+.ego-effects p + p { margin-top: 3px; }
+.ego-effects b { color: #ebc895; font-weight: 650; }
+.ego-effects span { white-space: nowrap; color: var(--text); font-weight: 700; }
+.ego-effects .keyword-icon { vertical-align: -4px; margin-right: 3px; }
+.ego-coin {
+  display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start;
+  border: 1px solid var(--rule); border-radius: 5px; background: var(--plate); padding: 10px 12px 10px 0;
+}
+.ego-coin + .ego-coin { margin-top: 8px; }
+.ego-coin h4 { color: var(--brass); margin: 0; text-align: center; font-size: 12px; }
+.ego-coin h4 img { display: block; width: 32px; height: 32px; margin: 0 auto 2px; }
+.ego-coin > div { border-left: 1px solid var(--rule); padding-left: 12px; min-height: 52px; }
 .dialog-bar #giftBack { width: auto; padding: 0 10px; font-size: 13px; color: var(--brass); }
 .gift-overview { display: grid; grid-template-columns: 160px minmax(0,1fr); align-items: center; gap: 22px; }
 .gift-overview > img {
@@ -296,6 +330,7 @@ dialog::backdrop { background: #050403cd; }
   .line button { padding-inline: 9px; }
 }
 @media (max-width: 850px) {
+  #sin button, .terms button { padding-inline: 6px; }
   #fusionOnly { margin-left: 0; }
   body { padding: 14px; }
   #emblems:not(.sins) { grid-template-columns: repeat(7, 1fr); }
@@ -311,6 +346,16 @@ dialog::backdrop { background: #050403cd; }
   .tags { gap: 4px; margin-top: 5px; }
 }
 @media (max-width: 690px) {
+  article:has(.preview.ego) { grid-template-columns: min(27%, 114px) minmax(0, 1fr); padding: 14px; column-gap: 12px; }
+  .preview.ego + .description .meta { gap: 5px; font-size: 12px; }
+  .preview.ego + .description #name { font-size: 19px; margin-block: 5px; }
+  .ego-cost { font-size: 12px; gap: 3px 7px; }
+  .ego-effects { font-size: 13px; }
+  .ego-coin { grid-template-columns: 46px minmax(0, 1fr); padding-right: 8px; }
+  .ego-coin > div { padding-left: 8px; }
+  .ego-coin h4 img { width: 27px; height: 27px; }
+  #grade button:has(.ego-grade) { min-width: 0; padding: 0 1px; }
+  #grade .ego-grade { max-width: 100%; }
   .gift-overview { grid-template-columns: min(30%, 128px) minmax(0, 1fr); gap: 12px; }
   .gift-overview > img { padding: 5px; }
   .gift-detail .meta { gap: 5px 8px; font-size: 12px; }
@@ -389,9 +434,13 @@ dialog::backdrop { background: #050403cd; }
   .mini-number { font-size: 9px; top: 2px; left: 3px; }
   .mini-skill .attack-icon { width: 17px; height: 17px; right: 1px; bottom: 1px; }
   .mini-skill { padding: 3px 0 5px; }
-  #keyword:has(.keyword-icon) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  #keyword:has(.keyword-icon) button { gap: 3px; }
-  #keyword button img { width: 16px; height: 16px; }
+  #keyword:has(.attack-icon) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .terms button { gap: 3px; }
+  .terms button img { width: 16px; height: 16px; }
+  .terms:not(:has(.attack-icon)) button { flex-direction: column; height: 46px; }
+  .card-top .ego-grade { width: 54px; height: 21px; }
+  .tag { gap: 2px; }
+  .tags .tag img { width: 14px; height: 14px; }
   .card-top { font-size: 13px; }
   .card-top img { width: 21px; height: 21px; }
   .tag { font-size: 11px; padding: 1px 5px; }
@@ -400,6 +449,7 @@ dialog::backdrop { background: #050403cd; }
   #position { font-size: 11px; }
 }
 @media (max-width: 359px) {
+  #attack button { padding-inline: 6px; gap: 3px; }
   #emblems:not(.sins) { grid-template-columns: 30px repeat(4, 1fr); }
   #emblems:not(.sins) button:first-child { grid-row: span 3; }
   #emblems button { height: 51px; font-size: 10px; }

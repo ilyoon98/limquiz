@@ -74,6 +74,7 @@
   }
 
   function icon(name) {
+    if (name === '파괴 불가 코인') return '<img class="keyword-icon" src="./images/archive-ego/unbreakable.webp" alt="">';
     if (attackIcons[name]) return `<img class="attack-icon" src="./images/archive-skills/${attackIcons[name]}.webp" alt="">`;
     if (keywordIcons[name]) return `<img class="keyword-icon" src="./images/archive-keywords/${keywordIcons[name]}.png" alt="">`;
     if (!sinners[name] && !sins[name]) return '';
@@ -81,10 +82,17 @@
     return `<img src="./images/${file}.webp" alt="">`;
   }
 
+  function gradeBadge(grade) {
+    return mode === 'ego' && modes.ego.grades.includes(grade)
+      ? `<img class="ego-grade" src="./images/archive-ego/${grade}.webp" alt="${grade}">`
+      : escape(grade);
+  }
+
   function choices(id, values, icons = false) {
-    $('#' + id).innerHTML = values.map(value =>
-      `<button value="${escape(value)}" class="${terms.includes(value) ? value : ''}">${icons || attacks.includes(value) ? icon(value) : ''}${escape(value)}</button>`
-    ).join('');
+    $('#' + id).innerHTML = values.map(value => {
+      const label = id === 'grade' ? gradeBadge(value) : (icons ? icon(value) : '') + escape(value);
+      return `<button value="${escape(value)}" class="${terms.includes(value) ? value : ''}">${label}</button>`;
+    }).join('');
   }
 
   function switchMode(key) {
@@ -108,7 +116,7 @@
     $('#gradeLabel').textContent = identity ? '성급' : '등급';
     choices('grade', info.grades.filter(g => rows.some(item => item.grade === g)));
     $('#keywordLabel').textContent = identity ? '인격 키워드' : '키워드';
-    choices('keyword', gift ? [...terms, ...attacks] : terms, gift);
+    choices('keyword', gift ? [...terms, ...attacks] : terms, true);
     $('#logic').hidden = gift; // 기프트는 항목마다 키워드가 한 개 이하
     $('#skillFilters').hidden = $('#affiliation').hidden = !identity;
     $('#extraGroup').hidden = identity;
@@ -117,8 +125,8 @@
     if (identity) {
       choices('affiliations', [...new Set(rows.flatMap(item => item.affiliations))].sort((a, b) => a.localeCompare(b, 'ko')));
       choices('sin', Object.keys(sins), true);
-      choices('attack', attacks);
-      choices('skillTerm', terms);
+      choices('attack', attacks, true);
+      choices('skillTerm', terms, true);
     }
     const orders = identity ? ['최신순', '인격순', '이름순', '성급순'] : ['번호순', '이름순', '등급순'];
     $('#sort').replaceChildren(...orders.map(v => new Option(v, v)));
@@ -223,7 +231,10 @@
   }
 
   function tags(words) {
-    return words.map(word => `<span class="tag ${escape(word)}">${mode === 'gift' ? icon(word) : ''}${escape(word)}</span>`).join('');
+    return words.map(word => {
+      const key = word.split(' ')[0];
+      return `<span class="tag ${escape(key)}">${icon(key)}${escape(word)}</span>`;
+    }).join('');
   }
 
   function highlighted(skill) {
@@ -274,7 +285,7 @@
     return `<button class="card" data-index="${index}" aria-haspopup="dialog">
       <span class="face">
       <img class="art" loading="lazy" src="${escape(art(row, awakened))}" alt="">
-      <span class="card-top">${escape(grade)}${badge}</span>
+      <span class="card-top">${gradeBadge(grade)}${badge}</span>
       <span><span class="card-title">${escape(label)}</span>
       <span class="tags">${tags(keywords.length ? keywords : [mode === 'gift' ? '범용' : '키워드 없음'])}
         ${mode === 'gift' && giftRecipes[row.ID] ? '<span class="tag fusion-tag">조합</span>' : ''}</span></span>
@@ -367,6 +378,42 @@
     </div>`;
   }
 
+  const effectTerms = new RegExp([...terms, '파괴 불가 코인'].join('|'), 'g');
+  function effectLines(lines) {
+    return lines.map(line => {
+      const text = escape(line)
+        .replace(/^(\[[^\]]+\])/, '<b>$1</b>')
+        .replace(effectTerms, word => `<span>${icon(word)}${word}</span>`);
+      return `<p>${text}</p>`;
+    }).join('');
+  }
+
+  function egoEffects(effect) {
+    const common = [];
+    const coins = new Map();
+    for (const line of effect.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      const match = line.match(/^코인\s*(\d+)\s*:\s*(.*)$/);
+      if (!match) {
+        common.push(line);
+        continue;
+      }
+      const [, number, text] = match;
+      if (!coins.has(number)) coins.set(number, []);
+      coins.get(number).push(text);
+    }
+    const sections = [...coins].map(([number, lines]) =>
+      `<section class="ego-coin">
+        <h4><img src="./images/archive-ego/coin${number}.webp" alt="">${number}코인</h4>
+        <div>${effectLines(lines)}</div>
+      </section>`
+    ).join('');
+    return `<div class="ego-effects">
+      ${common.length ? `<h3>공통 효과</h3>${effectLines(common)}` : ''}
+      ${coins.size ? `<h3>코인별 효과</h3>${sections}` : ''}
+    </div>`;
+  }
+
   function details({row, affiliations, skills: skillData}) {
     if (mode === 'identity') {
       const skills = skillData.map(skill => {
@@ -387,8 +434,9 @@
         <p>출시일　${escape(row.출시일)}</p>
         <h3>스킬</h3><div class="skills">${skills.join('')}</div>`;
     }
-    return `<p>소모 자원　${escape(row.자원)}</p><p>키워드　${escape(row.키워드 || '없음')}</p>
-      <h3>효과</h3><p>${escape(row.효과)}</p>`;
+    const resources = row.자원.split(', ').map(resource =>
+      `<span>${icon(resource.split(' ')[0])}${escape(resource)}</span>`).join('');
+    return `<div class="ego-cost">소모 자원 ${resources}</div>`;
   }
 
   function show(index) {
@@ -415,13 +463,14 @@
       <div class="description">
         <div class="meta">
           ${row.수감자 ? `<span>${icon(row.수감자)}${escape(row.수감자)}</span>` : ''}
-          <span>${escape(grade)}</span>
+          <span>${gradeBadge(grade)}</span>
           ${row.속성 ? `<span>${icon(row.속성)}${escape(row.속성)}</span>` : ''}
-          ${tags(keywords)}
+          ${mode === 'ego' ? tags(row.키워드 ? row.키워드.split(', ') : ['키워드 없음']) : tags(keywords)}
         </div>
         <h2 id="name">${escape(name)}</h2>
         ${details(item)}
-      </div>`;
+      </div>
+      ${mode === 'ego' ? egoEffects(row.효과) : ''}`;
     const flip = $('#flip');
     if (flip) {
       let variant = awakened;
