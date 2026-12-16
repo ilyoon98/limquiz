@@ -21,7 +21,7 @@
   // 흑운회 와카슈 로쟈의 비어 있는 세 칸만 Limbus Deck의 기본 스킬 속성으로 보완.
   const missingSins = { '10902': ['우울', '색욕', '오만'] };
   const skillGroups = ['sin', 'attack', 'skillTerm'];
-  const slotNames = ['번호 무관', '1스킬', '2스킬', '3스킬'];
+  const slotNames = ['1스킬', '2스킬', '3스킬'];
   const filters = { emblems: new Set(), grade: new Set(), keyword: new Set(), extra: new Set(), affiliations: new Set() };
   const newSlot = () => ({ sin: new Set(), attack: new Set(), skillTerm: new Set(), logic: 'or' });
   let slots, current, logic;
@@ -153,7 +153,6 @@
     return values.some(term => selectedTerms.has(term));
   }
 
-  // 번호 무관도 속성, 유형, 키워드를 한 스킬 안에서 검사한다.
   function matchesSkill(skill, condition) {
     return accepts(condition.sin, skill.sin) && accepts(condition.attack, skill.attack)
       && matchesTerms(skill.terms, condition.skillTerm, condition.logic);
@@ -161,8 +160,9 @@
 
   function syncControls() {
     $('#fusionOnly').setAttribute('aria-pressed', fusionOnly);
-    const groups = { ...filters, slots: new Set([String(current)]), logic: new Set([logic]),
-      skillLogic: new Set([slots[current].logic]) };
+    $('#logic').setAttribute('aria-checked', logic === 'and');
+    $('#skillLogic').setAttribute('aria-checked', slots[current].logic === 'and');
+    const groups = { ...filters, slots: new Set([String(current + 1)]) };
     for (const key of skillGroups) groups[key] = slots[current][key];
     for (const [id, values] of Object.entries(groups)) {
       for (const button of $('#' + id).children) {
@@ -202,8 +202,7 @@
       if (!matchesTerms(keywords, filters.keyword, logic)) return false;
       if (mode === 'identity') {
         if (!matchesTerms(affiliations, filters.affiliations, 'or')) return false;
-        if (!slots.every((slot, i) => !active(slot) || skills.some(skill =>
-          (!i || skill.number === i) && matchesSkill(skill, slot)))) return false;
+        if (!slots.every((slot, i) => matchesSkill(skills[i], slot))) return false;
       } else {
         const extra = mode === 'ego' ? row.속성 : (effects.length > 1 ? '강화 가능' : '강화 불가');
         if (!accepts(filters.extra, extra)) return false;
@@ -238,7 +237,7 @@
   }
 
   function highlighted(skill) {
-    return active(slots[skill.number]) || (active(slots[0]) && matchesSkill(skill, slots[0]));
+    return active(slots[skill.number - 1]);
   }
 
   function emblem(skill) {
@@ -541,12 +540,12 @@
     const key = button.parentElement?.id;
     const value = button.value;
     if (key === 'slots') {
-      current = Number(value);
+      current = Number(value) - 1;
       syncControls();
       return;
     }
-    if (key === 'logic') logic = value;
-    else if (key === 'skillLogic') slots[current].logic = value;
+    if (button.id === 'logic') logic = logic === 'or' ? 'and' : 'or';
+    else if (button.id === 'skillLogic') slots[current].logic = slots[current].logic === 'or' ? 'and' : 'or';
     else {
       const set = skillGroups.includes(key) ? slots[current][key] : filters[key];
       if (!set) return;

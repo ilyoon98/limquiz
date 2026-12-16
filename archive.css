@@ -75,7 +75,7 @@ input::placeholder { color: #a99e90; }
 #affiliation[aria-expanded=true]::after { content: "−"; }
 #affiliation.chosen { border-color: var(--brass); background: #513c25; }
 .criteria, #skillFilters { display: grid; gap: 9px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
-.line, .group, .choices, .logic, #slots, #summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.line, .group, .choices, #slots, #summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .line { gap: 10px; }
 .line b { width: 76px; color: var(--brass); font-size: 13px; font-weight: 800; }
 @media (min-width: 691px) {
@@ -94,7 +94,7 @@ input::placeholder { color: #a99e90; }
 #fusionOnly[aria-pressed=true]::before { content: '✓'; line-height: 11px; font-size: 12px; }
 #grade button { min-width: 57px; color: #ffd060; padding: 0 9px; }
 .choices button[aria-pressed=true], #grade button[aria-pressed=true], #affiliations button[aria-pressed=true], #slots button[aria-pressed=true] { color: var(--ink); background: var(--brass); border-color: var(--brass); }
-.choices button:hover, .logic button:hover, #slots button:hover { border-color: var(--brass); }
+.choices button:hover, .line .toggle:hover, #slots button:hover { border-color: var(--brass); }
 .terms button.화상 { --tone: #ff9090; }
 .terms button.출혈 { --tone: #ff9955; }
 .terms button.진동 { --tone: #ffe066; }
@@ -104,11 +104,11 @@ input::placeholder { color: #a99e90; }
 .terms button.충전 { --tone: #c080f0; }
 .terms button { color: var(--tone, var(--brass)); background: color-mix(in srgb, currentColor 8%, #130f0d); border-color: color-mix(in srgb, currentColor 26%, #130f0d); }
 .terms button[aria-pressed=true] { background: var(--tone, var(--brass)); border-color: var(--tone, var(--brass)); }
-.logic { gap: 0; }
-.logic button { padding: 0 9px; color: var(--muted); font-size: 12px; }
-.logic button:first-child { border-radius: 4px 0 0 4px; }
-.logic button + button { border-radius: 0 4px 4px 0; }
-.logic [aria-pressed=true] { border-color: #b69460; background: #493623; color: #ffdea5; }
+.line .toggle { padding: 0 8px; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.toggle i { display: flex; width: 30px; height: 17px; border-radius: 10px; padding: 2px; background: #585149; }
+.toggle i::after { content: ""; width: 13px; height: 13px; border-radius: 50%; background: #fff9ed; }
+.toggle[aria-checked=true] i { background: #ab793c; justify-content: end; }
+.logic[aria-checked=false] span:first-child, .toggle[aria-checked=true] span:last-child { color: #ffda96; }
 .line small { font-size: 12px; color: var(--muted); }
 #slots .chosen::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 #slots .chosen:not([aria-pressed=true]) { border-color: var(--button); color: var(--brass); }
@@ -388,7 +388,6 @@ article:has(.preview.ego) {
   #extra:not(:has(img)) button { padding-inline: 9px; }
   #slots { flex: 1; gap: 4px; }
   #slots button { flex: 1; padding-inline: 0; gap: 2px; }
-  #slots button:first-child { flex: 1.42; }
   #slots .chosen::after { width: 4px; height: 4px; }
   #grade { flex: 1; }
   #grade button { min-width: 0; flex: 1; padding: 0; }
@@ -417,7 +416,7 @@ article:has(.preview.ego) {
   #emblems.sins { grid-template-columns: repeat(4, 1fr); }
   #emblems button { font-size: clamp(9px, 2.6vw, 12px); letter-spacing: -.08em; }
   #affiliation { padding-inline: 6px; gap: 3px; }
-  .logic button { height: 29px; font-size: 11px; }
+  .line .toggle { font-size: 11px; padding-inline: 5px; gap: 4px; }
   input { font-size: 13px; padding-right: 4px; padding-left: 30px; }
   .search svg { left: 8px; width: 16px; }
   select { font-size: 12px; padding: 0 18px 0 6px; background-position: right 6px center, center; }

@@ -56,18 +56,18 @@
           <div class="line term-line">
             <b id="keywordLabel"></b>
             <div class="choices terms" id="keyword" role="group" aria-labelledby="keywordLabel"></div>
-            <div id="logic" class="logic" role="group" aria-label="키워드 결합 방식">
-              <button value="or">하나라도 OR</button><button value="and">모두 AND</button>
-            </div>
+            <button id="logic" class="toggle logic" role="switch" aria-checked="false" aria-label="선택한 키워드 모두 포함 (AND)">
+              <span>하나라도 OR</span><i aria-hidden="true"></i><span>모두 AND</span>
+            </button>
           </div>
         </div>
         <section id="skillFilters" aria-label="스킬별 필터">
           <div class="line slots">
             <b>스킬 조건</b>
             <div id="slots" role="group" aria-label="조건을 설정할 스킬">
-              <button value="0">번호 무관</button><button value="1">1스킬</button><button value="2">2스킬</button><button value="3">3스킬</button>
+              <button value="1">1스킬</button><button value="2">2스킬</button><button value="3">3스킬</button>
             </div>
-            <small>번호별로 지정한 조건은 모두 충족해야 합니다.</small>
+            <small>번호별로 지정한 조건을 모두 충족해야 합니다.</small>
           </div>
           <div class="line group">
             <b>죄악 속성</b><div class="choices" id="sin" role="group" aria-label="죄악 속성"></div>
@@ -78,9 +78,9 @@
           <div class="line term-line">
             <b>스킬 키워드</b>
             <div class="choices terms" id="skillTerm" role="group" aria-label="스킬 키워드"></div>
-            <div id="skillLogic" class="logic" role="group" aria-label="스킬 키워드 결합 방식">
-              <button value="or">하나라도 OR</button><button value="and">모두 AND</button>
-            </div>
+            <button id="skillLogic" class="toggle logic" role="switch" aria-checked="false" aria-label="선택한 스킬 키워드 모두 포함 (AND)">
+              <span>하나라도 OR</span><i aria-hidden="true"></i><span>모두 AND</span>
+            </button>
             <small>기본 스킬 효과문 기준</small>
           </div>
           <div id="summary" aria-label="적용된 스킬 조건"></div>
