@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>도감 · 림퀴즈</title>
+  <link rel="icon" href="./Thumbnail.png">
+  <link rel="stylesheet" href="./archive.css">
+  <script defer src="./local-data.js"></script>
+  <script defer src="./archive-skill-keywords.js"></script>
+  <script defer src="./archive-skill-coins.js"></script>
+  <script defer src="./archive-gift-recipes.js"></script>
+  <script defer src="./archive-gift-effects.js"></script>
+  <script defer src="./archive.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>림퀴즈 도감</h1>
+      <span id="version"></span>
+      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>홈으로</a>
+    </header>
+    <p id="error" role="alert">도감 자료를 불러올 수 없습니다. JavaScript 설정과 local-data.js 파일을 확인해 주세요.</p>
+    <section id="archive" aria-label="도감 탐색" hidden>
+      <div id="modes" role="group" aria-label="도감 종류">
+        <button data-mode="identity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="10" r="2.3"/><path d="M5 16c1-4 7-4 8 0m2-6h4m-4 4h3"/></svg>
+          인격 <span></span>
+        </button>
+        <button data-mode="ego">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-3 23 12 12 27 1 12Z"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3"/></svg>
+          EGO <span></span>
+        </button>
+        <button data-mode="gift">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M12 7v14M12 7C2 8 4-4 12 7c8-11 10 1 0 0Z"/><rect x="2" y="7" width="20" height="4" rx="1"/></svg>
+          EGO 기프트 <span></span>
+        </button>
+      </div>
+      <div class="filters">
+        <div id="emblems" role="group"></div>
+        <div class="fields">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" aria-label="도감 검색" autocomplete="off" spellcheck="false">
+          </label>
+          <button id="affiliation" aria-controls="affiliations" aria-expanded="false">소속 선택</button>
+          <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>초기화</button>
+        </div>
+        <div id="affiliations" class="choices" role="group" aria-label="소속" hidden></div>
+        <div class="criteria">
+          <div class="line">
+            <div class="group"><b id="gradeLabel"></b><div class="choices" id="grade" role="group" aria-labelledby="gradeLabel"></div></div>
+            <div class="group" id="extraGroup"><b id="extraLabel"></b><div class="choices" id="extra" role="group" aria-labelledby="extraLabel"></div></div>
+            <button id="fusionOnly" aria-pressed="false" hidden>조합 기프트만</button>
+          </div>
+          <div class="line term-line">
+            <b id="keywordLabel"></b>
+            <div class="choices terms" id="keyword" role="group" aria-labelledby="keywordLabel"></div>
+            <div id="logic" class="logic" role="group" aria-label="키워드 결합 방식">
+              <button value="or">하나라도 OR</button><button value="and">모두 AND</button>
+            </div>
+          </div>
+        </div>
+        <section id="skillFilters" aria-label="스킬별 필터">
+          <div class="line slots">
+            <b>스킬 조건</b>
+            <div id="slots" role="group" aria-label="조건을 설정할 스킬">
+              <button value="0">번호 무관</button><button value="1">1스킬</button><button value="2">2스킬</button><button value="3">3스킬</button>
+            </div>
+            <small>번호별로 지정한 조건은 모두 충족해야 합니다.</small>
+          </div>
+          <div class="line combat">
+            <div class="group"><b>죄악 속성</b><div class="choices" id="sin" role="group" aria-label="죄악 속성"></div></div>
+            <div class="group"><b>공격 유형</b><div class="choices" id="attack" role="group" aria-label="공격 유형"></div></div>
+          </div>
+          <div class="line term-line">
+            <b>스킬 키워드</b>
+            <div class="choices terms" id="skillTerm" role="group" aria-label="스킬 키워드"></div>
+            <div id="skillLogic" class="logic" role="group" aria-label="스킬 키워드 결합 방식">
+              <button value="or">하나라도 OR</button><button value="and">모두 AND</button>
+            </div>
+            <small>기본 스킬 효과문 기준</small>
+          </div>
+          <div id="summary" aria-label="적용된 스킬 조건"></div>
+        </section>
+      </div>
+      <div class="toolbar">
+        <h2 id="heading" tabindex="-1" aria-live="polite"></h2>
+        <small id="formulaKey">기본 위력 <b>±코인 위력</b></small>
+        <button id="awaken" aria-label="각성 이미지" aria-pressed="true"><span></span>각성</button>
+        <select id="sort" aria-label="정렬 순서"></select>
+      </div>
+      <div id="cards" aria-labelledby="heading"></div>
+      <div id="empty" hidden>
+        <p>검색 조건에 맞는 항목이 없습니다.</p>
+        <button id="clear">검색 조건 초기화</button>
+      </div>
+      <nav id="pages" aria-label="목록 페이지"></nav>
+    </section>
+  </main>
+  <dialog aria-labelledby="name">
+    <div class="dialog-bar">
+      <button id="giftBack" hidden>← 이전 기프트</button>
+      <strong id="section"></strong>
+      <button id="previous" aria-label="이전 항목">‹</button>
+      <span id="position"></span>
+      <button id="next" aria-label="다음 항목">›</button>
+      <button id="close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <article aria-live="polite"></article>
+  </dialog>
+</body>
+</html>
