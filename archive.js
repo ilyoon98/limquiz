@@ -41,6 +41,7 @@
   let giftsById, fusionOnly = false;
   const pageSize = 24;
   let mode, rows, results, page, selected;
+  let schema;
   let awakened = true;
 
   function escape(value) {
@@ -95,11 +96,64 @@
     }).join('');
   }
 
+  // 상위 도감과 도상구축 메뉴는 같은 방향키 동작을 사용한다.
+  function setupTabs(group, key, panelFor) {
+    const tabs = [...group.children];
+    group.setAttribute('role', 'tablist');
+    for (const tab of tabs) {
+      const name = tab.dataset[key];
+      const panel = panelFor(name);
+      tab.id = 'archive-' + key + '-' + name;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('role', 'tabpanel');
+    }
+    group.addEventListener('keydown', event => {
+      const index = tabs.indexOf(event.target);
+      if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+      const next = {
+        ArrowRight: tabs[(index + 1) % tabs.length],
+        ArrowLeft: tabs[(index + tabs.length - 1) % tabs.length],
+        Home: tabs[0], End: tabs.at(-1)
+      }[event.key];
+      if (!next) return;
+      event.preventDefault();
+      next.focus();
+      if (next !== event.target) next.click();
+    });
+    return selected => {
+      for (const tab of tabs) {
+        const active = tab.dataset[key] === selected;
+        tab.setAttribute('aria-selected', active);
+        tab.tabIndex = active ? 0 : -1;
+      }
+      // 인격, EGO, 기프트는 목록 패널 하나를 공유한다.
+      const panel = panelFor(selected);
+      for (const tab of tabs) {
+        const target = panelFor(tab.dataset[key]);
+        target.hidden = target !== panel;
+        if (tab.dataset[key] === selected) panel.setAttribute('aria-labelledby', tab.id);
+      }
+    };
+  }
+  const selectMode = setupTabs($('#modes'), 'mode', key => key === 'schema' ? $('#sc-archive') : $('#catalog'));
+
   function switchMode(key) {
     mode = key;
+    selectMode(key);
+    if (key === 'schema') {
+      schema ??= window.initSchemacraft({
+        identities: data[modes.identity.file].map(entry),
+        terms, icon, art, escape, normalize, setupTabs, updateCards,
+        openIdentity(list, index) {
+          results = list;
+          show(index);
+        }
+      });
+      return;
+    }
     const info = modes[key];
     rows = data[info.file].map(entry);
-    for (const button of $('#modes').children) button.setAttribute('aria-pressed', button.dataset.mode === key);
     const gift = key === 'gift';
     const identity = key === 'identity';
     if (gift) giftsById = new Map(rows.map(item => [Number(item.row.ID), item]));
@@ -130,10 +184,10 @@
     }
     const orders = identity ? ['최신순', '인격순', '이름순', '성급순'] : ['번호순', '이름순', '등급순'];
     $('#sort').replaceChildren(...orders.map(v => new Option(v, v)));
-    reset();
+    reset(false);
   }
 
-  function reset() {
+  function reset(rearrange = true) {
     $('#query').value = '';
     fusionOnly = false;
     Object.values(filters).forEach(set => set.clear());
@@ -143,7 +197,7 @@
     current = 0;
     slots[current].unbound = true;
     logic = 'or';
-    filter();
+    filter(rearrange);
   }
 
   const active = slot => skillGroups.some(group => slot[group].size);
@@ -217,7 +271,7 @@
     });
   }
 
-  function filter() {
+  function filter(rearrange = true) {
     page = 1;
     syncControls();
     const query = $('#query').value.trim().split(/\s+/).map(normalize);
@@ -249,7 +303,7 @@
       if (mode === 'identity') return b.row.출시일.localeCompare(a.row.출시일);
       return Number(b.row.ID) - Number(a.row.ID);
     });
-    render();
+    render(rearrange);
   }
 
   function art(row, useAwakened) {
@@ -321,10 +375,99 @@
     </button>`;
   }
 
-  function render() {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let keyboard = false;
+  $('#archive').addEventListener('keydown', () => { keyboard = true; }, true);
+  $('#archive').addEventListener('pointerdown', () => { keyboard = false; }, true);
+
+  // 필터를 연달아 바꿔도 이전 애니메이션의 현재 위치에서 다음 자리로 이어진다.
+  function updateCards(grid, items, makeCard, rearrange, refresh) {
+    const animate = rearrange && !keyboard && typeof grid.animate === 'function';
+    const previous = new Map();
+    for (const node of grid.children) {
+      if (!rearrange || !node.dataset.cardId) continue;
+      previous.set(node.dataset.cardId, {
+        node,
+        rect: animate && node.getBoundingClientRect(),
+        opacity: animate && getComputedStyle(node).opacity
+      });
+    }
+    for (const node of grid.children) node.getAnimations?.().forEach(animation => animation.cancel());
+
+    const template = document.createElement('template');
+    const cards = items.map((item, i) => {
+      const id = String(item.row.ID);
+      const old = previous.get(id);
+      if (old) {
+        previous.delete(id);
+        // 퇴장 도중 필터를 되돌리면 같은 카드를 다시 그리드에 넣는다.
+        if (old.node.inert) {
+          old.node.inert = false;
+          old.node.removeAttribute('style');
+        }
+        refresh?.(old.node, item, i);
+        return old;
+      }
+      template.innerHTML = makeCard(item, i);
+      const node = template.content.firstElementChild;
+      node.dataset.cardId = id;
+      return { node };
+    });
+    grid.replaceChildren(...cards.map(card => card.node));
+    if (!animate) return;
+
+    const origin = grid.getBoundingClientRect();
+    const visible = rect => rect.bottom > 0 && rect.top < innerHeight;
+    const reduce = reducedMotion.matches;
+    const fade = { duration: 125, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' };
+    const move = { duration: 280, easing: 'ease-in-out' };
+    const positions = cards.map(({ node }) => node.getBoundingClientRect());
+    // 빠지는 카드는 배치에서 즉시 제외하고 이전 위치에서 잠시만 보여 준다.
+    for (const { node, rect, opacity } of previous.values()) {
+      if (node.inert || !visible(rect) || opacity === '0') continue;
+      node.inert = true;
+      Object.assign(node.style, {
+        position: 'absolute', left: rect.left - origin.left + 'px', top: rect.top - origin.top + 'px',
+        width: rect.width + 'px', height: rect.height + 'px', pointerEvents: 'none'
+      });
+      grid.append(node);
+      const exit = node.animate([
+        { opacity, transform: 'none' },
+        { opacity: 0, transform: reduce ? 'none' : 'translateY(-16%) scale(.96)' }
+      ], { ...fade, duration: reduce ? fade.duration : 160, fill: 'forwards' });
+      const remove = () => { if (node.inert) node.remove(); };
+      exit.finished.then(remove, remove);
+    }
+    cards.forEach(({ node, rect, opacity }, i) => {
+      const dest = positions[i];
+      if (!visible(dest) && !(rect && visible(rect))) return;
+      if (reduce) {
+        if (opacity !== '1') node.animate([{ opacity: opacity ?? 0 }, { opacity: 1 }], fade);
+        return;
+      }
+      // 화면 안에서는 실제 위치를 잇고, 화면 밖이나 다른 페이지의 카드는
+      // 여러 줄을 가로지르지 않도록 도착할 열에서 짧게 밀어 넣는다.
+      const entering = !rect || !visible(rect);
+      const dx = entering ? 0 : rect.left - dest.left;
+      const dy = entering ? dest.height * (rect?.bottom <= 0 ? -0.45 : 0.45) : rect.top - dest.top;
+      if (!dx && !dy && opacity === '1') return;
+      node.animate([
+        { transform: `translate(${dx}px, ${dy}px)`, opacity: entering ? 0.65 : opacity },
+        { transform: 'none', opacity: 1 }
+      ], move);
+    });
+  }
+
+  function render(rearrange = false) {
     const start = (page - 1) * pageSize;
     $('#heading').innerHTML = `${modes[mode].title} 목록<span>${results.length}개</span>`;
-    $('#cards').innerHTML = results.slice(start, start + pageSize).map((item, i) => card(item, start + i)).join('');
+    updateCards($('#cards'), results.slice(start, start + pageSize), (item, i) => card(item, start + i),
+      rearrange, (node, item, i) => {
+        node.dataset.index = start + i;
+        node.querySelectorAll('.mini-skill').forEach((skill, n) => {
+          skill.classList.toggle('hit', highlighted(item.skills[n]));
+        });
+      });
     $('#empty').hidden = results.length > 0;
     const total = Math.ceil(results.length / pageSize);
     const pages = $('#pages');
@@ -441,11 +584,14 @@
     </div>`;
   }
 
-  function details({row, affiliations, skills: skillData}) {
-    if (mode === 'identity') {
+  function details({row, affiliations, skills: skillData, keywords, packKeywords}) {
+    if (mode === 'identity' || mode === 'schema') {
+      const cost = window.SCHEMACRAFT_DATA?.identities[row.ID]?.[0];
+      const showPackKeywords = packKeywords &&
+        (packKeywords.length !== keywords.length || packKeywords.some(k => !keywords.includes(k)));
       const skills = skillData.map(skill => {
         const { number, sin, attack, name, coins } = skill;
-        return `<div class="skill ${highlighted(skill) ? 'hit' : ''}">
+        return `<div class="skill ${mode === 'identity' && highlighted(skill) ? 'hit' : ''}">
           ${emblem(skill)}
           <div><small>${number}스킬</small><b>${escape(name)}</b>
           <span class="skill-info">${icon(sin)}${escape(sin)} ${icon(attack)}${escape(attack)}</span>
@@ -459,6 +605,11 @@
       });
       return `<p>소속　${escape(affiliations.join(' · ') || '없음')}</p>
         <p>출시일　${escape(row.출시일)}</p>
+        ${cost != null ? `<div class="schema-actions">
+          <b>${mode === 'identity' ? '도상구축 · ' : ''}${cost}코스트</b>
+          ${showPackKeywords ? `<span>팩 키워드　${tags(packKeywords)}</span>` : ''}
+          <button data-probability="${escape(row.ID)}">인격별 확률 보기 →</button>
+        </div>` : ''}
         <h3>스킬</h3><div class="skills">${skills.join('')}</div>`;
     }
     const resources = row.자원.split(', ').map(resource =>
@@ -478,12 +629,12 @@
     const nested = giftTrail.length > 0;
     $('#giftBack').hidden = !nested;
     $('#previous').hidden = $('#next').hidden = $('#position').hidden = nested;
-    $('#section').textContent = modes[mode].title + ' 상세';
+    $('#section').textContent = mode === 'schema' ? '도상구축 · 인격 상세' : modes[mode].title + ' 상세';
     $('#position').textContent = `${selected + 1} / ${results.length}`;
     $('#previous').disabled = selected === 0;
     $('#next').disabled = selected === results.length - 1;
     $('article').innerHTML = mode === 'gift' ? giftDetail(item, level) : `
-      <div class="preview ${mode}">
+      <div class="preview ${mode === 'schema' ? 'identity' : mode}">
         <img src="${escape(art(row, awakened))}" alt="${escape(name)}">
         ${row['이미지(각성)'] ? '<button id="flip"></button>' : ''}
       </div>
@@ -522,6 +673,13 @@
   }
 
   $('article').onclick = event => {
+    const probability = event.target.closest('[data-probability]');
+    if (probability) {
+      dialog.close();
+      if (mode !== 'schema') switchMode('schema');
+      schema.showTarget(probability.dataset.probability);
+      return;
+    }
     const stage = event.target.closest('[data-level]');
     if (stage) {
       for (const button of stage.parentElement.children) button.setAttribute('aria-pressed', button === stage);
@@ -555,7 +713,7 @@
 
   for (const button of $('#modes').children) {
     const key = button.dataset.mode;
-    button.querySelector('span').textContent = data[modes[key].file].length;
+    if (key !== 'schema') button.querySelector('span').textContent = data[modes[key].file].length;
     button.onclick = () => { if (key !== mode) switchMode(key); };
   }
   $('#affiliation').onclick = () => {
@@ -579,9 +737,9 @@
     }
     filter();
   });
-  $('#query').oninput = filter;
-  $('#sort').onchange = filter;
-  $('#reset').onclick = reset;
+  $('#query').oninput = () => filter(false);
+  $('#sort').onchange = () => filter();
+  $('#reset').onclick = () => reset();
   $('#clear').onclick = () => { reset(); $('#query').focus(); };
   $('#awaken').onclick = () => {
     awakened = !awakened;

@@ -6,11 +6,15 @@
   <title>도감 · 림퀴즈</title>
   <link rel="icon" href="./Thumbnail.png">
   <link rel="stylesheet" href="./archive.css">
+  <link rel="stylesheet" href="./archive-schema.css">
   <script defer src="./local-data.js"></script>
   <script defer src="./archive-skill-keywords.js"></script>
   <script defer src="./archive-skill-coins.js"></script>
   <script defer src="./archive-gift-recipes.js"></script>
   <script defer src="./archive-gift-effects.js"></script>
+  <script defer src="./archive-schema-data.js"></script>
+  <script defer src="./archive-schema-core.js"></script>
+  <script defer src="./archive-schema.js"></script>
   <script defer src="./archive.js"></script>
 </head>
 <body>
@@ -35,7 +39,55 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M12 7v14M12 7C2 8 4-4 12 7c8-11 10 1 0 0Z"/><rect x="2" y="7" width="20" height="4" rx="1"/></svg>
           EGO 기프트 <span></span>
         </button>
+        <button data-mode="schema" aria-controls="sc-archive">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          도상구축
+        </button>
       </div>
+      <section id="sc-archive" aria-label="도상구축" hidden>
+        <div class="tabs" role="group" aria-label="도상구축 메뉴">
+          <button data-tab="deck"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5 17q4-7 8 0m1-7h4m-4 4h3"/></svg>코스트 도감</button>
+          <button data-tab="pack"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>확률 도감</button>
+          <button data-tab="draw"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M8 16h.1M16 16h.1M12 12h.1" style="stroke-width:3"/></svg>랜덤 편성</button>
+          <button data-tab="event"><svg viewBox="0 0 24 24"><path d="M12 22V11L5 4m0 6V4h6m1 11 7-7m-6 0h6v6"/></svg>이벤트</button>
+          <button data-tab="boss"><svg viewBox="0 0 24 24"><path d="m3 5 5 4 4-6 4 6 5-4-2 12H5zM6 21h12m-6-10v3"/></svg>보스 기믹</button>
+        </div>
+        <section id="sa-deck" class="stack" aria-label="코스트 도감" hidden>
+          <div class="pane deck-filters" role="group" aria-label="인격 필터">
+            <div class="control"><b class="filter-label">수감자</b><div id="sa-sinners" class="sinners"></div></div>
+            <div class="control"><b class="filter-label">키워드</b><div id="sa-keys" class="row kwrow"></div></div>
+            <div class="control"><b class="filter-label">코스트</b><div id="sa-costs" class="row costrow"></div></div>
+            <div class="deck-fields">
+              <input type="search" id="sa-search" placeholder="인격명 또는 스킬명 검색" aria-label="인격명 또는 스킬명" maxlength="80">
+              <select id="sa-aff" aria-label="소속"></select>
+              <button data-clear="filters" class="gold">필터 초기화</button>
+            </div>
+          </div>
+          <div class="row between">
+            <h2 id="sa-count" tabindex="-1" aria-live="polite"></h2>
+            <select id="sa-sort" aria-label="인격 정렬">
+              <option value="asc">낮은 코스트순</option>
+              <option value="desc">높은 코스트순</option>
+              <option value="new">최신 출시순</option>
+            </select>
+          </div>
+          <div class="tilegrid" id="sa-ids"></div>
+          <div id="sa-pager"></div>
+        </section>
+        <section id="sa-pack" class="stack" aria-label="확률 도감" hidden></section>
+        <section id="sa-draw" aria-label="랜덤 시작 편성" hidden></section>
+        <section id="sa-event" class="stack" aria-label="이벤트" hidden></section>
+        <section id="sa-boss" class="stack" aria-label="보스 기믹" hidden></section>
+        <details>
+          <summary>자료 기준과 계산 가정 · 2026.12.17 베타</summary>
+          <p>인격·스킬·소속은 림퀴즈 도감, 코스트와 등급별 분포는 <a href="https://limbusdeck.com/ko/schemacraft" target="_blank" rel="noopener noreferrer">Limbus Deck</a>, 팩 후보는 <a href="https://www.limbuscompany.tools/schemacraft" target="_blank" rel="noopener noreferrer">Limbus Company Tools</a> 기준입니다. 도감 키워드와 다른 팩 키워드는 인격 상세에 따로 표시합니다.</p>
+          <p>랜덤 편성은 선택한 합계에 맞춰 코스트 조합을 하나 뽑고, 같은 수감자가 겹치지 않게 각 코스트에서 인격을 고르는 놀이입니다. 실제 게임의 자동 편성 가중치와 제한은 적용하지 않습니다. 처음에는 예시 편성을 보여 줍니다.</p>
+          <p>팩 출현율은 주어진 도상과 전투 종류에서 해당 팩을 첫 보상 목록에 한 번 이상 본 전투의 비율입니다. 이 브라우저에 직접 기록한 수치만 사용하며 팩 등급은 구분하지 않습니다. 카드 1장의 등급 분포는 팬 자료에 정리된 기본값으로 표시하며 0~1코스트는 합산 구간입니다.</p>
+          <p>인격별 수치는 처음 제시된 카드 중 적어도 한 번 볼 추정치입니다. 소속 1장, 키워드 2장(5장 중에는 3장), 수감자 최대 3장을 해당 조건에서, 나머지는 전체에서 뽑는다고 가정합니다. 후보가 없는 구간을 빼고 나머지 가중치를 비례 조정하며 구간 안에서는 균등한 독립 추첨으로 계산했습니다. 중복 제한·동기화 보정·새로고침은 반영하지 않았습니다.</p>
+          <p>이벤트와 보스는 <a href="https://limbusdeck.com/ko/schemacraft/events" target="_blank" rel="noopener noreferrer">이벤트 목록</a>, <a href="https://namu.wiki/w/Limbus%20Company/선택지/도상구축" target="_blank" rel="noopener noreferrer">선택지 정리</a>, <a href="https://limbusdeck.com/ko/schemacraft/bosses" target="_blank" rel="noopener noreferrer">보스 자료</a>를 참고했습니다.</p>
+        </details>
+      </section>
+      <div id="catalog">
       <div class="filters">
         <div id="emblems" role="group"></div>
         <div class="fields">
@@ -99,6 +151,7 @@
         <button id="clear">검색 조건 초기화</button>
       </div>
       <nav id="pages" aria-label="목록 페이지"></nav>
+      </div>
     </section>
   </main>
   <dialog aria-labelledby="name">
