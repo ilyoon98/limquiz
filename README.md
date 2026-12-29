@@ -123,7 +123,7 @@ py -m venv .game-extract\venv
   스프라이트는 여백이 잘려 나오므로 256x256 원본이 필요하면 `.tex.png`를 씁니다.
 - 거울 던전 미니보스 아이콘: `Sprite/UI/MiniBossIcons/<적 ID>.png`.
 - 정적 데이터(JSON): `StaticData/static-data/`. 던전 지도는 `dungeonMap`, 전투는 `battle-ab`·`battle-dungeon`입니다.
-- 한글 이름은 게임 파일에서 찾지 못했습니다. [Limbus-Localization-Files](https://github.com/x1bViolet/Limbus-Localization-Files)를 내려받아 `boss-nodes --loc-ko <폴더>`로 넘깁니다.
+- 한글 이름은 게임 파일에서 찾지 못했습니다. [Limbus-Localization-Files](https://github.com/x1bViolet/Limbus-Localization-Files)를 내려받아 `boss-nodes --loc-ko <폴더>`로 넘깁니다(받는 방법은 아래 "인격·E.G.O·기프트를 게임과 맞추기").
 - 인격 일러스트: `Sprite/Unit/CG/<인격 ID>_normal.png`, `_gacksung.png`(1920x1080). 저장소의 `images/identities/<ID>_normal.webp`, `_awaken.webp`와 같은 그림입니다.
 - 스킬 아이콘: `Sprite/SkillIcon/<스킬 ID>.png`(256x256). 인격의 스킬 1·2·3은 `personality`의 `attributeList` 순서입니다.
 - E.G.O 이미지: `Sprite/Unit/EgoCG/<E.G.O ID>_cg.png`(1024x1024). E.G.O 기프트 아이콘: `Sprite/EgoGiftIcon/<기프트 ID>.png`(256x256 원본은 `.tex.png`).
@@ -142,6 +142,48 @@ $py = ".game-extract\venv\Scripts\python"; $tool = "scripts\game-extract\limbus_
 ```
 
 `match`에서 `NEW`로 나오는 것이 퀴즈에 없는 그림입니다. 미니보스 아이콘은 검수에서 일부러 뺀 것도 `NEW`로 나오므로 `visualQuizBossReview.json`의 제외 목록과 함께 봅니다.
+
+## 인격·E.G.O·기프트를 게임과 맞추기
+
+`scripts/game-extract/content-diff.js`는 `CharacterTable.xlsx`와 도감 보조 파일을 게임 값과 비교하고,
+`content-apply.js`는 그 결과를 반영합니다. 게임이 업데이트되면 게임을 한 번 실행한 뒤 아래 순서로 돌립니다.
+
+```powershell
+$py = ".game-extract\venv\Scripts\python"; $tool = "scripts\game-extract\limbus_extract.py"
+& $py $tool index
+& $py $tool export "StaticData/static-data/(personality|skill|ego|ego-gift|ego-gift-mirrordungeon|schema-craft-catalog)/" --kind text
+node scripts\game-extract\content-diff.js
+```
+
+이름과 효과 문구는 게임 파일에 없어서 한글 현지화 파일을 `.game-extract\loc\Korean`에서 읽습니다(`--loc-ko <폴더>`로 바꿀 수 있습니다).
+게임이 업데이트되면 이것도 다시 받습니다. 영어판(`refs/heads/English` → `.game-extract\loc\English`)이 있으면 새 인격의 도감 주소를 추정합니다.
+
+```powershell
+New-Item -ItemType Directory -Force .game-extract\loc\Korean | Out-Null
+curl.exe -L -o .game-extract\loc\ko.tar.gz https://codeload.github.com/x1bViolet/Limbus-Localization-Files/tar.gz/refs/heads/Korean
+tar -xzf .game-extract\loc\ko.tar.gz -C .game-extract\loc\Korean --strip-components=1
+```
+
+`content-diff.js`는 저장소 파일을 건드리지 않습니다. 다른 점을 화면에 보여 주고 반영할 내용을 `.game-extract/content-plan.json`에 씁니다.
+
+- 비교하는 것: 인격의 수감자·성급·출시일·속도, 스킬명·죄악 속성·공격 유형, E.G.O의 등급·속성·자원·효과, 기프트의 등급·속성·키워드·효과·강화 가능 여부,
+  시트에 없는 인격·E.G.O·거울 던전 기프트, 도감 보조 파일(`archive-skill-keywords.js`, `archive-skill-coins.js`, `archive-schema-data.js`, `archive-gift-effects.js`)의 누락, 셀에 섞인 보이지 않는 문자.
+- 효과 문구는 글자 단위로 비교합니다(줄 끝 공백만 무시). 시트의 문구는 마지막 동기화·강화 단계의 설명에 `코인 N: …` 줄을 붙인 형식입니다.
+- 자동으로 바꾸지 않는 것: 인격명, E.G.O·기프트 이름, 띄어쓰기나 한자 병기만 다른 스킬명(퀴즈 정답과 도감 주소에 쓰이는 문자열), 기존 인격의 소속·키워드,
+  E.G.O 키워드, 기프트 전용 팩. `--full`을 붙이면 이 목록까지 모두 보여 줍니다.
+- 새 인격·E.G.O·기프트는 채울 수 있는 칸을 모두 채운 행으로 계획에 들어갑니다. 게임 데이터로 정할 수 없는 값(인격 키워드 순서, 도감 주소, E.G.O 키워드 등)은
+  `todo`에 적히므로, 계획 파일의 해당 값을 고친 뒤 그 줄을 `todo`에서 지웁니다. 새 이미지를 꺼내는 `export` 명령도 `todo`에 나옵니다.
+- `--selftest`는 유도 규칙(인격명 조합, 소속, 스킬 위력·코인, 도상구축 코스트 등)이 기존 데이터를 얼마나 재현하는지 보여 줍니다.
+
+```powershell
+node scripts\game-extract\content-apply.js --dry
+node scripts\game-extract\content-apply.js
+```
+
+`content-apply.js`는 먼저 전체를 점검하고, 문제가 없을 때만 씁니다. `todo`가 남아 있으면 적용하지 않습니다.
+새 이미지를 WebP(q85)로 저장하고, 보조 파일과 `egoGiftEnhanceable.json`, `egoGiftLimitedPacks.json`, `scripts/slug-map.json`을 갱신하고,
+시트는 `apply_sheet_changes.py`로 워크북 안의 XML만 고칩니다(엑셀 라이브러리로 다시 쓰면 출시일의 날짜 서식이 사라집니다).
+적용한 뒤에는 `npm run build`와 검사를 돌리고 `UpdateLog.xlsx` 행과 `APP_VERSION`을 직접 갱신합니다. 같은 계획을 두 번 적용하면 거부하므로 그때는 `content-diff.js`를 다시 실행합니다.
 
 ## 배포 실행
 
