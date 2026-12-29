@@ -188,14 +188,14 @@
   {
     "id": "1W8yCAN72JZsUuBs59FDmI4nF77DL2HIX",
     "file": "8031.png",
-    "name": "",
-    "excluded": true
+    "name": "단수어",
+    "excluded": false
   },
   {
     "id": "1WEP_Nw-eR0DsINURVSUsFhHk0e9vcWvQ",
     "file": "8032.png",
-    "name": "",
-    "excluded": true
+    "name": "골목파수견",
+    "excluded": false
   },
   {
     "id": "1abEwLLL6MuoanHWK7JDU-YkQH7AnXga5",

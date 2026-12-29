@@ -151,6 +151,15 @@
       $('result').classList.toggle('success', state.status === 'correct');
       $('resultBadge').textContent = state.status === 'correct' ? '정답 · IDENTIFIED' : '오답 · IDENTIFICATION FAILED';
       $('resultName').textContent = current().name;
+      // Effect text (panic types only) is shown with the answer, never while the question is open.
+      const effects = $('resultEffects');
+      effects.replaceChildren(...current().hints.map(hint => {
+        const item = document.createElement('div'), label = document.createElement('dt'), text = document.createElement('dd');
+        label.textContent = hint.label; text.textContent = hint.text;
+        item.append(label, text);
+        return item;
+      }));
+      effects.hidden = !current().hints.length;
       $('resultDetail').textContent = '정답을 확인한 뒤 Enter를 누르거나 다음 문제 버튼을 눌러주세요.';
     }
     controls();

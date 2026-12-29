@@ -81,4 +81,8 @@ assert.equal(core.appearance({chapter:6}, 'character'), '메인 스토리 · 제
 assert.equal(core.appearance({chapter:11}, 'boss'), '거울 던전');
 assert.equal(core.appearance({chapter:11}, 'panic'), '');
 assert(!fs.readFileSync('visual-quiz.html','utf8').includes('id="chapter"'));
+// Panic effects are shown with the answer: every panic row needs its effect text, and the page needs the slot.
+for (const row of data.panic) assert(row.hints.length > 0 && row.hints.every(h => ['사기저하', '패닉'].includes(h.label) && h.text), `Panic effect text missing: ${row.name}`);
+assert(fs.readFileSync('visual-quiz.html','utf8').includes('id="resultEffects"'));
+assert(fs.readFileSync('visual-quiz.js','utf8').includes("$('resultEffects')"));
 console.log('✓ 정답·별칭·등장 위치 힌트·중복 출제·기존 세션 이전·복원 검사 통과');

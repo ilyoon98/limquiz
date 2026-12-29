@@ -5950,6 +5950,18 @@
       "sourceImage": "https://drive.google.com/file/d/1UeMFS-79nn3fOT3XkBKepYSGf4cwBT5H/view?usp=drivesdk"
     },
     {
+      "id": "boss-1WEP_Nw-eR0DsINURVSUsFhHk0e9vcWvQ",
+      "name": "골목파수견",
+      "aliases": [
+        "Alleyway Watchdog"
+      ],
+      "chapter": 11,
+      "image": "images/visual-quiz/boss-1WEP_Nw-eR0DsINURVSUsFhHk0e9vcWvQ.webp",
+      "hints": [],
+      "sourceImage": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/Enemies.json"
+    },
+    {
       "id": "boss-1b_jMQOdDEY-66F_sQLN7m8h5tJAkPNsd",
       "name": "길 잃은 승객",
       "aliases": [],
@@ -5975,6 +5987,18 @@
       "image": "images/visual-quiz/boss-1UkicE3d6VtJinbPjQ5WdOGp_Sdq8zZYD.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1UkicE3d6VtJinbPjQ5WdOGp_Sdq8zZYD/view?usp=drivesdk"
+    },
+    {
+      "id": "boss-1W8yCAN72JZsUuBs59FDmI4nF77DL2HIX",
+      "name": "단수어",
+      "aliases": [
+        "Headless Ichthys"
+      ],
+      "chapter": 11,
+      "image": "images/visual-quiz/boss-1W8yCAN72JZsUuBs59FDmI4nF77DL2HIX.webp",
+      "hints": [],
+      "sourceImage": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/Enemies.json"
     },
     {
       "id": "boss-19ASYe9J2FdG7frYyo1oXudA9H_X-Gw-_",
@@ -6024,7 +6048,9 @@
     {
       "id": "boss-1pI6_qCR4DwcKmFWfm2_fWmKMWp7BliDT",
       "name": "키다리 초롱",
-      "aliases": [],
+      "aliases": [
+        "키다리 요정"
+      ],
       "chapter": 11,
       "image": "images/visual-quiz/boss-1pI6_qCR4DwcKmFWfm2_fWmKMWp7BliDT.webp",
       "hints": [],
@@ -6182,6 +6208,25 @@
       ],
       "sourceImage": "https://drive.google.com/file/d/1n_72Jog5l5wipEr18_6jRp8gREzPihfh/view?usp=drivesdk",
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c7p1.json"
+    },
+    {
+      "id": "panic-game-9996",
+      "name": "가시",
+      "aliases": [],
+      "chapter": 7,
+      "image": "images/visual-quiz/panic-game-9996.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "합 승리 시, 피해량 증가 1 얻음"
+        },
+        {
+          "label": "패닉",
+          "text": "합 승리 시, 피해량 증가 1 얻음. 턴 종료 시, 다음 턴에 합 위력 증가 2 얻음."
+        }
+      ],
+      "sourceImage": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c7p2.json"
     },
     {
       "id": "panic-1MOp_q3Dlb2T-jlUL7e8vIbQlJE3NvPfU",
@@ -6794,7 +6839,9 @@
     {
       "id": "panic-1Ey8oCQbu1rga5DcpxcGSfTqbh1kFMLys",
       "name": "애증",
-      "aliases": [],
+      "aliases": [
+        "굴절된 애증"
+      ],
       "chapter": 9,
       "image": "images/visual-quiz/panic-1Ey8oCQbu1rga5DcpxcGSfTqbh1kFMLys.webp",
       "hints": [
@@ -7630,6 +7677,25 @@
       ],
       "sourceImage": "https://drive.google.com/file/d/1PMZR2uRknVCe9LdrhN_cJAJIY3UfDe6y/view?usp=drivesdk",
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-cultivation.json"
+    },
+    {
+      "id": "panic-game-1014",
+      "name": "앙갚음",
+      "aliases": [],
+      "chapter": 11,
+      "image": "images/visual-quiz/panic-game-1014.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "턴 시작 시 공격 위력 증가 1, 방어 레벨 감소 3을 얻고, 이전 턴에 받은 누적 피해량에 비례하여 피해량 증가를 얻음\n(최대 체력의 3%당 피해량 증가 1을 얻음)"
+        },
+        {
+          "label": "패닉",
+          "text": "턴 시작 시 공격 위력 증가 2, 방어 레벨 감소 6을 얻고, 이전 턴에 받은 누적 피해량에 비례하여 피해량 증가를 얻음\n(최대 체력의 3%당 피해량 증가 1을 얻음)"
+        }
+      ],
+      "sourceImage": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo.json"
     },
     {
       "id": "panic-1NI7NDUL2zuCWc23_kfC8q6Te3ZyNqht9",

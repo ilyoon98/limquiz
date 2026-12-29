@@ -4317,8 +4317,12 @@
     {
       "id": "1W8yCAN72JZsUuBs59FDmI4nF77DL2HIX",
       "title": "8031.png",
-      "url": "https://drive.google.com/file/d/1W8yCAN72JZsUuBs59FDmI4nF77DL2HIX/view?usp=drivesdk",
-      "chapter": 11
+      "url": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "chapter": 11,
+      "aliases": [
+        "Headless Ichthys"
+      ],
+      "sourceFile": "Enemies.json"
     },
     {
       "id": "1RzEBn6dHYpGlkbxElYr4cjztQKdHrO_y",
@@ -4390,7 +4394,10 @@
       "id": "1pI6_qCR4DwcKmFWfm2_fWmKMWp7BliDT",
       "title": "8234.png",
       "url": "https://drive.google.com/file/d/1pI6_qCR4DwcKmFWfm2_fWmKMWp7BliDT/view?usp=drivesdk",
-      "chapter": 11
+      "chapter": 11,
+      "aliases": [
+        "키다리 요정"
+      ]
     },
     {
       "id": "18BWGcTY-IoCBho4nojt5upv3RJtJeMc2",
@@ -4437,8 +4444,12 @@
     {
       "id": "1WEP_Nw-eR0DsINURVSUsFhHk0e9vcWvQ",
       "title": "8032.png",
-      "url": "https://drive.google.com/file/d/1WEP_Nw-eR0DsINURVSUsFhHk0e9vcWvQ/view?usp=drivesdk",
-      "chapter": 11
+      "url": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "chapter": 11,
+      "aliases": [
+        "Alleyway Watchdog"
+      ],
+      "sourceFile": "Enemies.json"
     },
     {
       "id": "1b_jMQOdDEY-66F_sQLN7m8h5tJAkPNsd",
@@ -4651,7 +4662,10 @@
     {
       "id": "1Ey8oCQbu1rga5DcpxcGSfTqbh1kFMLys",
       "title": "1070.png",
-      "url": "https://drive.google.com/file/d/1Ey8oCQbu1rga5DcpxcGSfTqbh1kFMLys/view?usp=drivesdk"
+      "url": "https://drive.google.com/file/d/1Ey8oCQbu1rga5DcpxcGSfTqbh1kFMLys/view?usp=drivesdk",
+      "aliases": [
+        "굴절된 애증"
+      ]
     },
     {
       "id": "1VaMEXbM2Q5RI_HeHQ6lwmJZCDx42pZv6",
@@ -4982,6 +4996,16 @@
       "id": "wiki-1126",
       "title": "1126.png",
       "url": "https://limbuscompany.wiki.gg/wiki/File:Overbearing_Hubris_Panic.png"
+    },
+    {
+      "id": "game-1014",
+      "title": "1014.png",
+      "url": "https://store.steampowered.com/app/1973530/Limbus_Company/"
+    },
+    {
+      "id": "game-9996",
+      "title": "9996.png",
+      "url": "https://store.steampowered.com/app/1973530/Limbus_Company/"
     }
   ]
 }

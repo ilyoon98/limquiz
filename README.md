@@ -53,6 +53,7 @@ npx serve .     # 로컬 서버 실행 후 http://localhost:3000 접속
 빈 입력은 제출하지 않으며, 등록되지 않은 이름도 제출하면 오답으로 처리합니다.
 자동완성 목록 없이 이름 또는 등록된 별명을 직접 입력하고, ‘제출하기’ 또는 Enter로 제출합니다.
 정답·오답 모두 정답을 보여주며, Enter 또는 다음 문제 버튼으로 진행하면 입력란에 포커스가 돌아옵니다.
+패닉 유형은 정답을 보여줄 때 그 유형의 사기저하·패닉 효과도 함께 보여줍니다. 문제를 푸는 동안에는 보이지 않습니다.
 이번 세션 기록에는 완료한 문제의 정답 이미지·이름과 정답/오답 여부만 보여줍니다.
 세션 목록은 `sessionStorage`에 저장하여 같은 탭의 새로고침과 모드 이동 후에도 유지합니다.
 완료 기록은 모드별·탭별 세션 하나로 묶어 `limbus_results_v2`에 저장하며, 매 문제마다 같은 기록의 문제 수·정답 수를 갱신합니다. 홈에는 정답 수/문제 수와 정답률을 표시합니다. 같은 세션에서 이미 저장한 개별 문제 기록은 요약으로 합치고, 이전 세션 기록은 유지합니다.
@@ -60,7 +61,7 @@ npx serve .     # 로컬 서버 실행 후 http://localhost:3000 접속
 
 - `visualQuizData.json`: 배포용 정답·등장 기록·힌트·출처 데이터. 수정 후 `npm run build`로 반영합니다.
 - `visualQuizCharacterReview.json`: 인물 엑셀의 이름 초안과 제외 목록. `x`·빈칸·`확인 필요`는 출제하지 않습니다. 과거·변형 표기가 붙은 이름은 기본 이름도 정답으로 인정합니다.
-- `visualQuizBossReview.json`: 사용자 검수 보스 이름과 제외 목록. `x`로 표시한 13개 파일은 제외하고 42개 보스를 출제합니다. 원본 재수집 시에도 이 검수 결과를 우선합니다.
+- `visualQuizBossReview.json`: 사용자 검수 보스 이름과 제외 목록. 제외로 표시한 11개 파일을 빼고 44개 보스를 출제합니다. 원본 재수집 시에도 이 검수 결과를 우선합니다.
 - `images/visual-quiz/`: 로컬 WebP 이미지. 드라이브 인증이나 외부 이미지 서버 없이 동작합니다.
 - `visualQuizData.js`: `scripts/build-visual-quiz.js`의 생성 파일. `file://` 실행도 지원합니다.
 - `visualQuizImageManifest.json`, `visualQuizSources.json`: 수집에 사용한 공개 이미지 메타데이터와 원문 파일 목록.
@@ -85,6 +86,16 @@ npx serve .     # 로컬 서버 실행 후 http://localhost:3000 접속
 이 항목들은 매니페스트 ID가 `game-`으로 시작하고 `name`·`aliases`·`sourceFile`을 매니페스트에 직접 적습니다.
 보스 이름은 게임 정적 데이터(`dungeonMap`, `battle-ab`)의 노드→전투→적 번호를 `Enemies-a1c8p2.json`과 대조해 정했습니다.
 6·9·10장은 스토리 던전이 없어 보스 노드 아이콘이 없고, 거울 던전 미니보스 아이콘은 새로 추가된 것이 없습니다.
+
+같은 날 게임 파일과 다시 대조해(v0.17.15) 패닉 2개와 보스 2개를 더 넣었습니다.
+패닉 유형 그림은 게임의 `Sprite/PanicType/<패닉 ID>.png`에 104장(번호 103장, 공용 1장)이 있습니다.
+퀴즈에 없던 앙갚음(1014, 원본 128x128을 350x350으로 확대)과 가시(9996)를 추가했고, 이 항목들은 매니페스트 ID가 `game-`으로 시작합니다.
+굴절된 애증(1091)은 애증(1070)과 그림이 같아 별칭으로만 받습니다. 모조된 아비(1097), 취수야객(1127), 자식 잃은 것(1128)은 이름과 그림이 같은 문제가 이미 있습니다.
+패닉 유형은 게임 데이터와 현지화 파일을 합쳐 127개지만, 전용 그림이 없는 기본 유형(패닉, 자해, 비난, 압도, 위축, 분함 등)은 공용 그림을 쓰므로 출제하지 않습니다.
+내장 파일 `resources.assets`의 `<이름>_Panic`, `<이름>_LowMorale` 스프라이트(128x128)는 전투 중 상태 아이콘이고, 기본 유형은 대부분 같은 그림입니다.
+거울 던전 미니보스 아이콘은 번호가 예전과 같아도 그림이 바뀐 것이 있었습니다. 예전 원본에서 임시 그림(DUMMY)이라 제외했던
+단수어(8031)와 골목파수견(8032)에 실제 아이콘이 들어가 있어, 그림을 교체하고 출제 목록에 넣었습니다.
+남은 제외 11개 중 9개는 스토리 던전 아이콘으로 이미 출제 중인 보스의 다른 그림이고, 2개는 보스 번호가 없는 파일(`Icon_CreaturePart*.png`)입니다.
 
 `npm run check:visual-quiz`로 정답 판정, 위치 힌트, 중복 출제 방지, 이전 세션 복원과 이미지 경로를 검사합니다.
 
@@ -121,7 +132,8 @@ py -m venv .game-extract\venv
 
 - 스토리 던전 보스 노드 아이콘: 내장 파일 `sharedassets5.assets`. 7장부터는 이름이 `DN-<노드 ID>`이고 그 전 것은 한글 별칭입니다.
   스프라이트는 여백이 잘려 나오므로 256x256 원본이 필요하면 `.tex.png`를 씁니다.
-- 거울 던전 미니보스 아이콘: `Sprite/UI/MiniBossIcons/<적 ID>.png`.
+- 거울 던전 미니보스 아이콘: `Sprite/UI/MiniBossIcons/<번호>.png`. 번호는 `abnormality-unit`의 `id`이고, 그 항목의 `nameID`가 `Enemies-*.json`의 이름 번호입니다.
+- 패닉 유형 그림: `Sprite/PanicType/<패닉 ID>.png`(350x350, 오래된 것은 128x128). 이름과 효과는 현지화 저장소의 `PanicInfo*.json`, 유닛별 유형은 `enemy`·`abnormality-unit`의 `panicType`입니다.
 - 정적 데이터(JSON): `StaticData/static-data/`. 던전 지도는 `dungeonMap`, 전투는 `battle-ab`·`battle-dungeon`입니다.
 - 한글 이름은 게임 파일에서 찾지 못했습니다. [Limbus-Localization-Files](https://github.com/x1bViolet/Limbus-Localization-Files)를 내려받아 `boss-nodes --loc-ko <폴더>`로 넘깁니다(받는 방법은 아래 "인격·E.G.O·기프트를 게임과 맞추기").
 - 인격 일러스트: `Sprite/Unit/CG/<인격 ID>_normal.png`, `_gacksung.png`(1920x1080). 저장소의 `images/identities/<ID>_normal.webp`, `_awaken.webp`와 같은 그림입니다.

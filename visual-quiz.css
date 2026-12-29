@@ -70,6 +70,12 @@ h2{font-size:24px;line-height:1.4;word-break:keep-all}
 #result.success{border-color:#50835d;background:linear-gradient(135deg,#25372b,#1a211c)}
 #result.success #resultName{color:var(--green)}
 #resultName{margin:12px 0}
+.result-effects{display:grid;gap:8px;margin:0 0 14px;text-align:left}
+.result-effects div{padding:10px 12px;background:#0003;border-left:2px solid var(--button);border-radius:0 8px 8px 0}
+.result-effects dt{font-size:11px;font-weight:800;letter-spacing:.06em;color:#ffd98a;margin-bottom:4px}
+.result-effects dd{margin:0;font-size:13px;line-height:1.7;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+#result.success .result-effects div{border-left-color:var(--green)}
+#result.success .result-effects dt{color:var(--green)}
 .result-badge{font-size:11px;letter-spacing:.12em;font-weight:900;color:var(--button)}
 .success .result-badge{color:var(--green)}
 #result button{width:100%;margin-top:8px}
