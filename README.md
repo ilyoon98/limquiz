@@ -88,6 +88,56 @@ npx serve .     # 로컬 서버 실행 후 http://localhost:3000 접속
 
 `npm run check:visual-quiz`로 정답 판정, 위치 힌트, 중복 출제 방지, 이전 세션 복원과 이미지 경로를 검사합니다.
 
+## 로컬 게임 파일 추출
+
+이 컴퓨터에 설치한 Limbus Company에서 이미지와 데이터를 꺼내는 도구입니다(`scripts/game-extract/limbus_extract.py`, UnityPy 사용).
+게임 폴더와 내려받은 데이터는 읽기만 하고, 결과물은 저장소 루트의 `.game-extract/`에 씁니다.
+이 폴더는 `.gitignore`와 `.vercelignore`에 넣어 커밋·배포에서 제외했습니다. 꺼낸 원본은 커밋하지 말고 퀴즈에 쓸 것만 골라 WebP로 옮깁니다.
+
+처음 한 번(또는 `.game-extract/`를 지운 뒤) 도구 환경을 만듭니다.
+
+```powershell
+py -m venv .game-extract\venv
+.game-extract\venv\Scripts\python -m pip install -r scripts\game-extract\requirements.txt
+```
+
+게임이 업데이트되면 게임을 한 번 실행해 새 데이터를 받은 뒤 목록을 다시 만듭니다(약 1분).
+
+```powershell
+.game-extract\venv\Scripts\python scripts\game-extract\limbus_extract.py index
+```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `index` | 내려받은 묶음 전체의 자산 경로, 스프라이트·텍스처 이름 목록을 `.game-extract/index.jsonl`로 만듭니다. |
+| `find <정규식>` | 목록에서 자산 경로를 찾아 폴더별로 요약합니다. `--list`는 경로를 하나씩, `--names`는 스프라이트·텍스처 이름으로 찾습니다. |
+| `export <정규식>` | 경로가 맞는 자산을 `.game-extract/export/`로 꺼냅니다. 스프라이트는 `.png`, 텍스처는 `.tex.png`, JSON은 원래 이름입니다. `--kind`로 종류를 고릅니다. |
+| `export-file <파일> [정규식]` | 설치 폴더의 내장 파일(예: `sharedassets5.assets`)에서 이름이 맞는 스프라이트·텍스처를 `.game-extract/builtin/`으로 꺼냅니다. `--list`는 이름과 크기만 보여 줍니다. |
+| `match <폴더>` | 후보 그림이 저장소에 이미 있는 그림인지 비교합니다. 거리 9 미만이면 같은 그림으로 봅니다. `--ref`로 비교 대상을 정합니다. |
+| `locate --ref <글롭>` | 저장소에 있는 그림이 게임의 어느 파일에 들어 있는지 찾습니다. 새 그림이 있을 만한 곳을 찾을 때 씁니다. |
+| `boss-nodes` | 스토리 던전 보스 노드마다 전투·적 번호와 `DN-<노드 ID>` 아이콘 유무를 보여 줍니다. |
+
+지금까지 확인한 위치:
+
+- 스토리 던전 보스 노드 아이콘: 내장 파일 `sharedassets5.assets`. 7장부터는 이름이 `DN-<노드 ID>`이고 그 전 것은 한글 별칭입니다.
+  스프라이트는 여백이 잘려 나오므로 256x256 원본이 필요하면 `.tex.png`를 씁니다.
+- 거울 던전 미니보스 아이콘: `Sprite/UI/MiniBossIcons/<적 ID>.png`.
+- 정적 데이터(JSON): `StaticData/static-data/`. 던전 지도는 `dungeonMap`, 전투는 `battle-ab`·`battle-dungeon`입니다.
+- 한글 이름은 게임 파일에서 찾지 못했습니다. [Limbus-Localization-Files](https://github.com/x1bViolet/Limbus-Localization-Files)를 내려받아 `boss-nodes --loc-ko <폴더>`로 넘깁니다.
+- 그 밖의 그림은 `find`로 찾습니다. 예를 들어 `find StoryPortrait`, `find EgoGiftIcon`은 폴더가 있는 것까지만 확인했습니다.
+
+보스 아이콘을 갱신할 때의 순서:
+
+```powershell
+$py = ".game-extract\venv\Scripts\python"; $tool = "scripts\game-extract\limbus_extract.py"
+& $py $tool export "StaticData/static-data/(dungeonMap|battle-ab|battle-dungeon)/" --kind text
+& $py $tool boss-nodes --loc-ko <한글 현지화 폴더>
+& $py $tool export-file sharedassets5.assets "^DN-" --kind texture
+& $py $tool match .game-extract\builtin --ref "images/visual-quiz/boss-*.webp"
+```
+
+`match`에서 `NEW`로 나오는 것이 퀴즈에 없는 그림입니다. 미니보스 아이콘은 검수에서 일부러 뺀 것도 `NEW`로 나오므로 `visualQuizBossReview.json`의 제외 목록과 함께 봅니다.
+
 ## 배포 실행
 
 ```bash
