@@ -124,7 +124,12 @@ py -m venv .game-extract\venv
 - 거울 던전 미니보스 아이콘: `Sprite/UI/MiniBossIcons/<적 ID>.png`.
 - 정적 데이터(JSON): `StaticData/static-data/`. 던전 지도는 `dungeonMap`, 전투는 `battle-ab`·`battle-dungeon`입니다.
 - 한글 이름은 게임 파일에서 찾지 못했습니다. [Limbus-Localization-Files](https://github.com/x1bViolet/Limbus-Localization-Files)를 내려받아 `boss-nodes --loc-ko <폴더>`로 넘깁니다.
-- 그 밖의 그림은 `find`로 찾습니다. 예를 들어 `find StoryPortrait`, `find EgoGiftIcon`은 폴더가 있는 것까지만 확인했습니다.
+- 인격 일러스트: `Sprite/Unit/CG/<인격 ID>_normal.png`, `_gacksung.png`(1920x1080). 저장소의 `images/identities/<ID>_normal.webp`, `_awaken.webp`와 같은 그림입니다.
+- 스킬 아이콘: `Sprite/SkillIcon/<스킬 ID>.png`(256x256). 인격의 스킬 1·2·3은 `personality`의 `attributeList` 순서입니다.
+- E.G.O 이미지: `Sprite/Unit/EgoCG/<E.G.O ID>_cg.png`(1024x1024). E.G.O 기프트 아이콘: `Sprite/EgoGiftIcon/<기프트 ID>.png`(256x256 원본은 `.tex.png`).
+- 인격·스킬·E.G.O·기프트 수치: `StaticData/static-data/`의 `personality`, `skill`, `ego`, `ego-gift`, `ego-gift-mirrordungeon`. 도상구축 코스트와 팩은 `schema-craft-catalog`.
+  이름과 효과 문구는 현지화 저장소의 `Personalities`, `Skills*`, `Egos`, `EGOgift_*`에 있고, 문구 속 `[태그]`의 한글 표기는 `BattleKeywords*`와 `SkillTag`에 있습니다.
+- 그 밖의 그림은 `find`로 찾습니다. 예를 들어 `find StoryPortrait`는 폴더가 있는 것까지만 확인했습니다.
 
 보스 아이콘을 갱신할 때의 순서:
 

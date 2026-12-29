@@ -16,7 +16,7 @@ assert.deepEqual(Object.keys(data.identities).sort(), rows.map((row) => String(r
 assert.equal(new Set(packs).size, 51);
 assert.deepEqual(
   Array.from({ length: 7 }, (_, cost) => model.people.filter((p) => p.cost === cost).length),
-  [12, 19, 45, 41, 44, 24, 14]
+  [12, 19, 45, 41, 44, 24, 15]
 );
 for (const person of model.people) {
   assert.equal(new Set(person.packs).size, person.packs.length, person.name);

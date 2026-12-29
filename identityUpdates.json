@@ -1,35 +1,26 @@
 {
-  "latestIdentityId": "11018",
+  "latestIdentityId": "10817",
   "latestIdentityIds": [
-    "10516",
-    "11018"
+    "10817"
   ],
-  "latestEgoId": "134",
+  "latestEgoId": "135",
   "latestEgoIds": [
-    "134"
+    "135"
   ],
   "items": [
     {
       "type": "identity",
-      "id": "10516",
+      "id": "10817",
       "images": [
-        "./images/identities/10516_awaken.webp",
-        "./images/identities/10516_normal.webp"
-      ]
-    },
-    {
-      "type": "identity",
-      "id": "11018",
-      "images": [
-        "./images/identities/11018_awaken.webp",
-        "./images/identities/11018_normal.webp"
+        "./images/identities/10817_awaken.webp",
+        "./images/identities/10817_normal.webp"
       ]
     },
     {
       "type": "ego",
-      "id": "134",
+      "id": "135",
       "images": [
-        "./images/ego/134.webp"
+        "./images/ego/135.webp"
       ]
     }
   ]
