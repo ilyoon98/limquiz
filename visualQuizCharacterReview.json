@@ -2,19 +2,23 @@
   {
     "id": "1hjW7RBhUcn16dDzhiKrMKeEevu0MNlQA",
     "file": "StoryLog_Bosal.png",
-    "name": "보살",
+    "name": "보살 치킨 사장",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "보살",
+      "보살 치킨"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo I"
   },
   {
     "id": "19GAvG1Odkxk_cMOWETnS0zsVqplmW_T-",
     "file": "StoryLog_Chicken1.png",
-    "name": "닭 인간 (1)",
+    "name": "생닭",
     "excluded": false,
     "aliases": [
-      "닭 인간"
+      "닭 인간",
+      "닭 인간 (1)"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo I"
@@ -51,18 +55,24 @@
   {
     "id": "1KGG2fVYB82UyaemiLbGCH2jryF8eqX0t",
     "file": "StoryLog_ChickenKing.png",
-    "name": "봉이아빠",
+    "name": "은봉이네 호프집 주인",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "봉이아빠",
+      "은봉이네 호프집 사장"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo I"
   },
   {
     "id": "1IlhjMd9EiRQlpKemrmTatGcn4m5FSuc3",
     "file": "StoryLog_Eunbong.png",
-    "name": "봉이아빠",
+    "name": "은봉이네 호프집 사장",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "봉이아빠",
+      "은봉이네 호프집 주인"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo I"
   },
@@ -91,9 +101,12 @@
   {
     "id": "1MMJoSFdOKvuijL0rFjB2iVHSTGI2EgH_",
     "file": "StoryLog_K_Chicken.png",
-    "name": "K사 닭",
+    "name": "닭머리 K사 검문소 요원",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "K사 닭",
+      "닭머리 사람"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo I"
   },
@@ -214,27 +227,33 @@
   {
     "id": "1eOQQhUh77Llux8gJT8kvEWeEghD45xz8",
     "file": "StoryLog_GnomeBlack.png",
-    "name": "노움",
+    "name": "검은 노움",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "노움"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo III"
   },
   {
     "id": "1QCjMMPiTmxEte0GtAIkQ9JieSEsi_vVU",
     "file": "StoryLog_GnomeGreen.png",
-    "name": "노움",
+    "name": "초록 노움",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "노움"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo III"
   },
   {
     "id": "1UCcqAAkUpR44hWN7QBxUiW6zHU81flbl",
     "file": "StoryLog_GnomeRed.png",
-    "name": "노움",
+    "name": "빨간 노움",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "노움"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo III"
   },
@@ -268,9 +287,11 @@
   {
     "id": "1q9PHOQSwNpJq-hs4F-2jsbg3GQBm08sX",
     "file": "StoryLog_Blade_Cherry.png",
-    "name": "김앵두",
+    "name": "앵두",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "김앵두"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo III-2"
   },
@@ -344,7 +365,11 @@
     "file": "StoryLog_bumble.png",
     "name": "범블",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "어느 시계 공장주",
+      "T사 시계 공장주",
+      "시계 공장주"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
@@ -362,9 +387,12 @@
   {
     "id": "1S7QVmOXdIdnThXmlduxCQPYHIJ4IPHQc",
     "file": "StoryLog_RipperBro.png",
-    "name": "시간살인마의 형제",
+    "name": "시간살인마의 동생",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "시간살인마의 형제",
+      "동생"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
@@ -395,17 +423,21 @@
     "file": "StoryLog_T_assistant.png",
     "name": "T사 조수",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "조수"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
   {
     "id": "1m-gSgy-mghbXpN-IAbc71LjEthI6NMnq",
     "file": "StoryLog_T_DP.png",
-    "name": "T사 인물 (DP)",
+    "name": "T사 대표",
     "excluded": false,
     "aliases": [
-      "T사 인물"
+      "T사 인물",
+      "T사 인물 (DP)",
+      "대표"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
@@ -413,36 +445,47 @@
   {
     "id": "14Z38N4LcLUnda4lJVBnp05eMmlofgbFI",
     "file": "StoryLog_T_grade2.png",
-    "name": "T사 2급 징수직",
+    "name": "T사 2등급 징수직 직원",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "T사 2급 징수직",
+      "2등급 징수직 직원"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
   {
     "id": "1AJ1_2HmfXzTfiTIIc4rQ15Tcdm48Xqw-",
     "file": "StoryLog_T_grade3.png",
-    "name": "T사 3급 징수직",
+    "name": "T사 4등급 징수직 직원",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "T사 3급 징수직",
+      "4등급 징수직 직원"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
   {
     "id": "1AqSdiGfjcj0ccWkh_6mUSeAIT2X7vvD1",
     "file": "StoryLog_T_newbie.png",
-    "name": "T사 신입",
+    "name": "마이",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "T사 신입"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
   {
     "id": "1GV3erDpqWIVHbmkzje11c9Cjw4jBe08n",
     "file": "StoryLog_T_officer.png",
-    "name": "T사 징수직",
+    "name": "T사 2등급 사무직 직원",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "T사 징수직",
+      "2등급 사무직 직원"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
@@ -471,10 +514,16 @@
   {
     "id": "15l0z7uGfzYh3Sl1be7djUBYD5R2JYEzh",
     "file": "StoryLog_Yurodivy_1.png",
-    "name": "유로지비 조직원 (1)",
+    "name": "유로지비 활동단원 (1)",
     "excluded": false,
     "aliases": [
-      "유로지비 조직원"
+      "유로지비 조직원",
+      "유로지비 조직원 (1)",
+      "유로지비 활동단원",
+      "활동단원",
+      "도망치던 활동단원",
+      "계획적인 활동단원",
+      "기절한 활동단원"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
@@ -482,10 +531,15 @@
   {
     "id": "1oH5AaT-S-7IRjEJSHm4diVazKdwf_Mep",
     "file": "StoryLog_Yurodivy_2.png",
-    "name": "유로지비 조직원 (2)",
+    "name": "유로지비 활동단원 (2)",
     "excluded": false,
     "aliases": [
-      "유로지비 조직원"
+      "유로지비 조직원",
+      "유로지비 조직원 (2)",
+      "유로지비 활동단원",
+      "활동단원",
+      "화난 활동단원",
+      "과격한 활동단원"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
@@ -493,9 +547,11 @@
   {
     "id": "1nQhPWURgDzzNnEjAZHLJ4ev0UhEdxroG",
     "file": "StoryLog_Yurodivy_Leader.png",
-    "name": "유로지비 지도자",
+    "name": "유로지비 대장",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "유로지비 지도자"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-1"
   },
@@ -522,10 +578,11 @@
   {
     "id": "1jI3SYA3gE_JgPs2GXutI8HHLKjNVcnN5",
     "file": "StoryLog_NorthernFixer1.png",
-    "name": "북부 해결사 (1)",
+    "name": "사샤",
     "excluded": false,
     "aliases": [
-      "북부 해결사"
+      "북부 해결사",
+      "북부 해결사 (1)"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-2"
@@ -544,10 +601,12 @@
   {
     "id": "10uucRFBGS9bGL1mT4UD80n7P446CelYI",
     "file": "StoryLog_NorthernFixerB.png",
-    "name": "북부 해결사 (B)",
+    "name": "사샤 (혈귀)",
     "excluded": false,
     "aliases": [
-      "북부 해결사"
+      "북부 해결사",
+      "북부 해결사 (B)",
+      "사샤"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-2"
@@ -558,7 +617,8 @@
     "name": "돈키호테 (실루엣) (2)",
     "excluded": false,
     "aliases": [
-      "돈키호테"
+      "돈키호테",
+      "산초"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-2"
@@ -566,9 +626,11 @@
   {
     "id": "1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm",
     "file": "StoryLog_Trainkid.png",
-    "name": "열차의 아이",
+    "name": "호기심 많은 아이",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "열차의 아이"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-2"
   },
@@ -578,7 +640,8 @@
     "name": "W사 정리 요원 (1)",
     "excluded": false,
     "aliases": [
-      "W사 정리 요원"
+      "W사 정리 요원",
+      "정리 요원"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-2"
@@ -589,7 +652,8 @@
     "name": "W사 정리 요원 (2)",
     "excluded": false,
     "aliases": [
-      "W사 정리 요원"
+      "W사 정리 요원",
+      "정리 요원"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo IV-2"
@@ -597,10 +661,11 @@
   {
     "id": "1umzU44KSlgqfd_7Ksym_Gdbpxv6lJyTV",
     "file": "StoryLog_Hohenheim_distortion.png",
-    "name": "호엔하임 (뒤틀림)",
+    "name": "뒤틀린 호엔하임",
     "excluded": false,
     "aliases": [
-      "호엔하임"
+      "호엔하임",
+      "호엔하임 (뒤틀림)"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo V-1"
@@ -628,10 +693,11 @@
   {
     "id": "1CyoM2LXKPWFRbTnl1vsyVYQU8PLpzyKv",
     "file": "StoryLog_LCE_1.png",
-    "name": "LCE 직원 (1)",
+    "name": "마튼",
     "excluded": false,
     "aliases": [
-      "LCE 직원"
+      "LCE 직원",
+      "LCE 직원 (1)"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo V-1"
@@ -639,10 +705,11 @@
   {
     "id": "1dFk8d4HEsE0uf6Pq2ME-4MyJPs6pWPPQ",
     "file": "StoryLog_LCE_2.png",
-    "name": "LCE 직원 (2)",
+    "name": "알리사",
     "excluded": false,
     "aliases": [
-      "LCE 직원"
+      "LCE 직원",
+      "LCE 직원 (2)"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo V-1"
@@ -688,9 +755,11 @@
   {
     "id": "1GJR8N3tgjDTIdeVENY29_1A5b-BTWxj-",
     "file": "StoryLog_Black_Hare.png",
-    "name": "검은 토끼",
+    "name": "흑수 - 묘",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "검은 토끼"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo V-2"
   },
@@ -724,18 +793,22 @@
   {
     "id": "1Gaq05Y_BWP_IbEM7PhF1QoucA7MyPSv2",
     "file": "StoryLog_Qiu.png",
-    "name": "가 치우",
+    "name": "가치우",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "공치우"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo V-2"
   },
   {
     "id": "1bpugU35gESMtJWVuoXw6-DNInHJ__N21",
     "file": "StoryLog_Sa_ewha.png",
-    "name": "사애화",
+    "name": "사이화",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "사애화"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo V-2"
   },
@@ -800,19 +873,23 @@
   {
     "id": "1VuuvDLpyT5VVH60rP7oafAE-4IVt-i_D",
     "file": "StoryLog_Animal_Snake.png",
-    "name": "뱀",
+    "name": "흑수 - 사",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "뱀"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-1"
   },
   {
     "id": "1Kp6xFSK0B4W3xdzX7DV5-wZte7-vYshp",
     "file": "StoryLog_Chungsan_N.png",
-    "name": "청산 (N)",
+    "name": "왕청산 (N)",
     "excluded": false,
     "aliases": [
-      "청산"
+      "청산",
+      "청산 (N)",
+      "왕청산"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-1"
@@ -820,18 +897,24 @@
   {
     "id": "1y968DGtdiZsH_t1So0w0EMn1nBfu8RPI",
     "file": "StoryLog_H_admin.png",
-    "name": "H사 관리자",
+    "name": "쩔쩔매는 이사",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "H사 관리자",
+      "H사 이사"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-1"
   },
   {
     "id": "1Jrgb2fj3nFLAGx7S-o6xngYLPeB1ej7D",
     "file": "StoryLog_H_merchant.png",
-    "name": "H사 상인",
+    "name": "굽신대는 이사",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "H사 상인",
+      "H사 이사"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-1"
   },
@@ -849,9 +932,11 @@
   {
     "id": "1A19_fU3WBc6czDSrFZb4VSnv6lMS_6Mj",
     "file": "StoryLog_WangChild.png",
-    "name": "왕가 아이",
+    "name": "왕씨 아이",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "왕가 아이"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-1"
   },
@@ -869,10 +954,12 @@
   {
     "id": "1LbA-m5exIQ5tF_nt5GxqaZPRKotdCBye",
     "file": "StoryLog_Xichun_final.png",
-    "name": "시춘 (최종 모습)",
+    "name": "가시춘 (최종 모습)",
     "excluded": false,
     "aliases": [
-      "시춘"
+      "시춘",
+      "시춘 (최종 모습)",
+      "가시춘"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-1"
@@ -902,18 +989,22 @@
   {
     "id": "1fMlR9bz0OgDBgQtEjD3Y7wSfx7gk-8tm",
     "file": "StoryLog_Deep_Devotee.png",
-    "name": "심해의 신도",
+    "name": "심해 신도",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "심해의 신도"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
   },
   {
     "id": "1ulHPDLXDBOyOge1xO-kwVptKZj-EAEry",
     "file": "StoryLog_Dr_Doctor.png",
-    "name": "닥터",
+    "name": "박사",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "닥터"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
   },
@@ -922,7 +1013,9 @@
     "file": "StoryLog_Fabius.png",
     "name": "파비우스",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "촌장"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
   },
@@ -931,7 +1024,9 @@
     "file": "StoryLog_Iberia_People.png",
     "name": "이베리아 주민",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "마을 주민"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
   },
@@ -941,7 +1036,8 @@
     "name": "이베리아 주민 (2)",
     "excluded": false,
     "aliases": [
-      "이베리아 주민"
+      "이베리아 주민",
+      "마을 주민"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
@@ -952,7 +1048,8 @@
     "name": "아이린 (명일방주)",
     "excluded": false,
     "aliases": [
-      "아이린"
+      "아이린",
+      "재판관"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
@@ -991,10 +1088,11 @@
   {
     "id": "1mMTBzRIQhKr6cMKxo23QufhThctxlqgX",
     "file": "StoryLog_Mayors_D.png",
-    "name": "메이어스 (D)",
+    "name": "선망하여 표류하는 메이어스",
     "excluded": false,
     "aliases": [
-      "메이어스"
+      "메이어스",
+      "메이어스 (D)"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
@@ -1022,9 +1120,11 @@
   {
     "id": "1xC_AHHlYdwWlNrX1e4MqtuZsKHXr0lQ6",
     "file": "StoryLog_Sea_Terror.png",
-    "name": "바다의 공포",
+    "name": "시테러",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "바다의 공포"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VI-EX"
   },
@@ -1053,19 +1153,23 @@
   {
     "id": "1MTPPwB2K-up5KABDmlKrqFy_qvH6CU8C",
     "file": "StoryLog_BujangT.png",
-    "name": "T사 부장",
+    "name": "테드",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "T사 부장"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-1"
   },
   {
     "id": "1CH6MR_WF0nXJ_nLx9Fzc6k-Nuu1bFBMV",
     "file": "StoryLog_Fauvi1.png",
-    "name": "야수파 조직원 (1)",
+    "name": "야수파 스튜던트 (1)",
     "excluded": false,
     "aliases": [
-      "야수파 조직원"
+      "야수파 조직원",
+      "야수파 조직원 (1)",
+      "야수파 스튜던트"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-1"
@@ -1073,10 +1177,12 @@
   {
     "id": "1D25AqCQfe882xgW8K8p5wCg5NNu1CV4f",
     "file": "StoryLog_Fauvi2.png",
-    "name": "야수파 조직원 (2)",
+    "name": "야수파 스튜던트 (2)",
     "excluded": false,
     "aliases": [
-      "야수파 조직원"
+      "야수파 조직원",
+      "야수파 조직원 (2)",
+      "야수파 스튜던트"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-1"
@@ -1084,16 +1190,7 @@
   {
     "id": "1j_8fc0-omjqeIPBV23Mh5IkGDhHHnKuU",
     "file": "StoryLog_FauvismDocent.png",
-    "name": "야수파 도슨트",
-    "excluded": false,
-    "aliases": [],
-    "chapter": 11,
-    "location": "외전 · Intervallo VII-1"
-  },
-  {
-    "id": "1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c",
-    "file": "StoryLog_FauvismDocent2.png",
-    "name": "야수파 도슨트 (2)",
+    "name": "루포",
     "excluded": false,
     "aliases": [
       "야수파 도슨트"
@@ -1102,21 +1199,38 @@
     "location": "외전 · Intervallo VII-1"
   },
   {
+    "id": "1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c",
+    "file": "StoryLog_FauvismDocent2.png",
+    "name": "루포 (2)",
+    "excluded": false,
+    "aliases": [
+      "야수파 도슨트",
+      "야수파 도슨트 (2)",
+      "루포"
+    ],
+    "chapter": 11,
+    "location": "외전 · Intervallo VII-1"
+  },
+  {
     "id": "1aI3j5EloCVqYgt06bjUl2RVqPp7rVWXd",
     "file": "StoryLog_FauvismMaestro.png",
-    "name": "야수파 마에스트로",
+    "name": "에밀 브누아",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "야수파 마에스트로",
+      "브누아"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-1"
   },
   {
     "id": "1JjgNI8ZTb6-UfwpcdnS0zkkCPw3vQB4g",
     "file": "StoryLog_Index1.png",
-    "name": "검지 조직원 (1)",
+    "name": "검지 수행자",
     "excluded": false,
     "aliases": [
-      "검지 조직원"
+      "검지 조직원",
+      "검지 조직원 (1)"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-1"
@@ -1133,10 +1247,12 @@
   {
     "id": "16vpMIy-gzMTwKpIc9L2qRCqJ_8plxDdX",
     "file": "StoryLog_Ringko1.png",
-    "name": "약지 조직원 (1)",
+    "name": "불퉁한 어린이",
     "excluded": false,
     "aliases": [
-      "약지 조직원"
+      "약지 조직원",
+      "약지 조직원 (1)",
+      "약지 어린이"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-1"
@@ -1144,10 +1260,12 @@
   {
     "id": "17erz26wERnJDS8HW-wiy7hFSYkuguQn-",
     "file": "StoryLog_Ringko2.png",
-    "name": "약지 조직원 (2)",
+    "name": "까다로운 어린이",
     "excluded": false,
     "aliases": [
-      "약지 조직원"
+      "약지 조직원",
+      "약지 조직원 (2)",
+      "약지 어린이"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-1"
@@ -1155,10 +1273,13 @@
   {
     "id": "1QlowWhwlwlGg6F_UpJ27rWLNisuTZolg",
     "file": "StoryLog_BladeDistortion_A.png",
-    "name": "검계 (뒤틀림) (A)",
+    "name": "기억 속 망자 (A)",
     "excluded": false,
     "aliases": [
-      "검계"
+      "검계",
+      "검계 (뒤틀림) (A)",
+      "기억 속 망자",
+      "검계 살수"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
@@ -1166,10 +1287,13 @@
   {
     "id": "1MkD8sGQt8oRHuTIsBH9mlO_v8rbX37Gx",
     "file": "StoryLog_BladeDistortion_B.png",
-    "name": "검계 (뒤틀림) (B)",
+    "name": "기억 속 망자 (B)",
     "excluded": false,
     "aliases": [
-      "검계"
+      "검계",
+      "검계 (뒤틀림) (B)",
+      "기억 속 망자",
+      "검계 살수"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
@@ -1177,9 +1301,11 @@
   {
     "id": "1uQjjfSx_d9568x70IIvlRCz65fUx8BKk",
     "file": "StoryLog_BreadShop.png",
-    "name": "빵집 주인",
+    "name": "빵가게 주인",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "빵집 주인"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
   },
@@ -1219,10 +1345,12 @@
   {
     "id": "1LOkF_9lP9jQMWe0UWlKZPTSewhUG_XHw",
     "file": "StoryLog_Gyeongeop_Distortion.png",
-    "name": "경업 (뒤틀림)",
+    "name": "뒤틀린 임경업",
     "excluded": false,
     "aliases": [
-      "경업"
+      "경업",
+      "경업 (뒤틀림)",
+      "임경업"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
@@ -1230,10 +1358,12 @@
   {
     "id": "1tsnKBGBnfHzjGRKc2Po98JN-Kc3TDa1c",
     "file": "StoryLog_Gyeongeop_Past.png",
-    "name": "경업 (과거)",
+    "name": "임경업 (과거)",
     "excluded": false,
     "aliases": [
-      "경업"
+      "경업",
+      "경업 (과거)",
+      "임경업"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
@@ -1241,9 +1371,11 @@
   {
     "id": "1nLL1ZH00HbueTPZMj2aYfnWo6Z9zxCJc",
     "file": "StoryLog_Gyeongeop.png",
-    "name": "경업",
+    "name": "임경업",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "경업"
+    ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
   },
@@ -1283,10 +1415,13 @@
   {
     "id": "1B0clhRTvD09PzUNRPe8yeKD3Dw7qMZ3e",
     "file": "StoryLog_N_Fixer_A.png",
-    "name": "N사 해결사 (A)",
+    "name": "N사 2등급 고정팀 직원 (A)",
     "excluded": false,
     "aliases": [
-      "N사 해결사"
+      "N사 해결사",
+      "N사 해결사 (A)",
+      "N사 2등급 고정팀 직원",
+      "2등급 고정팀 직원"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
@@ -1294,10 +1429,13 @@
   {
     "id": "1e5LMU3JEo-DqzcEpH6lGDnm640GvvCsO",
     "file": "StoryLog_N_Fixer_B.png",
-    "name": "N사 해결사 (B)",
+    "name": "N사 2등급 고정팀 직원 (B)",
     "excluded": false,
     "aliases": [
-      "N사 해결사"
+      "N사 해결사",
+      "N사 해결사 (B)",
+      "N사 2등급 고정팀 직원",
+      "2등급 고정팀 직원"
     ],
     "chapter": 11,
     "location": "외전 · Intervallo VII-2"
@@ -1316,7 +1454,9 @@
     "file": "StoryLog_MagicalGirl.png",
     "name": "마법소녀",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "증오의 여왕"
+    ],
     "chapter": 11,
     "location": "외전 · The 6th Walpurgis Night"
   },
@@ -1628,19 +1768,24 @@
   {
     "id": "1Ncmpn0iVAoj2HL_X2p18VoskFz6G71kn",
     "file": "StoryLog_InsectMan.png",
-    "name": "벌레 인간",
+    "name": "노쇠한 옛 G사 부장",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "벌레 인간",
+      "G사 부장"
+    ],
     "chapter": 1,
     "location": "메인 스토리 · 제1장"
   },
   {
     "id": "1YBbuShxbSTUpm9RJ08xypT7h7tUOgLX0",
     "file": "StoryLog_InsectMan2.png",
-    "name": "벌레 인간 (2)",
+    "name": "화난 패잔병",
     "excluded": false,
     "aliases": [
-      "벌레 인간"
+      "벌레 인간",
+      "벌레 인간 (2)",
+      "패잔병"
     ],
     "chapter": 1,
     "location": "메인 스토리 · 제1장"
@@ -1648,10 +1793,12 @@
   {
     "id": "1EG-bso1TipMfXkitYqTwQoIVO-ku17qu",
     "file": "StoryLog_InsectMan3.png",
-    "name": "벌레 인간 (3)",
+    "name": "의아한 패잔병",
     "excluded": false,
     "aliases": [
-      "벌레 인간"
+      "벌레 인간",
+      "벌레 인간 (3)",
+      "패잔병"
     ],
     "chapter": 1,
     "location": "메인 스토리 · 제1장"
@@ -1659,7 +1806,7 @@
   {
     "id": "1C5gwza9rQIRfuo44VK2-DybO2SP9sCA4",
     "file": "StoryLog_LobotomyFriend.png",
-    "name": "로보토미 직원",
+    "name": "석상 머리",
     "excluded": false,
     "aliases": [],
     "chapter": 1,
@@ -1677,19 +1824,24 @@
   {
     "id": "1uqW0jA4PLvUJk0ZTPU4sEv6D39HDkmOH",
     "file": "StoryLog_Bodyguard.png",
-    "name": "경호원",
+    "name": "카지노 경호원 대장",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "경호원",
+      "카지노 경호원"
+    ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
   },
   {
     "id": "1k5EdJ47dMjSGHqJpwsMlrC4z8_A-fPBm",
     "file": "StoryLog_Bodyguard2.png",
-    "name": "경호원 (2)",
+    "name": "각 잡힌 카지노 경호원",
     "excluded": false,
     "aliases": [
-      "경호원"
+      "경호원",
+      "경호원 (2)",
+      "카지노 경호원"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1697,10 +1849,11 @@
   {
     "id": "19FqILHS6kU75xMiPU65PGuogPf8enjCW",
     "file": "StoryLog_Cong1.png",
-    "name": "콩콩이파 조직원 (1)",
+    "name": "세보이고 싶었던 콩콩이파 조직원",
     "excluded": false,
     "aliases": [
-      "콩콩이파 조직원"
+      "콩콩이파 조직원",
+      "콩콩이파 조직원 (1)"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1708,10 +1861,11 @@
   {
     "id": "1T_e5TuLgq-Gx5WJxo5bVMWKrakZ-Jeyw",
     "file": "StoryLog_Cong2.png",
-    "name": "콩콩이파 조직원 (2)",
+    "name": "콩을 싫어하는 콩콩이파 조직원",
     "excluded": false,
     "aliases": [
-      "콩콩이파 조직원"
+      "콩콩이파 조직원",
+      "콩콩이파 조직원 (2)"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1719,10 +1873,11 @@
   {
     "id": "1JBbCuj5OVJQ0O6k5UtsV7yH0T39Bz07S",
     "file": "StoryLog_Cong3.png",
-    "name": "콩콩이파 조직원 (3)",
+    "name": "촌스러운 말투의 콩콩이파 조직원",
     "excluded": false,
     "aliases": [
-      "콩콩이파 조직원"
+      "콩콩이파 조직원",
+      "콩콩이파 조직원 (3)"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1730,9 +1885,11 @@
   {
     "id": "1JhJosdVcjX9_odIO2q6l0dgJJoD0M_Ab",
     "file": "StoryLog_CongBoss.png",
-    "name": "콩콩이파 두목",
+    "name": "콩콩이파 보스",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "콩콩이파 두목"
+    ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
   },
@@ -1748,10 +1905,11 @@
   {
     "id": "1u0oSdpe2L-f1Wkvek2eFUy87XVSplxkE",
     "file": "StoryLog_Iron1.png",
-    "name": "철공회 조직원 (1)",
+    "name": "위협적인 철공회 조직원",
     "excluded": false,
     "aliases": [
-      "철공회 조직원"
+      "철공회 조직원",
+      "철공회 조직원 (1)"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1759,10 +1917,11 @@
   {
     "id": "1yaHMBnNZVnPOCPPdTYKllc2cJJ08mV1A",
     "file": "StoryLog_Iron2.png",
-    "name": "철공회 조직원 (2)",
+    "name": "몸 푸는 철공회 조직원",
     "excluded": false,
     "aliases": [
-      "철공회 조직원"
+      "철공회 조직원",
+      "철공회 조직원 (2)"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1770,19 +1929,22 @@
   {
     "id": "11GKt_2U-c3q26XCQRQt4zA1fbE-uPO1H",
     "file": "StoryLog_IronBoss.png",
-    "name": "철공회 두목",
+    "name": "철공회 보스",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "철공회 두목"
+    ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
   },
   {
     "id": "1kLO3jJDwNg1eKCipVYl4byGMPdkKfVdV",
     "file": "StoryLog_Mariachi1.png",
-    "name": "마리아치 조직원 (1)",
+    "name": "흥겨운 마리아치 조직원",
     "excluded": false,
     "aliases": [
-      "마리아치 조직원"
+      "마리아치 조직원",
+      "마리아치 조직원 (1)"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1790,10 +1952,11 @@
   {
     "id": "1suvpAzu6HdEukYFMej0Esc3-0triNWdc",
     "file": "StoryLog_Mariachi2.png",
-    "name": "마리아치 조직원 (2)",
+    "name": "경쾌한 마리아치 조직원",
     "excluded": false,
     "aliases": [
-      "마리아치 조직원"
+      "마리아치 조직원",
+      "마리아치 조직원 (2)"
     ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
@@ -1801,9 +1964,12 @@
   {
     "id": "110sVPuQO5ixhKwSBiz7N3WnPxf8XbKjc",
     "file": "StoryLog_MariachiBoss.png",
-    "name": "마리아치 두목",
+    "name": "아이드",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "마리아치 두목",
+      "마리아치 보스"
+    ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
   },
@@ -1819,18 +1985,22 @@
   {
     "id": "13C5HPRVXfLhVwnomr7sZnN4P3th7Y51L",
     "file": "StoryLog_Powerman.png",
-    "name": "괴력의 남자",
+    "name": "너 맞아 볼래? 매우?",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "괴력의 남자"
+    ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
   },
   {
     "id": "1VzOlYFFSnR0kYFNigtuIl505R35m9xMf",
     "file": "StoryLog_Slave.png",
-    "name": "노예",
+    "name": "볼모가 된 빚쟁이",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "노예"
+    ],
     "chapter": 2,
     "location": "메인 스토리 · 제2장"
   },
@@ -1855,9 +2025,11 @@
   {
     "id": "1acaFODv0EF-Roxy5ZpLm0TAxX6dRR3xf",
     "file": "StoryLog_Abnormality_Employee.png",
-    "name": "환상체 직원",
+    "name": "침식된 이단심문관",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "환상체 직원"
+    ],
     "chapter": 3,
     "location": "메인 스토리 · 제3장"
   },
@@ -1937,17 +2109,26 @@
     "file": "StoryLog_K_Employee.png",
     "name": "K사 직원",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "검문소 직원",
+      "K사 검문소 직원",
+      "2등급 적출직 직원"
+    ],
     "chapter": 3,
     "location": "메인 스토리 · 제3장"
   },
   {
     "id": "1vBYAOxAE8pdVAUnabmnAUDHFrl_AzkXS",
     "file": "StoryLog_N_Employee1.png",
-    "name": "N사 직원 (1)",
+    "name": "N사 이단 심문관 (1)",
     "excluded": false,
     "aliases": [
-      "N사 직원"
+      "N사 직원",
+      "N사 직원 (1)",
+      "N사 이단 심문관",
+      "이단 심문관",
+      "고문하는 N사 이단 심문관",
+      "이단심문관 1"
     ],
     "chapter": 3,
     "location": "메인 스토리 · 제3장"
@@ -1955,10 +2136,15 @@
   {
     "id": "1tmbqdxh0hWjgnYvb4i5ZtlbSgqyFtzc_",
     "file": "StoryLog_N_Employee2.png",
-    "name": "N사 직원 (2)",
+    "name": "N사 이단 심문관 (2)",
     "excluded": false,
     "aliases": [
-      "N사 직원"
+      "N사 직원",
+      "N사 직원 (2)",
+      "N사 이단 심문관",
+      "이단 심문관",
+      "심문에 능한 N사 이단 심문관",
+      "이단심문관 2"
     ],
     "chapter": 3,
     "location": "메인 스토리 · 제3장"
@@ -1966,10 +2152,13 @@
   {
     "id": "1e_Eq7V2JJgXUbxMa5XZz2LqcPKcx8qjj",
     "file": "StoryLog_N_Employee3.png",
-    "name": "N사 직원 (3)",
+    "name": "N사 이단 심문관 (3)",
     "excluded": false,
     "aliases": [
-      "N사 직원"
+      "N사 직원",
+      "N사 직원 (3)",
+      "N사 이단 심문관",
+      "이단 심문관"
     ],
     "chapter": 3,
     "location": "메인 스토리 · 제3장"
@@ -2088,19 +2277,25 @@
   {
     "id": "13F7uzHtUQ_KOA5M4w-B0r6O33kIGJWXr",
     "file": "StoryLog_K_3_Soldier.png",
-    "name": "K사 3등급 적출직",
+    "name": "K사 3등급 적출직 직원",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "K사 3등급 적출직",
+      "3등급 적출직 직원"
+    ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
   },
   {
     "id": "1m_vLBCfNGnOzbECyjJ75FjeajM7Q52iW",
     "file": "StoryLog_K_Machine1.png",
-    "name": "K사 기계 (1)",
+    "name": "앰플 도우미 (1)",
     "excluded": false,
     "aliases": [
-      "K사 기계"
+      "K사 기계",
+      "K사 기계 (1)",
+      "앰플 도우미",
+      "K사 앰플 도우미"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2108,10 +2303,12 @@
   {
     "id": "1-V4jf9OSDpN__Us5K3aUpei-Mkk5RSj7",
     "file": "StoryLog_K_machine2.png",
-    "name": "K사 기계 (2)",
+    "name": "정체불명의 드론",
     "excluded": false,
     "aliases": [
-      "K사 기계"
+      "K사 기계",
+      "K사 기계 (2)",
+      "K사 드론"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2119,10 +2316,13 @@
   {
     "id": "1BzBgvqkSeSH8Z4C7uoa68pRfEYFBO9DN",
     "file": "StoryLog_K_Machine3.png",
-    "name": "K사 기계 (3)",
+    "name": "앰플 도우미 (2)",
     "excluded": false,
     "aliases": [
-      "K사 기계"
+      "K사 기계",
+      "K사 기계 (3)",
+      "앰플 도우미",
+      "K사 앰플 도우미"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2130,9 +2330,11 @@
   {
     "id": "1EERafrf2NoSqXLxEf-pbfqG6txuwMhbE",
     "file": "StoryLog_K_people.png",
-    "name": "K사 주민",
+    "name": "도망치던 시민",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "K사 주민"
+    ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
   },
@@ -2148,10 +2350,12 @@
   {
     "id": "1gNzME_A1tklusbnP9EWXwupR_ARZbVUZ",
     "file": "StoryLog_K_Researcher2.png",
-    "name": "K사 연구원 (2)",
+    "name": "죽어가는 K사 연구원",
     "excluded": false,
     "aliases": [
-      "K사 연구원"
+      "K사 연구원",
+      "K사 연구원 (2)",
+      "죽어가는 연구원"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2159,10 +2363,13 @@
   {
     "id": "1RH1u08W0w3ioImaL8sMNHy3cXxOPKCuY",
     "file": "StoryLog_Liberation_EGO.png",
-    "name": "기술해방연합 조직원 (E.G.O)",
+    "name": "기술해방연합원 (E.G.O)",
     "excluded": false,
     "aliases": [
-      "기술해방연합 조직원"
+      "기술해방연합 조직원",
+      "기술해방연합 조직원 (E.G.O)",
+      "기술해방연합원",
+      "연합원"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2170,10 +2377,12 @@
   {
     "id": "1CcMYfZw9E0z5_EHKxCGdBZ6i9pdlLP1j",
     "file": "StoryLog_Liberation_Tear.png",
-    "name": "기술해방연합 조직원 (Tear)",
+    "name": "살아난? 해방연합대원",
     "excluded": false,
     "aliases": [
-      "기술해방연합 조직원"
+      "기술해방연합 조직원",
+      "기술해방연합 조직원 (Tear)",
+      "해방연합대원"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2181,10 +2390,12 @@
   {
     "id": "1ZkiCJstY785kqCylGPvSErWEIw9vWV8h",
     "file": "StoryLog_Liberation1.png",
-    "name": "기술해방연합 조직원 (1)",
+    "name": "기술해방연합원",
     "excluded": false,
     "aliases": [
-      "기술해방연합 조직원"
+      "기술해방연합 조직원",
+      "기술해방연합 조직원 (1)",
+      "연합원"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2192,19 +2403,24 @@
   {
     "id": "15BdFpinfwrcTZgHcjDryYHKxV-9y96JF",
     "file": "StoryLog_LobotomyMachine.png",
-    "name": "로보토미 기계",
+    "name": "녹아버린 기계",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "로보토미 기계",
+      "기술해방연합 기계"
+    ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
   },
   {
     "id": "1KXPBuVz9t5xI7ONMqTkFiMs_QLBIaz2A",
     "file": "StoryLog_LobotomyMachine2.png",
-    "name": "로보토미 기계 (2)",
+    "name": "무시무시해 보이는 기계",
     "excluded": false,
     "aliases": [
-      "로보토미 기계"
+      "로보토미 기계",
+      "로보토미 기계 (2)",
+      "기술해방연합 기계"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2212,7 +2428,7 @@
   {
     "id": "14ExmTPC5q42uXftZGnPmTGJHjoBZ2oOF",
     "file": "StoryLog_Marie.png",
-    "name": "마리",
+    "name": "마리르",
     "excluded": false,
     "aliases": [],
     "chapter": 4,
@@ -2239,10 +2455,12 @@
   {
     "id": "1MTyzvB1aZfOq4WgIL_oSwElSJQx44BVV",
     "file": "StoryLog_Rose2.png",
-    "name": "장미스패너 공방 해결사 (2)",
+    "name": "장미스패너 공방 해결사 조수",
     "excluded": false,
     "aliases": [
-      "장미스패너 공방 해결사"
+      "장미스패너 공방 해결사",
+      "장미스패너 공방 해결사 (2)",
+      "해결사 조수"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2262,7 +2480,10 @@
     "name": "T사 직원 (1)",
     "excluded": false,
     "aliases": [
-      "T사 직원"
+      "T사 직원",
+      "징수직 2등급 직원",
+      "징수직 3등급 직원",
+      "T사 징수직 직원"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2273,7 +2494,9 @@
     "name": "T사 직원 (2)",
     "excluded": false,
     "aliases": [
-      "T사 직원"
+      "T사 직원",
+      "징수직 4등급 직원",
+      "T사 징수직 직원"
     ],
     "chapter": 4,
     "location": "메인 스토리 · 제4장"
@@ -2281,10 +2504,12 @@
   {
     "id": "1idZvGpdQdDb6hEgAm4jp3bViiCFM2tjV",
     "file": "StoryLog_Araya_2.png",
-    "name": "아뢰야 (2)",
+    "name": "아라야 (2)",
     "excluded": false,
     "aliases": [
-      "아뢰야"
+      "아뢰야",
+      "아뢰야 (2)",
+      "아라야"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2292,10 +2517,12 @@
   {
     "id": "1N14mZVWu3d_Vpp8ZypRwyelsVga5Hnb1",
     "file": "StoryLog_Araya_Suit.png",
-    "name": "아뢰야 (정장)",
+    "name": "아라야 (정장)",
     "excluded": false,
     "aliases": [
-      "아뢰야"
+      "아뢰야",
+      "아뢰야 (정장)",
+      "아라야"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2303,10 +2530,12 @@
   {
     "id": "1DG_eX3g7ST6Qw5Hdi173RIPJhdsyJ_85",
     "file": "StoryLog_Araya_Suit2.png",
-    "name": "아뢰야 (정장 2)",
+    "name": "아라야 (정장 2)",
     "excluded": false,
     "aliases": [
-      "아뢰야"
+      "아뢰야",
+      "아뢰야 (정장 2)",
+      "아라야"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2314,10 +2543,12 @@
   {
     "id": "19YlFA6p0i_bs_TG5UNHDFv6t0FzkVmrM",
     "file": "StoryLog_Araya_Teen.png",
-    "name": "아뢰야 (10대)",
+    "name": "아라야 (10대)",
     "excluded": false,
     "aliases": [
-      "아뢰야"
+      "아뢰야",
+      "아뢰야 (10대)",
+      "아라야"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2325,10 +2556,12 @@
   {
     "id": "1QlYbQk0op-dM-OuGVH_-0oqx6e0QAL70",
     "file": "StoryLog_Araya_Twenties.png",
-    "name": "아뢰야 (20대)",
+    "name": "아라야 (20대)",
     "excluded": false,
     "aliases": [
-      "아뢰야"
+      "아뢰야",
+      "아뢰야 (20대)",
+      "아라야"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2336,9 +2569,11 @@
   {
     "id": "1U9Ugvibhr8P4y-r_hxwjQuaXmUi-iwGN",
     "file": "StoryLog_Araya.png",
-    "name": "아뢰야",
+    "name": "아라야",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "아뢰야"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
@@ -2365,10 +2600,11 @@
   {
     "id": "10sHIUEJCD-tE3Fl8mPlqBOgF_OBwGpuZ",
     "file": "StoryLog_Gregor_King.png",
-    "name": "그레고르 (왕)",
+    "name": "UNGEZIEFER KAISER",
     "excluded": false,
     "aliases": [
-      "그레고르"
+      "그레고르",
+      "그레고르 (왕)"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2387,28 +2623,36 @@
   {
     "id": "1tZoCW9xskB6XhqoPml1WpBc1gphuM7M9",
     "file": "StoryLog_IndexAgent.png",
-    "name": "검지 수행자",
+    "name": "검지 대행자",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "대행자"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
   {
     "id": "1S1pYuSTfZWmz6-p0CrG27QrOn4GLDtd0",
     "file": "StoryLog_IndexChild.png",
-    "name": "검지 아이",
+    "name": "소라",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "검지 아이",
+      "검지 제자"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
   {
     "id": "1s4wA_mU7rVcRZw8U6zdd-EAZzKyUcH4x",
     "file": "StoryLog_IndexChild2.png",
-    "name": "검지 아이 (2)",
+    "name": "소라 (2)",
     "excluded": false,
     "aliases": [
-      "검지 아이"
+      "검지 아이",
+      "검지 아이 (2)",
+      "소라",
+      "검지 제자"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2416,19 +2660,25 @@
   {
     "id": "15lvH1Fddby9op1XMG080M0z5ktpj53H_",
     "file": "StoryLog_IndexFather.png",
-    "name": "검지 아버지",
+    "name": "뤼엔",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "검지 아버지",
+      "검지 아비"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
   {
     "id": "1L_epuUCkXT7-CYvHeNEBkqUPAsqRF2m0",
     "file": "StoryLog_IndexFather2.png",
-    "name": "검지 아버지 (2)",
+    "name": "뤼엔 (2)",
     "excluded": false,
     "aliases": [
-      "검지 아버지"
+      "검지 아버지",
+      "검지 아버지 (2)",
+      "뤼엔",
+      "검지 아비"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2436,10 +2686,13 @@
   {
     "id": "1pit5WM6TEgLi42Q3EAKzMhJQZFKzsg5K",
     "file": "StoryLog_LittleDoll_1.png",
-    "name": "작은 인형 (1)",
+    "name": "시체로 만들어진 인형 (1)",
     "excluded": false,
     "aliases": [
-      "작은 인형"
+      "작은 인형",
+      "작은 인형 (1)",
+      "시체로 만들어진 인형",
+      "시체 인형"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2447,10 +2700,13 @@
   {
     "id": "1fEm0iUwsgirez0IbSNxJhvUHmH8iNOxc",
     "file": "StoryLog_LittleDoll_2.png",
-    "name": "작은 인형 (2)",
+    "name": "시체로 만들어진 인형 (2)",
     "excluded": false,
     "aliases": [
-      "작은 인형"
+      "작은 인형",
+      "작은 인형 (2)",
+      "시체로 만들어진 인형",
+      "시체 인형"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2458,18 +2714,25 @@
   {
     "id": "1RVjQOtLukx19hnjWws2vnPp1--sy5kCP",
     "file": "StoryLog_MiddleChild.png",
-    "name": "중지 아이",
+    "name": "키라 (중지 제자)",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "중지 아이",
+      "키라",
+      "중지 제자"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
   {
     "id": "1UlDx7pKsFJp3QceobwpE3mbvr7J75-PG",
     "file": "StoryLog_MiddleFather.png",
-    "name": "중지 아버지",
+    "name": "마티아스",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "중지 아버지",
+      "중지 아비"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
@@ -2498,18 +2761,24 @@
   {
     "id": "1iG2Kt9xlliZoP4LcMqZTQy3Sd3Cp7W9M",
     "file": "StoryLog_PinkyChild.png",
-    "name": "소지 아이",
+    "name": "렌",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "소지 아이",
+      "소지 제자"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
   {
     "id": "1U3Dr5BIzoIxIOt8T5zyKt_hBsbkOeOUD",
     "file": "StoryLog_PinkyFather.png",
-    "name": "소지 아버지",
+    "name": "지혜성",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "소지 아버지",
+      "소지 아비"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
@@ -2525,10 +2794,13 @@
   {
     "id": "1mU_hMxfLDPoWyJzD-Hw15CbaAXT3ll5p",
     "file": "StoryLog_RingChild_1.png",
-    "name": "약지 아이 (1)",
+    "name": "알비나 (1)",
     "excluded": false,
     "aliases": [
-      "약지 아이"
+      "약지 아이",
+      "약지 아이 (1)",
+      "알비나",
+      "약지 제자"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2536,10 +2808,13 @@
   {
     "id": "1em9gYMWWsAXZnjtPNKCYFS8DVYr5MaaD",
     "file": "StoryLog_RingChild_2.png",
-    "name": "약지 아이 (2)",
+    "name": "알비나 (2)",
     "excluded": false,
     "aliases": [
-      "약지 아이"
+      "약지 아이",
+      "약지 아이 (2)",
+      "알비나",
+      "약지 제자"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2547,18 +2822,24 @@
   {
     "id": "1NDRa5A1Y9wi5fLsm8cNsoZWKYH2pe6el",
     "file": "StoryLog_RingFather.png",
-    "name": "약지 아버지",
+    "name": "칼리스토",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "약지 아버지",
+      "약지 아비"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
   {
     "id": "1DY34t_SEZ7ItPbKuYlJkuKxWDVTeVtWj",
     "file": "StoryLog_RyoshuB.png",
-    "name": "료슈",
+    "name": "요시히데 (3)",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "료슈",
+      "요시히데"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
@@ -2576,18 +2857,24 @@
   {
     "id": "13hgdsK-h6M-nccJBEMub2vDAvt-j3uEM",
     "file": "StoryLog_ThumbChild.png",
-    "name": "엄지 아이",
+    "name": "루치오",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "엄지 아이",
+      "엄지 제자"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
   {
     "id": "1S4ofS6fyaSA6x5vLXgnmM-xGeYoMTi-Q",
     "file": "StoryLog_ThumbFather.png",
-    "name": "엄지 아버지",
+    "name": "발렌치나",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "엄지 아버지",
+      "엄지 아비"
+    ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
   },
@@ -2603,10 +2890,13 @@
   {
     "id": "1WcyiyXPQYWerI_fuI9iaONjMI2cgoo9d",
     "file": "StoryLog_Wadjet_Elite.png",
-    "name": "와제트 (정예)",
+    "name": "자밀라",
     "excluded": false,
     "aliases": [
-      "와제트"
+      "와제트",
+      "와제트 (정예)",
+      "우제트",
+      "우제트 선봉팀"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2614,10 +2904,12 @@
   {
     "id": "1kjwKlMaGXkC420oJsBGGSjiJwlsxAkxW",
     "file": "StoryLog_Wadjet_Soldier.png",
-    "name": "와제트 (병사)",
+    "name": "벼락인간",
     "excluded": false,
     "aliases": [
-      "와제트"
+      "와제트",
+      "와제트 (병사)",
+      "LCA 대원"
     ],
     "chapter": 9,
     "location": "메인 스토리 · 제9장"
@@ -2676,10 +2968,14 @@
   {
     "id": "1sAcJ-O4llQV5SaTexD5dO57A5kn6Y6V2",
     "file": "StoryLog_BigBrother_Glass.png",
-    "name": "중지 큰 형님 (안경)",
+    "name": "리카르도 (안경)",
     "excluded": false,
     "aliases": [
-      "중지 큰 형님"
+      "중지 큰 형님",
+      "중지 큰 형님 (안경)",
+      "리카르도",
+      "중지 작은 형님",
+      "작은 형님"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2687,10 +2983,14 @@
   {
     "id": "15DCtt_cLrQ7kbAoK75mpqs4B8Sr05Nb6",
     "file": "StoryLog_BigBrother_Glow.png",
-    "name": "중지 큰 형님 (발광)",
+    "name": "리카르도 (발광)",
     "excluded": false,
     "aliases": [
-      "중지 큰 형님"
+      "중지 큰 형님",
+      "중지 큰 형님 (발광)",
+      "리카르도",
+      "중지 작은 형님",
+      "작은 형님"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2698,10 +2998,14 @@
   {
     "id": "14T3Ha7RrIH4qPO2Wa_OQD7IR2-9bbdct",
     "file": "StoryLog_BigBrother_Hurt.png",
-    "name": "중지 큰 형님 (부상)",
+    "name": "리카르도 (부상)",
     "excluded": false,
     "aliases": [
-      "중지 큰 형님"
+      "중지 큰 형님",
+      "중지 큰 형님 (부상)",
+      "리카르도",
+      "중지 작은 형님",
+      "작은 형님"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2709,10 +3013,14 @@
   {
     "id": "13YlWtEBhVIpFLdstZCF-GR9myRNaqeVw",
     "file": "StoryLog_BigBrother_NoGlass.png",
-    "name": "중지 큰 형님 (안경 없음)",
+    "name": "리카르도 (안경 없음)",
     "excluded": false,
     "aliases": [
-      "중지 큰 형님"
+      "중지 큰 형님",
+      "중지 큰 형님 (안경 없음)",
+      "리카르도",
+      "중지 작은 형님",
+      "작은 형님"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2720,19 +3028,27 @@
   {
     "id": "1Kp2tRRBttCY5G1NQDADiLg0G77tnA8eP",
     "file": "StoryLog_Club_People.png",
-    "name": "클럽 사람",
+    "name": "클럽 손님",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "클럽 사람",
+      "손님"
+    ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
   },
   {
     "id": "1r1x9Lib6ET9utumV56OJ2CsNJ_0hxvTz",
     "file": "StoryLog_HookPirate_1.png",
-    "name": "갈고리 사무소 해적 (1)",
+    "name": "쌍갈고리 해적단 조직원 (1)",
     "excluded": false,
     "aliases": [
-      "갈고리 사무소 해적"
+      "갈고리 사무소 해적",
+      "갈고리 사무소 해적 (1)",
+      "쌍갈고리 해적단 조직원",
+      "쌍갈고리 해적단",
+      "쌍갈고리파 조직원",
+      "납치범"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2740,10 +3056,16 @@
   {
     "id": "1rHlbIDiufuB4KFpR8vFcRYbXzVKPTL1i",
     "file": "StoryLog_HookPirate_2.png",
-    "name": "갈고리 사무소 해적 (2)",
+    "name": "쌍갈고리 해적단 조직원 (2)",
     "excluded": false,
     "aliases": [
-      "갈고리 사무소 해적"
+      "갈고리 사무소 해적",
+      "갈고리 사무소 해적 (2)",
+      "쌍갈고리 해적단 조직원",
+      "쌍갈고리 해적단",
+      "쌍갈고리파 조직원",
+      "납치범",
+      "당황한 조직원"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2751,10 +3073,15 @@
   {
     "id": "1rvSi25nL3AxKLTj790zapdCTdPmTb1i2",
     "file": "StoryLog_HookPirate_3.png",
-    "name": "갈고리 사무소 해적 (3)",
+    "name": "쌍갈고리 해적단 조직원 (3)",
     "excluded": false,
     "aliases": [
-      "갈고리 사무소 해적"
+      "갈고리 사무소 해적",
+      "갈고리 사무소 해적 (3)",
+      "쌍갈고리 해적단 조직원",
+      "쌍갈고리 해적단",
+      "쌍갈고리파 조직원",
+      "문지기"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2762,10 +3089,14 @@
   {
     "id": "15VWds-E_Uczp5G1pO-RzQOznnXaqBeTF",
     "file": "StoryLog_HookPirate_4.png",
-    "name": "갈고리 사무소 해적 (4)",
+    "name": "쌍갈고리 해적단 조직원 (4)",
     "excluded": false,
     "aliases": [
-      "갈고리 사무소 해적"
+      "갈고리 사무소 해적",
+      "갈고리 사무소 해적 (4)",
+      "쌍갈고리 해적단 조직원",
+      "쌍갈고리 해적단",
+      "쌍갈고리파 조직원"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2773,10 +3104,14 @@
   {
     "id": "1UGwky30chivJaRNgwzO9pKJBhPtH2L2S",
     "file": "StoryLog_HookPirate_5.png",
-    "name": "갈고리 사무소 해적 (5)",
+    "name": "쌍갈고리 해적단 조직원 (5)",
     "excluded": false,
     "aliases": [
-      "갈고리 사무소 해적"
+      "갈고리 사무소 해적",
+      "갈고리 사무소 해적 (5)",
+      "쌍갈고리 해적단 조직원",
+      "쌍갈고리 해적단",
+      "쌍갈고리파 조직원"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2795,10 +3130,12 @@
   {
     "id": "1Ka-XqS0eCgkxqqZAAFA1UOsBR-8jKW5F",
     "file": "StoryLog_IndigoMan_Hood.png",
-    "name": "남색의 노인 (후드)",
+    "name": "쪽빛노인 (후드)",
     "excluded": false,
     "aliases": [
-      "남색의 노인"
+      "남색의 노인",
+      "남색의 노인 (후드)",
+      "쪽빛노인"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2806,10 +3143,12 @@
   {
     "id": "1ofF9_aDiIiqtGu1Ia6wKTPnDjMZRqNKK",
     "file": "StoryLog_IndigoMan_Weapon.png",
-    "name": "남색의 노인 (무기)",
+    "name": "쪽빛노인 (무기)",
     "excluded": false,
     "aliases": [
-      "남색의 노인"
+      "남색의 노인",
+      "남색의 노인 (무기)",
+      "쪽빛노인"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2817,9 +3156,11 @@
   {
     "id": "1GYb2fJ0c0C5-IWCA0WI1_iWVlXoCzl9k",
     "file": "StoryLog_IndigoMan.png",
-    "name": "남색의 노인",
+    "name": "쪽빛노인",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "남색의 노인"
+    ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
   },
@@ -2837,10 +3178,12 @@
   {
     "id": "1rAbxI5wdLZSXeUst6qM03lIVGkYsvXsO",
     "file": "StoryLog_LCCB_White1.png",
-    "name": "LCCB 직원 (1)",
+    "name": "LCCB 대원 (1)",
     "excluded": false,
     "aliases": [
-      "LCCB 직원"
+      "LCCB 직원",
+      "LCCB 직원 (1)",
+      "LCCB 대원"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2859,17 +3202,22 @@
     "file": "StoryLog_LittleBrother.png",
     "name": "중지 작은 아우",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "작은 아우"
+    ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
   },
   {
     "id": "1b1nwMlMt8RvhZr1AqzSbxmNJNUZcI1Ob",
     "file": "StoryLog_PequodTown_People1.png",
-    "name": "피쿼드 마을 주민 (1)",
+    "name": "피쿼드타운 주민 (1)",
     "excluded": false,
     "aliases": [
-      "피쿼드 마을 주민"
+      "피쿼드 마을 주민",
+      "피쿼드 마을 주민 (1)",
+      "피쿼드타운 주민",
+      "눈이 먼 피쿼드타운 주민"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2877,10 +3225,15 @@
   {
     "id": "15NSRKleNyYirHz0Al-d3X4rygrC9wbcy",
     "file": "StoryLog_PequodTown_People2.png",
-    "name": "피쿼드 마을 주민 (2)",
+    "name": "피쿼드타운 주민 (2)",
     "excluded": false,
     "aliases": [
-      "피쿼드 마을 주민"
+      "피쿼드 마을 주민",
+      "피쿼드 마을 주민 (2)",
+      "피쿼드타운 주민",
+      "입이 막힌 피쿼드타운 주민",
+      "망설이는 주민",
+      "매달리는 주민"
     ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
@@ -2966,9 +3319,11 @@
   {
     "id": "10xS6LDtTYPRzjStpkHUz8eDrdS3PlAg8",
     "file": "StoryLog_Stubb.png",
-    "name": "스터브",
+    "name": "스텁",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "스터브"
+    ],
     "chapter": 5,
     "location": "메인 스토리 · 제5장"
   },
@@ -3004,10 +3359,11 @@
   {
     "id": "16noBG-qhQZ04W41lKdQ337qq0bUZYU_R",
     "file": "StoryLog_CatherineDark.png",
-    "name": "캐서린 (어두운 모습)",
+    "name": "모든 캐서린",
     "excluded": false,
     "aliases": [
-      "캐서린"
+      "캐서린",
+      "캐서린 (어두운 모습)"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3018,7 +3374,9 @@
     "name": "데드레빗츠 조직원 (1)",
     "excluded": false,
     "aliases": [
-      "데드레빗츠 조직원"
+      "데드레빗츠 조직원",
+      "이상한 데드레빗츠 조직원",
+      "힌들리의 수하"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3037,9 +3395,11 @@
   {
     "id": "13LUF1VtIZ9YI6MFl4kGyqVorbZpzahKd",
     "file": "StoryLog_Deadrabbits_Boss.png",
-    "name": "데드레빗츠 두목",
+    "name": "데드레빗츠 보스",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "데드레빗츠 두목"
+    ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
   },
@@ -3101,10 +3461,11 @@
   {
     "id": "1sXu4jSXvWpheHOKrTEXPKXs_ragyM75f",
     "file": "StoryLog_Heathcliff_Wolf.png",
-    "name": "히스클리프 (늑대)",
+    "name": "마음이 찢겨진 히스클리프",
     "excluded": false,
     "aliases": [
-      "히스클리프"
+      "히스클리프",
+      "히스클리프 (늑대)"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3112,10 +3473,11 @@
   {
     "id": "1w4l0HOq6NStnwvN1bYNr5A0U2r6LpwDy",
     "file": "StoryLog_HeathcliffDark_1.png",
-    "name": "히스클리프 (어두운 모습) (1)",
+    "name": "마왕 히스클리프",
     "excluded": false,
     "aliases": [
-      "히스클리프"
+      "히스클리프",
+      "히스클리프 (어두운 모습) (1)"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3183,10 +3545,13 @@
   {
     "id": "1et0ahKDj8vaDnjzd8QRyJq_RdOSmZ2Qs",
     "file": "StoryLog_LintonButler_1.png",
-    "name": "린튼가 집사 (1)",
+    "name": "엄격한 버틀러",
     "excluded": false,
     "aliases": [
-      "린튼가 집사"
+      "린튼가 집사",
+      "린튼가 집사 (1)",
+      "버틀러",
+      "에드가 가문 버틀러"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3194,10 +3559,13 @@
   {
     "id": "1lbg53dz2hKp54vMIVWhiknHVgLqGEcdf",
     "file": "StoryLog_LintonButler_2.png",
-    "name": "린튼가 집사 (2)",
+    "name": "조심스러운 버틀러",
     "excluded": false,
     "aliases": [
-      "린튼가 집사"
+      "린튼가 집사",
+      "린튼가 집사 (2)",
+      "버틀러",
+      "에드가 가문 버틀러"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3214,9 +3582,12 @@
   {
     "id": "1L4Ox60Z2GkNaH59Jma417SRXTPJ0Eqdp",
     "file": "StoryLog_OufiBoss_F.png",
-    "name": "외우피 협회 책임자",
+    "name": "외우피 해결사 부장",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "외우피 협회 책임자",
+      "외우피 협회 부장"
+    ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
   },
@@ -3245,10 +3616,12 @@
   {
     "id": "1MmY1-6uKmQxEZo1Pljj5h29cVf6MlJyx",
     "file": "StoryLog_T_Gang1.png",
-    "name": "T사 뒷골목 조직원 (1)",
+    "name": "촉박한 T사 갱단원",
     "excluded": false,
     "aliases": [
-      "T사 뒷골목 조직원"
+      "T사 뒷골목 조직원",
+      "T사 뒷골목 조직원 (1)",
+      "T사 갱단원"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3256,10 +3629,13 @@
   {
     "id": "1cZpC3DeDM6oja5tdznuK2cVibzD2fWYF",
     "file": "StoryLog_T_Gang2.png",
-    "name": "T사 뒷골목 조직원 (2)",
+    "name": "시간없는 T사 갱단",
     "excluded": false,
     "aliases": [
-      "T사 뒷골목 조직원"
+      "T사 뒷골목 조직원",
+      "T사 뒷골목 조직원 (2)",
+      "T사 갱단원",
+      "겁먹은 T사 갱단원"
     ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
@@ -3267,9 +3643,12 @@
   {
     "id": "1Xq7BB8QnBqjsZmD_kyB_YdIo9fadAnvN",
     "file": "StoryLog_TCorp_People.png",
-    "name": "T사 주민",
+    "name": "호들갑 떠는 시민",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "T사 주민",
+      "T사 시민"
+    ],
     "chapter": 6,
     "location": "메인 스토리 · 제6장"
   },
@@ -3296,10 +3675,10 @@
   {
     "id": "17znjriZamGM14GBLfMaW9OM5dJsLpXM7",
     "file": "StoryLog_Barber_staff.png",
-    "name": "이발사 (직원)",
+    "name": "가위를 든 혈귀",
     "excluded": false,
     "aliases": [
-      "이발사"
+      "이발사 (직원)"
     ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
@@ -3327,23 +3706,41 @@
     "file": "StoryLog_BloodHunter.png",
     "name": "혈귀 사냥꾼",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "범상치 않은 해결사"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
   {
     "id": "1s58BT6watzTr0kil8VzXrI0mR7j3Vs3t",
     "file": "StoryLog_Bloodpocket.png",
-    "name": "혈액 주머니",
+    "name": "피주머니",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "혈액 주머니",
+      "살아남은 해결사"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
   {
     "id": "1yPnzy_SEie3e4Bo5GjJ6YgweE-3-ldeo",
     "file": "StoryLog_Camille_rose.png",
-    "name": "카미유 (rose)",
+    "name": "까미유 (rose)",
+    "excluded": false,
+    "aliases": [
+      "카미유",
+      "카미유 (rose)",
+      "까미유"
+    ],
+    "chapter": 7,
+    "location": "메인 스토리 · 제7장"
+  },
+  {
+    "id": "17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY",
+    "file": "StoryLog_Camille.png",
+    "name": "까미유",
     "excluded": false,
     "aliases": [
       "카미유"
@@ -3352,30 +3749,25 @@
     "location": "메인 스토리 · 제7장"
   },
   {
-    "id": "17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY",
-    "file": "StoryLog_Camille.png",
-    "name": "카미유",
-    "excluded": false,
-    "aliases": [],
-    "chapter": 7,
-    "location": "메인 스토리 · 제7장"
-  },
-  {
     "id": "1Hxz6hpWtTwDFMYUzq7IZq02iVeD_jiLz",
     "file": "StoryLog_Cesare.png",
-    "name": "체사레",
+    "name": "체사라",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "체사레"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
   {
     "id": "1jKxe7vGZVQoH_ZuUPfavlewtA1Et4waD",
     "file": "StoryLog_Dolcinea_P.png",
-    "name": "둘시네아 (P)",
+    "name": "돌시네아 (P)",
     "excluded": false,
     "aliases": [
-      "둘시네아"
+      "둘시네아",
+      "둘시네아 (P)",
+      "돌시네아"
     ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
@@ -3383,10 +3775,13 @@
   {
     "id": "1sV2ZporZMHY0Y307ZxrMTUnOf9fksZOC",
     "file": "StoryLog_Dolcinea_staff1.png",
-    "name": "둘시네아 (직원 1)",
+    "name": "양산을 든 혈귀 (1)",
     "excluded": false,
     "aliases": [
-      "둘시네아"
+      "둘시네아 (직원 1)",
+      "양산을 든 혈귀",
+      "양산을 쥔 혈귀",
+      "돌시네아 직원"
     ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
@@ -3394,10 +3789,13 @@
   {
     "id": "1RVj52WVgqn4URIikOsFj6ksga2Yaz8Fn",
     "file": "StoryLog_Dolcinea_staff2.png",
-    "name": "둘시네아 (직원 2)",
+    "name": "양산을 든 혈귀 (2)",
     "excluded": false,
     "aliases": [
-      "둘시네아"
+      "둘시네아 (직원 2)",
+      "양산을 든 혈귀",
+      "양산을 쥔 혈귀",
+      "돌시네아 직원"
     ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
@@ -3405,10 +3803,13 @@
   {
     "id": "17vG3tD4rhyfyH4n3uPMUMkS_IwtxfEcG",
     "file": "StoryLog_Dolcinea_staff3.png",
-    "name": "둘시네아 (직원 3)",
+    "name": "양산을 든 혈귀 (3)",
     "excluded": false,
     "aliases": [
-      "둘시네아"
+      "둘시네아 (직원 3)",
+      "양산을 든 혈귀",
+      "양산을 쥔 혈귀",
+      "돌시네아 직원"
     ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
@@ -3416,9 +3817,11 @@
   {
     "id": "1f9a2EH-EE3lKNMsaz4_R0wYitbiY8a1E",
     "file": "StoryLog_Dolcinea.png",
-    "name": "둘시네아",
+    "name": "돌시네아",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "둘시네아"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
@@ -3439,7 +3842,8 @@
     "name": "돈키호테 (망각)",
     "excluded": false,
     "aliases": [
-      "돈키호테"
+      "돈키호테",
+      "산초"
     ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
@@ -3469,9 +3873,12 @@
   {
     "id": "155d2b7DVhrtdazezwue1EKOvgbCDT8TK",
     "file": "StoryLog_Firefist.png",
-    "name": "불주먹",
+    "name": "감격에 찬 해결사",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "불주먹",
+      "불주먹 사무소 해결사"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
@@ -3489,7 +3896,9 @@
     "file": "StoryLog_Hugo.png",
     "name": "휴고",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "호들갑 떠는 해결사"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
@@ -3498,7 +3907,9 @@
     "file": "StoryLog_Knight_shadow.png",
     "name": "기사의 그림자",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "하얀 달의 기사"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
@@ -3525,10 +3936,12 @@
   {
     "id": "13FoNdX9W-FHTIbaArtQBfYNUB7EecZbF",
     "file": "StoryLog_Priest_staff.png",
-    "name": "신부 (직원)",
+    "name": "기도하는 혈귀",
     "excluded": false,
     "aliases": [
-      "신부"
+      "신부 (직원)",
+      "깜짝 놀란 혈귀",
+      "화난 혈귀"
     ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
@@ -3554,9 +3967,11 @@
   {
     "id": "1sirjReMaOvJ5LKcIcfVDcqLxpK6XdiTD",
     "file": "StoryLog_Rose_staff.png",
-    "name": "장미 사냥꾼 직원",
+    "name": "침식된 혈귀",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "장미 사냥꾼 직원"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
@@ -3621,9 +4036,11 @@
   {
     "id": "1HXptUdwa2tauql8lgaGe5U9DoeoXNqon",
     "file": "StoryLog_Xichun.png",
-    "name": "시춘",
+    "name": "가시춘",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "시춘"
+    ],
     "chapter": 7,
     "location": "메인 스토리 · 제7장"
   },
@@ -3657,34 +4074,55 @@
   {
     "id": "1BGm7uCXLIn9HkFn48N-741xISuIW9zgN",
     "file": "StoryLog_Blood_Pocket.png",
-    "name": "혈액 주머니",
+    "name": "피주머니 (2)",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "혈액 주머니",
+      "피주머니"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
   {
     "id": "1yys2GqQk_yXo-km5ZK0gZtDFHfrjGSyW",
     "file": "StoryLog_BoCha.png",
-    "name": "보채",
+    "name": "설보차",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "보채",
+      "보차"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
   {
     "id": "1-4BGhY_GjilICP3Eeesh7Y922BRcqMFX",
     "file": "StoryLog_Chungsan.png",
-    "name": "청산",
+    "name": "왕청산",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "청산"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
   {
     "id": "1H7Ez83aFhkT62R5Le69LQOPjGaeftZlO",
     "file": "StoryLog_Daiyu_Baby.png",
-    "name": "대옥 (어린 시절)",
+    "name": "임대옥 (어린 시절)",
+    "excluded": false,
+    "aliases": [
+      "대옥",
+      "대옥 (어린 시절)",
+      "임대옥"
+    ],
+    "chapter": 8,
+    "location": "메인 스토리 · 제8장"
+  },
+  {
+    "id": "11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG",
+    "file": "StoryLog_Daiyu.png",
+    "name": "임대옥",
     "excluded": false,
     "aliases": [
       "대옥"
@@ -3693,20 +4131,13 @@
     "location": "메인 스토리 · 제8장"
   },
   {
-    "id": "11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG",
-    "file": "StoryLog_Daiyu.png",
-    "name": "대옥",
-    "excluded": false,
-    "aliases": [],
-    "chapter": 8,
-    "location": "메인 스토리 · 제8장"
-  },
-  {
     "id": "1IvivT3yM1iLyYoqSsZqMwgeS4fDr0iIB",
     "file": "StoryLog_DrunkGuest.png",
-    "name": "취객",
+    "name": "취수야객",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "취객"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
@@ -3755,19 +4186,24 @@
   {
     "id": "18pfG8imlymPx5AUtTah-xGEDNdmgvKu0",
     "file": "StoryLog_Gong_Head.png",
-    "name": "공가 가주",
+    "name": "공우진",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "공가 가주",
+      "공씨 가주"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
   {
     "id": "1HXoE85Ch8MYLfkt2rvevJ5sLH9qRSf5C",
     "file": "StoryLog_Gong_Head2.png",
-    "name": "공가 가주 (2)",
+    "name": "공사혜",
     "excluded": false,
     "aliases": [
-      "공가 가주"
+      "공가 가주",
+      "공가 가주 (2)",
+      "공씨 가주"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3775,10 +4211,11 @@
   {
     "id": "1xClkANZisRxn_Wn46KZXNIK9CjL0ZFMX",
     "file": "StoryLog_Gong_People1.png",
-    "name": "공가 사람 (1)",
+    "name": "반발하는 주민",
     "excluded": false,
     "aliases": [
-      "공가 사람"
+      "공가 사람",
+      "공가 사람 (1)"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3786,10 +4223,11 @@
   {
     "id": "1gcsENx-Bz0AbiAdpOTjumNlt0h1Dd27E",
     "file": "StoryLog_Gong_People2.png",
-    "name": "공가 사람 (2)",
+    "name": "의아해하는 주민",
     "excluded": false,
     "aliases": [
-      "공가 사람"
+      "공가 사람",
+      "공가 사람 (2)"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3811,7 +4249,8 @@
     "name": "H사 원로 (1)",
     "excluded": false,
     "aliases": [
-      "H사 원로"
+      "H사 원로",
+      "어르신"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3822,7 +4261,8 @@
     "name": "H사 원로 (2)",
     "excluded": false,
     "aliases": [
-      "H사 원로"
+      "H사 원로",
+      "어르신"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3833,7 +4273,8 @@
     "name": "H사 원로 (3)",
     "excluded": false,
     "aliases": [
-      "H사 원로"
+      "H사 원로",
+      "어르신"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3844,7 +4285,8 @@
     "name": "H사 원로 (4)",
     "excluded": false,
     "aliases": [
-      "H사 원로"
+      "H사 원로",
+      "어르신"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3855,7 +4297,8 @@
     "name": "H사 원로 (5)",
     "excluded": false,
     "aliases": [
-      "H사 원로"
+      "H사 원로",
+      "어르신"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3866,7 +4309,8 @@
     "name": "H사 원로 (6)",
     "excluded": false,
     "aliases": [
-      "H사 원로"
+      "H사 원로",
+      "어르신"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3874,19 +4318,23 @@
   {
     "id": "1O4moijxnWVjLQJIJgWCcQGryhBud47g9",
     "file": "StoryLog_H_People.png",
-    "name": "H사 주민",
+    "name": "불안해하는 사람",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "H사 주민"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
   {
     "id": "1VASnu0Kq3cg648W-GHpyw0hkipwAmwT2",
     "file": "StoryLog_H_Prisoner_Past.png",
-    "name": "H사 죄수 (과거)",
+    "name": "홍원의 죄수 (과거)",
     "excluded": false,
     "aliases": [
-      "H사 죄수"
+      "H사 죄수",
+      "H사 죄수 (과거)",
+      "홍원의 죄수"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3894,9 +4342,11 @@
   {
     "id": "14K1odyvEeSRBZsZVyFRJtpC2VlkIxqGo",
     "file": "StoryLog_H_Prisoner.png",
-    "name": "H사 죄수",
+    "name": "홍원의 죄수",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "H사 죄수"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
@@ -3921,10 +4371,12 @@
   {
     "id": "1o0o2cI2hICc2gHaKe_adDS1SaLguavAp",
     "file": "StoryLog_Honglu_baby.png",
-    "name": "홍루 (어린 시절)",
+    "name": "가보옥 (어린 시절)",
     "excluded": false,
     "aliases": [
-      "홍루"
+      "홍루",
+      "홍루 (어린 시절)",
+      "가보옥"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3932,10 +4384,11 @@
   {
     "id": "1YzOBKQHcEg79HOX8V_D1TxZoDfWIZyHd",
     "file": "StoryLog_Honglu_Father.png",
-    "name": "홍루 (아버지)",
+    "name": "가정",
     "excluded": false,
     "aliases": [
-      "홍루"
+      "홍루 (아버지)",
+      "홍루의 아버지"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3943,10 +4396,11 @@
   {
     "id": "1AyxrNJZiWXuHpQ3Wtb7rKnmoEWmaM8xt",
     "file": "StoryLog_Honglu_mother.png",
-    "name": "홍루 (어머니)",
+    "name": "왕부인",
     "excluded": false,
     "aliases": [
-      "홍루"
+      "홍루 (어머니)",
+      "홍루의 어머니"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3954,10 +4408,12 @@
   {
     "id": "1docTpcMH_CvhBqcdKBNF_KWwTYkoho-J",
     "file": "StoryLog_Honglu_Past.png",
-    "name": "홍루 (과거)",
+    "name": "가보옥 (과거)",
     "excluded": false,
     "aliases": [
-      "홍루"
+      "홍루",
+      "홍루 (과거)",
+      "가보옥"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -3965,9 +4421,11 @@
   {
     "id": "1xC_JlIM88v9NBLkNIPKHPc6kxNGkal3a",
     "file": "StoryLog_HwaJung.png",
-    "name": "화정",
+    "name": "사화정",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "화정"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
@@ -3983,9 +4441,11 @@
   {
     "id": "1vnelVZhORlD-zOImFNITd87YuDbif0JW",
     "file": "StoryLog_LeiHeng.png",
-    "name": "레이헝",
+    "name": "뇌횡",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "레이헝"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
@@ -4032,10 +4492,13 @@
   {
     "id": "1dv3DuCutEI-xLBK3xso49moExRdtkcUa",
     "file": "StoryLog_Qiu_Past.png",
-    "name": "치우 (추정) (과거)",
+    "name": "가치우 (과거)",
     "excluded": false,
     "aliases": [
-      "치우"
+      "치우",
+      "치우 (추정) (과거)",
+      "가치우",
+      "공치우"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4043,10 +4506,15 @@
   {
     "id": "1s8g3u5QPCBA2-uLnc0t2dLX7r4h1eFsV",
     "file": "StoryLog_Sa_Solider1.png",
-    "name": "사가 병사 (1)",
+    "name": "사씨 가문 세력원 (1)",
     "excluded": false,
     "aliases": [
-      "사가 병사"
+      "사가 병사",
+      "사가 병사 (1)",
+      "사씨 가문 세력원",
+      "세력원",
+      "관대한 세력원",
+      "냉철한 세력원"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4054,10 +4522,14 @@
   {
     "id": "1l4x0SuAb9xWK_u18t8TU8zEoSNVbzVYr",
     "file": "StoryLog_Sa_Solider2.png",
-    "name": "사가 병사 (2)",
+    "name": "사씨 가문 세력원 (2)",
     "excluded": false,
     "aliases": [
-      "사가 병사"
+      "사가 병사",
+      "사가 병사 (2)",
+      "사씨 가문 세력원",
+      "세력원",
+      "불안한 세력원"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4065,10 +4537,12 @@
   {
     "id": "1-Zb6eoC-YcliajJx95Y2rAtzF8bOQqNx",
     "file": "StoryLog_Saewha_Live.png",
-    "name": "사애화 (생존)",
+    "name": "사이화 (생존)",
     "excluded": false,
     "aliases": [
-      "사애화"
+      "사애화",
+      "사애화 (생존)",
+      "사이화"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4076,19 +4550,23 @@
   {
     "id": "11SKp2t58oM1vZakxmzvPuH6JeDtpaG3P",
     "file": "StoryLog_Sajung.png",
-    "name": "사정",
+    "name": "사사정",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "사정"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
   {
     "id": "1rmP9YNI9heoYKHeyt0IU5mJAcuhedLNt",
     "file": "StoryLog_Servant1.png",
-    "name": "하인 (1)",
+    "name": "과묵한 하인",
     "excluded": false,
     "aliases": [
-      "하인"
+      "하인",
+      "하인 (1)",
+      "괴로워하는 하인"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4096,10 +4574,11 @@
   {
     "id": "1ptZ3dVEO-4gjp3lYv4_4Uof2saEmyIFT",
     "file": "StoryLog_Servant2.png",
-    "name": "하인 (2)",
+    "name": "반듯한 하인",
     "excluded": false,
     "aliases": [
-      "하인"
+      "하인",
+      "하인 (2)"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4107,10 +4586,12 @@
   {
     "id": "1fJP_mVYvU4EVq6YkxIWenV0loYi2ihgK",
     "file": "StoryLog_Servant3.png",
-    "name": "하인 (3)",
+    "name": "화내는 하인",
     "excluded": false,
     "aliases": [
-      "하인"
+      "하인",
+      "하인 (3)",
+      "바빠보이는 시종"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4118,10 +4599,12 @@
   {
     "id": "1L37HNYmofpvqbpSwZkBRBkBul9ftn_a2",
     "file": "StoryLog_Servant4.png",
-    "name": "하인 (4)",
+    "name": "무심한 하인",
     "excluded": false,
     "aliases": [
-      "하인"
+      "하인",
+      "하인 (4)",
+      "가모의 시종"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4129,10 +4612,11 @@
   {
     "id": "1ee_1sV4VV92CPffVd24t3WKjzEc9qE3C",
     "file": "StoryLog_Sul_Solider_Named.png",
-    "name": "설가 병사 (이름 있는 인물)",
+    "name": "설씨 가문 사병 수장",
     "excluded": false,
     "aliases": [
-      "설가 병사"
+      "설가 병사",
+      "설가 병사 (이름 있는 인물)"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4140,9 +4624,11 @@
   {
     "id": "1nZhNpDuS0r3ETVgY6bwMD3zc8PQOFLQB",
     "file": "StoryLog_Sul_Solider.png",
-    "name": "설가 병사",
+    "name": "설씨 가문 사병",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "설가 병사"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
@@ -4178,10 +4664,12 @@
   {
     "id": "1-cjWvYjK24yRqe7gy-6ALo3DH0CfgNhT",
     "file": "StoryLog_TumbSoldato_1.png",
-    "name": "엄지 솔다토 (1)",
+    "name": "엄지 조직원 (1)",
     "excluded": false,
     "aliases": [
-      "엄지 솔다토"
+      "엄지 솔다토",
+      "엄지 솔다토 (1)",
+      "엄지 조직원"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4189,10 +4677,12 @@
   {
     "id": "1a9l460qjijKTYOtN-BXuHMe_GGcpzx6h",
     "file": "StoryLog_TumbSoldato_2.png",
-    "name": "엄지 솔다토 (2)",
+    "name": "엄지 조직원 (2)",
     "excluded": false,
     "aliases": [
-      "엄지 솔다토"
+      "엄지 솔다토",
+      "엄지 솔다토 (2)",
+      "엄지 조직원"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4200,9 +4690,11 @@
   {
     "id": "1_i50n1TWrK7FA-z_lv0wm4SywmJVOvvJ",
     "file": "StoryLog_WangDaeIn.png",
-    "name": "왕대인",
+    "name": "왕대위",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "왕대인"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
@@ -4218,19 +4710,23 @@
   {
     "id": "1dyqrMX0RWVHFuUlwu2iu97V32er4VYDs",
     "file": "StoryLog_Weirdo.png",
-    "name": "괴인",
+    "name": "괴한",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "괴인"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
   {
     "id": "17CiB2H6LbdSC0n0UNFumAf3HX_sYjk5n",
     "file": "StoryLog_Xichun_Baby.png",
-    "name": "시춘 (어린 시절)",
+    "name": "가시춘 (어린 시절)",
     "excluded": false,
     "aliases": [
-      "시춘"
+      "시춘",
+      "시춘 (어린 시절)",
+      "가시춘"
     ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
@@ -4247,9 +4743,11 @@
   {
     "id": "1CEuYPTFPAHQaMCxjQILK8PT2_iRXVLxW",
     "file": "StoryLog_Zau.png",
-    "name": "자우",
+    "name": "왕자우",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "자우"
+    ],
     "chapter": 8,
     "location": "메인 스토리 · 제8장"
   },
@@ -4345,11 +4843,11 @@
   {
     "id": "1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J",
     "file": "4F_FourLeg.png",
-    "name": "네 다리 (4F)",
+    "name": "포레그",
     "excluded": false,
     "aliases": [
       "네 다리",
-      "포레그"
+      "네 다리 (4F)"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4368,10 +4866,11 @@
   {
     "id": "1QfNbSJPtaPz_J2hjLTHKHgnRSnKK97vz",
     "file": "4F_Happy.png",
-    "name": "해피 (4F)",
+    "name": "행복한 옷장",
     "excluded": false,
     "aliases": [
-      "해피"
+      "해피",
+      "해피 (4F)"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4676,10 +5175,12 @@
   {
     "id": "1jCZ1BAQjvbBBY3q96_EdhC9iH66OLkEw",
     "file": "StoryLog_3F_Rouge_Dome_Before.png",
-    "name": "루주 돔 (3F, 이전)",
+    "name": "리나모비블 (변신 전)",
     "excluded": false,
     "aliases": [
-      "루주 돔"
+      "루주 돔",
+      "루주 돔 (3F, 이전)",
+      "리나모비블"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4687,10 +5188,11 @@
   {
     "id": "11bdVWVuFcA1Aoz4Yp596h0yBA3Q5I4ww",
     "file": "StoryLog_3F_Scissor.png",
-    "name": "가위 (3F)",
+    "name": "아네트",
     "excluded": false,
     "aliases": [
-      "가위"
+      "가위",
+      "가위 (3F)"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4709,10 +5211,12 @@
   {
     "id": "1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU",
     "file": "StoryLog_B2F_Echeveau.png",
-    "name": "에슈보 (B2F)",
+    "name": "지하 2층 플로어 매니저",
     "excluded": false,
     "aliases": [
-      "에슈보"
+      "에슈보",
+      "에슈보 (B2F)",
+      "B2F 플로어 매니저"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4753,11 +5257,11 @@
   {
     "id": "1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK",
     "file": "StoryLog_Buffet_Child.png",
-    "name": "뷔페 (어린 시절)",
+    "name": "뿌이",
     "excluded": false,
     "aliases": [
       "뷔페",
-      "뿌이"
+      "뷔페 (어린 시절)"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4768,7 +5272,9 @@
     "name": "크로머의 자매 (가림 없음)",
     "excluded": false,
     "aliases": [
-      "크로머의 자매"
+      "크로머의 자매",
+      "크로머",
+      "하인리히 크로머"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4778,17 +5284,21 @@
     "file": "StoryLog_Cromer_Sister.png",
     "name": "크로머의 자매",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "크로머",
+      "하인리히 크로머"
+    ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
   },
   {
     "id": "1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA",
     "file": "StoryLog_Jeanne_Out.png",
-    "name": "잔느 (외부)",
+    "name": "잔느 (과거)",
     "excluded": false,
     "aliases": [
-      "잔느"
+      "잔느",
+      "잔느 (외부)"
     ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
@@ -4814,9 +5324,12 @@
   {
     "id": "1xqY_5CI1gDrSgtAmAEvDNm7_DFVz-aNd",
     "file": "StoryLog_Ncorp_Pros.png",
-    "name": "N사 인물",
+    "name": "검사",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "N사 인물",
+      "N사 검사"
+    ],
     "chapter": 10,
     "location": "메인 스토리 · 제10장"
   },
@@ -4870,7 +5383,9 @@
     "file": "StoryLog_Vergilius.png",
     "name": "베르길리우스",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "눈이 붉은 자"
+    ],
     "chapter": 0,
     "location": "LCB 수감자 일행"
   },
@@ -4910,7 +5425,9 @@
     "file": "StoryLog_DonQuixote.png",
     "name": "돈키호테",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "산초"
+    ],
     "chapter": 0,
     "location": "LCB 수감자 일행"
   },
@@ -4946,7 +5463,9 @@
     "file": "StoryLog_HongLu.png",
     "name": "홍루",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "가보옥"
+    ],
     "chapter": 0,
     "location": "LCB 수감자 일행"
   },
@@ -4991,7 +5510,9 @@
     "file": "StoryLog_Ryoshu.png",
     "name": "료슈",
     "excluded": false,
-    "aliases": [],
+    "aliases": [
+      "요시히데"
+    ],
     "chapter": 0,
     "location": "LCB 수감자 일행"
   },

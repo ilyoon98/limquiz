@@ -64,7 +64,9 @@
     {
       "id": "character-1dttRtZvBdrmyvC8dyNRa8HXhU3kmemFU",
       "name": "돈키호테",
-      "aliases": [],
+      "aliases": [
+        "산초"
+      ],
       "chapter": 0,
       "location": "LCB 수감자 일행",
       "image": "images/visual-quiz/character-1dttRtZvBdrmyvC8dyNRa8HXhU3kmemFU.webp",
@@ -84,7 +86,9 @@
     {
       "id": "character-1YF2GDJfHdTsWeVXWi52MEhlj9PlAbzYK",
       "name": "료슈",
-      "aliases": [],
+      "aliases": [
+        "요시히데"
+      ],
       "chapter": 0,
       "location": "LCB 수감자 일행",
       "image": "images/visual-quiz/character-1YF2GDJfHdTsWeVXWi52MEhlj9PlAbzYK.webp",
@@ -104,7 +108,9 @@
     {
       "id": "character-1S_rx2LhL3MJO7RnVlqmUruFgBulK3OV3",
       "name": "베르길리우스",
-      "aliases": [],
+      "aliases": [
+        "눈이 붉은 자"
+      ],
       "chapter": 0,
       "location": "LCB 수감자 일행",
       "image": "images/visual-quiz/character-1S_rx2LhL3MJO7RnVlqmUruFgBulK3OV3.webp",
@@ -204,7 +210,9 @@
     {
       "id": "character-1N-wEeiBKLhpJoWdMJR5zWH4W3ociaMrv",
       "name": "홍루",
-      "aliases": [],
+      "aliases": [
+        "가보옥"
+      ],
       "chapter": 0,
       "location": "LCB 수감자 일행",
       "image": "images/visual-quiz/character-1N-wEeiBKLhpJoWdMJR5zWH4W3ociaMrv.webp",
@@ -252,19 +260,12 @@
       "sourceImage": "https://drive.google.com/file/d/1KkMaR-FwdmjCxv2bRBwLl__gp4BcUUbg/view?usp=drivesdk"
     },
     {
-      "id": "character-1C5gwza9rQIRfuo44VK2-DybO2SP9sCA4",
-      "name": "로보토미 직원",
-      "aliases": [],
-      "chapter": 1,
-      "location": "메인 스토리 · 제1장",
-      "image": "images/visual-quiz/character-1C5gwza9rQIRfuo44VK2-DybO2SP9sCA4.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1C5gwza9rQIRfuo44VK2-DybO2SP9sCA4/view?usp=drivesdk"
-    },
-    {
       "id": "character-1Ncmpn0iVAoj2HL_X2p18VoskFz6G71kn",
-      "name": "벌레 인간",
-      "aliases": [],
+      "name": "노쇠한 옛 G사 부장",
+      "aliases": [
+        "벌레 인간",
+        "G사 부장"
+      ],
       "chapter": 1,
       "location": "메인 스토리 · 제1장",
       "image": "images/visual-quiz/character-1Ncmpn0iVAoj2HL_X2p18VoskFz6G71kn.webp",
@@ -272,28 +273,14 @@
       "sourceImage": "https://drive.google.com/file/d/1Ncmpn0iVAoj2HL_X2p18VoskFz6G71kn/view?usp=drivesdk"
     },
     {
-      "id": "character-1YBbuShxbSTUpm9RJ08xypT7h7tUOgLX0",
-      "name": "벌레 인간 (2)",
-      "aliases": [
-        "벌레 인간"
-      ],
+      "id": "character-1C5gwza9rQIRfuo44VK2-DybO2SP9sCA4",
+      "name": "석상 머리",
+      "aliases": [],
       "chapter": 1,
       "location": "메인 스토리 · 제1장",
-      "image": "images/visual-quiz/character-1YBbuShxbSTUpm9RJ08xypT7h7tUOgLX0.webp",
+      "image": "images/visual-quiz/character-1C5gwza9rQIRfuo44VK2-DybO2SP9sCA4.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1YBbuShxbSTUpm9RJ08xypT7h7tUOgLX0/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1EG-bso1TipMfXkitYqTwQoIVO-ku17qu",
-      "name": "벌레 인간 (3)",
-      "aliases": [
-        "벌레 인간"
-      ],
-      "chapter": 1,
-      "location": "메인 스토리 · 제1장",
-      "image": "images/visual-quiz/character-1EG-bso1TipMfXkitYqTwQoIVO-ku17qu.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1EG-bso1TipMfXkitYqTwQoIVO-ku17qu/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1C5gwza9rQIRfuo44VK2-DybO2SP9sCA4/view?usp=drivesdk"
     },
     {
       "id": "character-1u3eQlnwBAaSXrXY1vvsnqb4Jut-qoydO",
@@ -316,6 +303,20 @@
       "sourceImage": "https://drive.google.com/file/d/1JNJTX8eSbO0xh_-GcA3maLC-olOJEpU3/view?usp=drivesdk"
     },
     {
+      "id": "character-1EG-bso1TipMfXkitYqTwQoIVO-ku17qu",
+      "name": "의아한 패잔병",
+      "aliases": [
+        "벌레 인간",
+        "벌레 인간 (3)",
+        "패잔병"
+      ],
+      "chapter": 1,
+      "location": "메인 스토리 · 제1장",
+      "image": "images/visual-quiz/character-1EG-bso1TipMfXkitYqTwQoIVO-ku17qu.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1EG-bso1TipMfXkitYqTwQoIVO-ku17qu/view?usp=drivesdk"
+    },
+    {
       "id": "character-1G2BgNXMz_P8B5wTDR2d72VBAM_-m49Eq",
       "name": "헤르만",
       "aliases": [],
@@ -336,20 +337,26 @@
       "sourceImage": "https://drive.google.com/file/d/1HS3IKlBamBBp2D_D57-bCA4MVYdbZxC9/view?usp=drivesdk"
     },
     {
-      "id": "character-1uqW0jA4PLvUJk0ZTPU4sEv6D39HDkmOH",
-      "name": "경호원",
-      "aliases": [],
-      "chapter": 2,
-      "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-1uqW0jA4PLvUJk0ZTPU4sEv6D39HDkmOH.webp",
+      "id": "character-1YBbuShxbSTUpm9RJ08xypT7h7tUOgLX0",
+      "name": "화난 패잔병",
+      "aliases": [
+        "벌레 인간",
+        "벌레 인간 (2)",
+        "패잔병"
+      ],
+      "chapter": 1,
+      "location": "메인 스토리 · 제1장",
+      "image": "images/visual-quiz/character-1YBbuShxbSTUpm9RJ08xypT7h7tUOgLX0.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1uqW0jA4PLvUJk0ZTPU4sEv6D39HDkmOH/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1YBbuShxbSTUpm9RJ08xypT7h7tUOgLX0/view?usp=drivesdk"
     },
     {
       "id": "character-1k5EdJ47dMjSGHqJpwsMlrC4z8_A-fPBm",
-      "name": "경호원 (2)",
+      "name": "각 잡힌 카지노 경호원",
       "aliases": [
-        "경호원"
+        "경호원",
+        "경호원 (2)",
+        "카지노 경호원"
       ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
@@ -358,9 +365,24 @@
       "sourceImage": "https://drive.google.com/file/d/1k5EdJ47dMjSGHqJpwsMlrC4z8_A-fPBm/view?usp=drivesdk"
     },
     {
+      "id": "character-1suvpAzu6HdEukYFMej0Esc3-0triNWdc",
+      "name": "경쾌한 마리아치 조직원",
+      "aliases": [
+        "마리아치 조직원",
+        "마리아치 조직원 (2)"
+      ],
+      "chapter": 2,
+      "location": "메인 스토리 · 제2장",
+      "image": "images/visual-quiz/character-1suvpAzu6HdEukYFMej0Esc3-0triNWdc.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1suvpAzu6HdEukYFMej0Esc3-0triNWdc/view?usp=drivesdk"
+    },
+    {
       "id": "character-13C5HPRVXfLhVwnomr7sZnN4P3th7Y51L",
-      "name": "괴력의 남자",
-      "aliases": [],
+      "name": "너 맞아 볼래? 매우?",
+      "aliases": [
+        "괴력의 남자"
+      ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
       "image": "images/visual-quiz/character-13C5HPRVXfLhVwnomr7sZnN4P3th7Y51L.webp",
@@ -368,9 +390,24 @@
       "sourceImage": "https://drive.google.com/file/d/13C5HPRVXfLhVwnomr7sZnN4P3th7Y51L/view?usp=drivesdk"
     },
     {
+      "id": "character-1yaHMBnNZVnPOCPPdTYKllc2cJJ08mV1A",
+      "name": "몸 푸는 철공회 조직원",
+      "aliases": [
+        "철공회 조직원",
+        "철공회 조직원 (2)"
+      ],
+      "chapter": 2,
+      "location": "메인 스토리 · 제2장",
+      "image": "images/visual-quiz/character-1yaHMBnNZVnPOCPPdTYKllc2cJJ08mV1A.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1yaHMBnNZVnPOCPPdTYKllc2cJJ08mV1A/view?usp=drivesdk"
+    },
+    {
       "id": "character-1VzOlYFFSnR0kYFNigtuIl505R35m9xMf",
-      "name": "노예",
-      "aliases": [],
+      "name": "볼모가 된 빚쟁이",
+      "aliases": [
+        "노예"
+      ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
       "image": "images/visual-quiz/character-1VzOlYFFSnR0kYFNigtuIl505R35m9xMf.webp",
@@ -378,38 +415,17 @@
       "sourceImage": "https://drive.google.com/file/d/1VzOlYFFSnR0kYFNigtuIl505R35m9xMf/view?usp=drivesdk"
     },
     {
-      "id": "character-110sVPuQO5ixhKwSBiz7N3WnPxf8XbKjc",
-      "name": "마리아치 두목",
-      "aliases": [],
-      "chapter": 2,
-      "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-110sVPuQO5ixhKwSBiz7N3WnPxf8XbKjc.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/110sVPuQO5ixhKwSBiz7N3WnPxf8XbKjc/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1kLO3jJDwNg1eKCipVYl4byGMPdkKfVdV",
-      "name": "마리아치 조직원 (1)",
+      "id": "character-19FqILHS6kU75xMiPU65PGuogPf8enjCW",
+      "name": "세보이고 싶었던 콩콩이파 조직원",
       "aliases": [
-        "마리아치 조직원"
+        "콩콩이파 조직원",
+        "콩콩이파 조직원 (1)"
       ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-1kLO3jJDwNg1eKCipVYl4byGMPdkKfVdV.webp",
+      "image": "images/visual-quiz/character-19FqILHS6kU75xMiPU65PGuogPf8enjCW.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1kLO3jJDwNg1eKCipVYl4byGMPdkKfVdV/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1suvpAzu6HdEukYFMej0Esc3-0triNWdc",
-      "name": "마리아치 조직원 (2)",
-      "aliases": [
-        "마리아치 조직원"
-      ],
-      "chapter": 2,
-      "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-1suvpAzu6HdEukYFMej0Esc3-0triNWdc.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1suvpAzu6HdEukYFMej0Esc3-0triNWdc/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/19FqILHS6kU75xMiPU65PGuogPf8enjCW/view?usp=drivesdk"
     },
     {
       "id": "character-1t3Z6KmYjfESabUFKwlbl__aVx08pwi9C",
@@ -432,6 +448,19 @@
       "sourceImage": "https://drive.google.com/file/d/138QEn5im9F9bnJN5twGKuexGwnuIkH8X/view?usp=drivesdk"
     },
     {
+      "id": "character-110sVPuQO5ixhKwSBiz7N3WnPxf8XbKjc",
+      "name": "아이드",
+      "aliases": [
+        "마리아치 두목",
+        "마리아치 보스"
+      ],
+      "chapter": 2,
+      "location": "메인 스토리 · 제2장",
+      "image": "images/visual-quiz/character-110sVPuQO5ixhKwSBiz7N3WnPxf8XbKjc.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/110sVPuQO5ixhKwSBiz7N3WnPxf8XbKjc/view?usp=drivesdk"
+    },
+    {
       "id": "character-1U6bgWAxNsLZAOunOSZGhruoc8Lrs_Dke",
       "name": "에피",
       "aliases": [],
@@ -440,6 +469,19 @@
       "image": "images/visual-quiz/character-1U6bgWAxNsLZAOunOSZGhruoc8Lrs_Dke.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1U6bgWAxNsLZAOunOSZGhruoc8Lrs_Dke/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1u0oSdpe2L-f1Wkvek2eFUy87XVSplxkE",
+      "name": "위협적인 철공회 조직원",
+      "aliases": [
+        "철공회 조직원",
+        "철공회 조직원 (1)"
+      ],
+      "chapter": 2,
+      "location": "메인 스토리 · 제2장",
+      "image": "images/visual-quiz/character-1u0oSdpe2L-f1Wkvek2eFUy87XVSplxkE.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1u0oSdpe2L-f1Wkvek2eFUy87XVSplxkE/view?usp=drivesdk"
     },
     {
       "id": "character-1sHyY-LeWri9c0vrW9tKN0V3XQG6pg6rR",
@@ -453,8 +495,10 @@
     },
     {
       "id": "character-11GKt_2U-c3q26XCQRQt4zA1fbE-uPO1H",
-      "name": "철공회 두목",
-      "aliases": [],
+      "name": "철공회 보스",
+      "aliases": [
+        "철공회 두목"
+      ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
       "image": "images/visual-quiz/character-11GKt_2U-c3q26XCQRQt4zA1fbE-uPO1H.webp",
@@ -462,56 +506,37 @@
       "sourceImage": "https://drive.google.com/file/d/11GKt_2U-c3q26XCQRQt4zA1fbE-uPO1H/view?usp=drivesdk"
     },
     {
-      "id": "character-1u0oSdpe2L-f1Wkvek2eFUy87XVSplxkE",
-      "name": "철공회 조직원 (1)",
+      "id": "character-1JBbCuj5OVJQ0O6k5UtsV7yH0T39Bz07S",
+      "name": "촌스러운 말투의 콩콩이파 조직원",
       "aliases": [
-        "철공회 조직원"
+        "콩콩이파 조직원",
+        "콩콩이파 조직원 (3)"
       ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-1u0oSdpe2L-f1Wkvek2eFUy87XVSplxkE.webp",
+      "image": "images/visual-quiz/character-1JBbCuj5OVJQ0O6k5UtsV7yH0T39Bz07S.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1u0oSdpe2L-f1Wkvek2eFUy87XVSplxkE/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1JBbCuj5OVJQ0O6k5UtsV7yH0T39Bz07S/view?usp=drivesdk"
     },
     {
-      "id": "character-1yaHMBnNZVnPOCPPdTYKllc2cJJ08mV1A",
-      "name": "철공회 조직원 (2)",
+      "id": "character-1uqW0jA4PLvUJk0ZTPU4sEv6D39HDkmOH",
+      "name": "카지노 경호원 대장",
       "aliases": [
-        "철공회 조직원"
+        "경호원",
+        "카지노 경호원"
       ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-1yaHMBnNZVnPOCPPdTYKllc2cJJ08mV1A.webp",
+      "image": "images/visual-quiz/character-1uqW0jA4PLvUJk0ZTPU4sEv6D39HDkmOH.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1yaHMBnNZVnPOCPPdTYKllc2cJJ08mV1A/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1JhJosdVcjX9_odIO2q6l0dgJJoD0M_Ab",
-      "name": "콩콩이파 두목",
-      "aliases": [],
-      "chapter": 2,
-      "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-1JhJosdVcjX9_odIO2q6l0dgJJoD0M_Ab.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1JhJosdVcjX9_odIO2q6l0dgJJoD0M_Ab/view?usp=drivesdk"
-    },
-    {
-      "id": "character-19FqILHS6kU75xMiPU65PGuogPf8enjCW",
-      "name": "콩콩이파 조직원 (1)",
-      "aliases": [
-        "콩콩이파 조직원"
-      ],
-      "chapter": 2,
-      "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-19FqILHS6kU75xMiPU65PGuogPf8enjCW.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/19FqILHS6kU75xMiPU65PGuogPf8enjCW/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1uqW0jA4PLvUJk0ZTPU4sEv6D39HDkmOH/view?usp=drivesdk"
     },
     {
       "id": "character-1T_e5TuLgq-Gx5WJxo5bVMWKrakZ-Jeyw",
-      "name": "콩콩이파 조직원 (2)",
+      "name": "콩을 싫어하는 콩콩이파 조직원",
       "aliases": [
-        "콩콩이파 조직원"
+        "콩콩이파 조직원",
+        "콩콩이파 조직원 (2)"
       ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
@@ -520,16 +545,29 @@
       "sourceImage": "https://drive.google.com/file/d/1T_e5TuLgq-Gx5WJxo5bVMWKrakZ-Jeyw/view?usp=drivesdk"
     },
     {
-      "id": "character-1JBbCuj5OVJQ0O6k5UtsV7yH0T39Bz07S",
-      "name": "콩콩이파 조직원 (3)",
+      "id": "character-1JhJosdVcjX9_odIO2q6l0dgJJoD0M_Ab",
+      "name": "콩콩이파 보스",
       "aliases": [
-        "콩콩이파 조직원"
+        "콩콩이파 두목"
       ],
       "chapter": 2,
       "location": "메인 스토리 · 제2장",
-      "image": "images/visual-quiz/character-1JBbCuj5OVJQ0O6k5UtsV7yH0T39Bz07S.webp",
+      "image": "images/visual-quiz/character-1JhJosdVcjX9_odIO2q6l0dgJJoD0M_Ab.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1JBbCuj5OVJQ0O6k5UtsV7yH0T39Bz07S/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1JhJosdVcjX9_odIO2q6l0dgJJoD0M_Ab/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1kLO3jJDwNg1eKCipVYl4byGMPdkKfVdV",
+      "name": "흥겨운 마리아치 조직원",
+      "aliases": [
+        "마리아치 조직원",
+        "마리아치 조직원 (1)"
+      ],
+      "chapter": 2,
+      "location": "메인 스토리 · 제2장",
+      "image": "images/visual-quiz/character-1kLO3jJDwNg1eKCipVYl4byGMPdkKfVdV.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1kLO3jJDwNg1eKCipVYl4byGMPdkKfVdV/view?usp=drivesdk"
     },
     {
       "id": "character-1EwJOvkmKfRySVA2DDJgey77K9Fw1UiBv",
@@ -610,6 +648,18 @@
       "sourceImage": "https://drive.google.com/file/d/18XsPlQEawh0av2i0e7pXR3DRuAU32sX-/view?usp=drivesdk"
     },
     {
+      "id": "character-1acaFODv0EF-Roxy5ZpLm0TAxX6dRR3xf",
+      "name": "침식된 이단심문관",
+      "aliases": [
+        "환상체 직원"
+      ],
+      "chapter": 3,
+      "location": "메인 스토리 · 제3장",
+      "image": "images/visual-quiz/character-1acaFODv0EF-Roxy5ZpLm0TAxX6dRR3xf.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1acaFODv0EF-Roxy5ZpLm0TAxX6dRR3xf/view?usp=drivesdk"
+    },
+    {
       "id": "character-1brs741lzz_E_h9NFn-DbK1HZ21Pb8T5B",
       "name": "크로머",
       "aliases": [],
@@ -644,19 +694,13 @@
       "sourceImage": "https://drive.google.com/file/d/1V-D4ra9Suzx6gQhVCyom1O49ORSLhZgp/view?usp=drivesdk"
     },
     {
-      "id": "character-1acaFODv0EF-Roxy5ZpLm0TAxX6dRR3xf",
-      "name": "환상체 직원",
-      "aliases": [],
-      "chapter": 3,
-      "location": "메인 스토리 · 제3장",
-      "image": "images/visual-quiz/character-1acaFODv0EF-Roxy5ZpLm0TAxX6dRR3xf.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1acaFODv0EF-Roxy5ZpLm0TAxX6dRR3xf/view?usp=drivesdk"
-    },
-    {
       "id": "character-1uq7tiGzypC9rwRFnJ_o8g4PLUv-HDPJ8",
       "name": "K사 직원",
-      "aliases": [],
+      "aliases": [
+        "검문소 직원",
+        "K사 검문소 직원",
+        "2등급 적출직 직원"
+      ],
       "chapter": 3,
       "location": "메인 스토리 · 제3장",
       "image": "images/visual-quiz/character-1uq7tiGzypC9rwRFnJ_o8g4PLUv-HDPJ8.webp",
@@ -665,9 +709,14 @@
     },
     {
       "id": "character-1vBYAOxAE8pdVAUnabmnAUDHFrl_AzkXS",
-      "name": "N사 직원 (1)",
+      "name": "N사 이단 심문관 (1)",
       "aliases": [
-        "N사 직원"
+        "N사 직원",
+        "N사 직원 (1)",
+        "N사 이단 심문관",
+        "이단 심문관",
+        "고문하는 N사 이단 심문관",
+        "이단심문관 1"
       ],
       "chapter": 3,
       "location": "메인 스토리 · 제3장",
@@ -677,9 +726,14 @@
     },
     {
       "id": "character-1tmbqdxh0hWjgnYvb4i5ZtlbSgqyFtzc_",
-      "name": "N사 직원 (2)",
+      "name": "N사 이단 심문관 (2)",
       "aliases": [
-        "N사 직원"
+        "N사 직원",
+        "N사 직원 (2)",
+        "N사 이단 심문관",
+        "이단 심문관",
+        "심문에 능한 N사 이단 심문관",
+        "이단심문관 2"
       ],
       "chapter": 3,
       "location": "메인 스토리 · 제3장",
@@ -689,9 +743,12 @@
     },
     {
       "id": "character-1e_Eq7V2JJgXUbxMa5XZz2LqcPKcx8qjj",
-      "name": "N사 직원 (3)",
+      "name": "N사 이단 심문관 (3)",
       "aliases": [
-        "N사 직원"
+        "N사 직원",
+        "N사 직원 (3)",
+        "N사 이단 심문관",
+        "이단 심문관"
       ],
       "chapter": 3,
       "location": "메인 스토리 · 제3장",
@@ -701,9 +758,11 @@
     },
     {
       "id": "character-1ZkiCJstY785kqCylGPvSErWEIw9vWV8h",
-      "name": "기술해방연합 조직원 (1)",
+      "name": "기술해방연합원",
       "aliases": [
-        "기술해방연합 조직원"
+        "기술해방연합 조직원",
+        "기술해방연합 조직원 (1)",
+        "연합원"
       ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
@@ -713,9 +772,12 @@
     },
     {
       "id": "character-1RH1u08W0w3ioImaL8sMNHy3cXxOPKCuY",
-      "name": "기술해방연합 조직원 (E.G.O)",
+      "name": "기술해방연합원 (E.G.O)",
       "aliases": [
-        "기술해방연합 조직원"
+        "기술해방연합 조직원",
+        "기술해방연합 조직원 (E.G.O)",
+        "기술해방연합원",
+        "연합원"
       ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
@@ -724,16 +786,17 @@
       "sourceImage": "https://drive.google.com/file/d/1RH1u08W0w3ioImaL8sMNHy3cXxOPKCuY/view?usp=drivesdk"
     },
     {
-      "id": "character-1CcMYfZw9E0z5_EHKxCGdBZ6i9pdlLP1j",
-      "name": "기술해방연합 조직원 (Tear)",
+      "id": "character-15BdFpinfwrcTZgHcjDryYHKxV-9y96JF",
+      "name": "녹아버린 기계",
       "aliases": [
-        "기술해방연합 조직원"
+        "로보토미 기계",
+        "기술해방연합 기계"
       ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-1CcMYfZw9E0z5_EHKxCGdBZ6i9pdlLP1j.webp",
+      "image": "images/visual-quiz/character-15BdFpinfwrcTZgHcjDryYHKxV-9y96JF.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1CcMYfZw9E0z5_EHKxCGdBZ6i9pdlLP1j/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/15BdFpinfwrcTZgHcjDryYHKxV-9y96JF/view?usp=drivesdk"
     },
     {
       "id": "character-1HjdNkAyxsU3Pu7YjF1mPUGfherqudqnr",
@@ -744,6 +807,18 @@
       "image": "images/visual-quiz/character-1HjdNkAyxsU3Pu7YjF1mPUGfherqudqnr.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1HjdNkAyxsU3Pu7YjF1mPUGfherqudqnr/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1EERafrf2NoSqXLxEf-pbfqG6txuwMhbE",
+      "name": "도망치던 시민",
+      "aliases": [
+        "K사 주민"
+      ],
+      "chapter": 4,
+      "location": "메인 스토리 · 제4장",
+      "image": "images/visual-quiz/character-1EERafrf2NoSqXLxEf-pbfqG6txuwMhbE.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1EERafrf2NoSqXLxEf-pbfqG6txuwMhbE/view?usp=drivesdk"
     },
     {
       "id": "character-1GVRramCx8S7VMQwml_4ck5u-10Lmq8A-",
@@ -824,20 +899,22 @@
       "sourceImage": "https://drive.google.com/file/d/1-igTUgHuK0ldqMCpP5-_hdqqELTZEA1Z/view?usp=drivesdk"
     },
     {
-      "id": "character-15BdFpinfwrcTZgHcjDryYHKxV-9y96JF",
-      "name": "로보토미 기계",
+      "id": "character-14ExmTPC5q42uXftZGnPmTGJHjoBZ2oOF",
+      "name": "마리르",
       "aliases": [],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-15BdFpinfwrcTZgHcjDryYHKxV-9y96JF.webp",
+      "image": "images/visual-quiz/character-14ExmTPC5q42uXftZGnPmTGJHjoBZ2oOF.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/15BdFpinfwrcTZgHcjDryYHKxV-9y96JF/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/14ExmTPC5q42uXftZGnPmTGJHjoBZ2oOF/view?usp=drivesdk"
     },
     {
       "id": "character-1KXPBuVz9t5xI7ONMqTkFiMs_QLBIaz2A",
-      "name": "로보토미 기계 (2)",
+      "name": "무시무시해 보이는 기계",
       "aliases": [
-        "로보토미 기계"
+        "로보토미 기계",
+        "로보토미 기계 (2)",
+        "기술해방연합 기계"
       ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
@@ -846,14 +923,18 @@
       "sourceImage": "https://drive.google.com/file/d/1KXPBuVz9t5xI7ONMqTkFiMs_QLBIaz2A/view?usp=drivesdk"
     },
     {
-      "id": "character-14ExmTPC5q42uXftZGnPmTGJHjoBZ2oOF",
-      "name": "마리",
-      "aliases": [],
+      "id": "character-1CcMYfZw9E0z5_EHKxCGdBZ6i9pdlLP1j",
+      "name": "살아난? 해방연합대원",
+      "aliases": [
+        "기술해방연합 조직원",
+        "기술해방연합 조직원 (Tear)",
+        "해방연합대원"
+      ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-14ExmTPC5q42uXftZGnPmTGJHjoBZ2oOF.webp",
+      "image": "images/visual-quiz/character-1CcMYfZw9E0z5_EHKxCGdBZ6i9pdlLP1j.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/14ExmTPC5q42uXftZGnPmTGJHjoBZ2oOF/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1CcMYfZw9E0z5_EHKxCGdBZ6i9pdlLP1j/view?usp=drivesdk"
     },
     {
       "id": "character-1DSA-XxImXr6zj4vI8_9t1cuuiIgB6JOc",
@@ -876,16 +957,76 @@
       "sourceImage": "https://drive.google.com/file/d/1FAUd2x9iOILJR5th_RHqNBhhd3yTEsUy/view?usp=drivesdk"
     },
     {
-      "id": "character-1MTyzvB1aZfOq4WgIL_oSwElSJQx44BVV",
-      "name": "장미스패너 공방 해결사 (2)",
+      "id": "character-1m_vLBCfNGnOzbECyjJ75FjeajM7Q52iW",
+      "name": "앰플 도우미 (1)",
       "aliases": [
-        "장미스패너 공방 해결사"
+        "K사 기계",
+        "K사 기계 (1)",
+        "앰플 도우미",
+        "K사 앰플 도우미"
+      ],
+      "chapter": 4,
+      "location": "메인 스토리 · 제4장",
+      "image": "images/visual-quiz/character-1m_vLBCfNGnOzbECyjJ75FjeajM7Q52iW.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1m_vLBCfNGnOzbECyjJ75FjeajM7Q52iW/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1BzBgvqkSeSH8Z4C7uoa68pRfEYFBO9DN",
+      "name": "앰플 도우미 (2)",
+      "aliases": [
+        "K사 기계",
+        "K사 기계 (3)",
+        "앰플 도우미",
+        "K사 앰플 도우미"
+      ],
+      "chapter": 4,
+      "location": "메인 스토리 · 제4장",
+      "image": "images/visual-quiz/character-1BzBgvqkSeSH8Z4C7uoa68pRfEYFBO9DN.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1BzBgvqkSeSH8Z4C7uoa68pRfEYFBO9DN/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1MTyzvB1aZfOq4WgIL_oSwElSJQx44BVV",
+      "name": "장미스패너 공방 해결사 조수",
+      "aliases": [
+        "장미스패너 공방 해결사",
+        "장미스패너 공방 해결사 (2)",
+        "해결사 조수"
       ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
       "image": "images/visual-quiz/character-1MTyzvB1aZfOq4WgIL_oSwElSJQx44BVV.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1MTyzvB1aZfOq4WgIL_oSwElSJQx44BVV/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1-V4jf9OSDpN__Us5K3aUpei-Mkk5RSj7",
+      "name": "정체불명의 드론",
+      "aliases": [
+        "K사 기계",
+        "K사 기계 (2)",
+        "K사 드론"
+      ],
+      "chapter": 4,
+      "location": "메인 스토리 · 제4장",
+      "image": "images/visual-quiz/character-1-V4jf9OSDpN__Us5K3aUpei-Mkk5RSj7.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1-V4jf9OSDpN__Us5K3aUpei-Mkk5RSj7/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1gNzME_A1tklusbnP9EWXwupR_ARZbVUZ",
+      "name": "죽어가는 K사 연구원",
+      "aliases": [
+        "K사 연구원",
+        "K사 연구원 (2)",
+        "죽어가는 연구원"
+      ],
+      "chapter": 4,
+      "location": "메인 스토리 · 제4장",
+      "image": "images/visual-quiz/character-1gNzME_A1tklusbnP9EWXwupR_ARZbVUZ.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1gNzME_A1tklusbnP9EWXwupR_ARZbVUZ/view?usp=drivesdk"
     },
     {
       "id": "character-1uzPwPzW4Gd6rsfgVSc9T3f6V2be2VTZc",
@@ -899,49 +1040,16 @@
     },
     {
       "id": "character-13F7uzHtUQ_KOA5M4w-B0r6O33kIGJWXr",
-      "name": "K사 3등급 적출직",
-      "aliases": [],
+      "name": "K사 3등급 적출직 직원",
+      "aliases": [
+        "K사 3등급 적출직",
+        "3등급 적출직 직원"
+      ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
       "image": "images/visual-quiz/character-13F7uzHtUQ_KOA5M4w-B0r6O33kIGJWXr.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/13F7uzHtUQ_KOA5M4w-B0r6O33kIGJWXr/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1m_vLBCfNGnOzbECyjJ75FjeajM7Q52iW",
-      "name": "K사 기계 (1)",
-      "aliases": [
-        "K사 기계"
-      ],
-      "chapter": 4,
-      "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-1m_vLBCfNGnOzbECyjJ75FjeajM7Q52iW.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1m_vLBCfNGnOzbECyjJ75FjeajM7Q52iW/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1-V4jf9OSDpN__Us5K3aUpei-Mkk5RSj7",
-      "name": "K사 기계 (2)",
-      "aliases": [
-        "K사 기계"
-      ],
-      "chapter": 4,
-      "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-1-V4jf9OSDpN__Us5K3aUpei-Mkk5RSj7.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1-V4jf9OSDpN__Us5K3aUpei-Mkk5RSj7/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1BzBgvqkSeSH8Z4C7uoa68pRfEYFBO9DN",
-      "name": "K사 기계 (3)",
-      "aliases": [
-        "K사 기계"
-      ],
-      "chapter": 4,
-      "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-1BzBgvqkSeSH8Z4C7uoa68pRfEYFBO9DN.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1BzBgvqkSeSH8Z4C7uoa68pRfEYFBO9DN/view?usp=drivesdk"
     },
     {
       "id": "character-1N3KtOYrxR2FGfVaZJLASH6MCPDAsZamp",
@@ -954,32 +1062,13 @@
       "sourceImage": "https://drive.google.com/file/d/1N3KtOYrxR2FGfVaZJLASH6MCPDAsZamp/view?usp=drivesdk"
     },
     {
-      "id": "character-1gNzME_A1tklusbnP9EWXwupR_ARZbVUZ",
-      "name": "K사 연구원 (2)",
-      "aliases": [
-        "K사 연구원"
-      ],
-      "chapter": 4,
-      "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-1gNzME_A1tklusbnP9EWXwupR_ARZbVUZ.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1gNzME_A1tklusbnP9EWXwupR_ARZbVUZ/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1EERafrf2NoSqXLxEf-pbfqG6txuwMhbE",
-      "name": "K사 주민",
-      "aliases": [],
-      "chapter": 4,
-      "location": "메인 스토리 · 제4장",
-      "image": "images/visual-quiz/character-1EERafrf2NoSqXLxEf-pbfqG6txuwMhbE.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1EERafrf2NoSqXLxEf-pbfqG6txuwMhbE/view?usp=drivesdk"
-    },
-    {
       "id": "character-1fr5yqXU6JOUl3NUOFF0ptl03izwkpI6R",
       "name": "T사 직원 (1)",
       "aliases": [
-        "T사 직원"
+        "T사 직원",
+        "징수직 2등급 직원",
+        "징수직 3등급 직원",
+        "T사 징수직 직원"
       ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
@@ -991,7 +1080,9 @@
       "id": "character-1-rBK5nQn30uYH9dza-H5ap2PfOwArmWZ",
       "name": "T사 직원 (2)",
       "aliases": [
-        "T사 직원"
+        "T사 직원",
+        "징수직 4등급 직원",
+        "T사 징수직 직원"
       ],
       "chapter": 4,
       "location": "메인 스토리 · 제4장",
@@ -1000,98 +1091,68 @@
       "sourceImage": "https://drive.google.com/file/d/1-rBK5nQn30uYH9dza-H5ap2PfOwArmWZ/view?usp=drivesdk"
     },
     {
-      "id": "character-1r1x9Lib6ET9utumV56OJ2CsNJ_0hxvTz",
-      "name": "갈고리 사무소 해적 (1)",
+      "id": "character-15DCtt_cLrQ7kbAoK75mpqs4B8Sr05Nb6",
+      "name": "리카르도 (발광)",
       "aliases": [
-        "갈고리 사무소 해적"
+        "중지 큰 형님",
+        "중지 큰 형님 (발광)",
+        "리카르도",
+        "중지 작은 형님",
+        "작은 형님"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1r1x9Lib6ET9utumV56OJ2CsNJ_0hxvTz.webp",
+      "image": "images/visual-quiz/character-15DCtt_cLrQ7kbAoK75mpqs4B8Sr05Nb6.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1r1x9Lib6ET9utumV56OJ2CsNJ_0hxvTz/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/15DCtt_cLrQ7kbAoK75mpqs4B8Sr05Nb6/view?usp=drivesdk"
     },
     {
-      "id": "character-1rHlbIDiufuB4KFpR8vFcRYbXzVKPTL1i",
-      "name": "갈고리 사무소 해적 (2)",
+      "id": "character-14T3Ha7RrIH4qPO2Wa_OQD7IR2-9bbdct",
+      "name": "리카르도 (부상)",
       "aliases": [
-        "갈고리 사무소 해적"
+        "중지 큰 형님",
+        "중지 큰 형님 (부상)",
+        "리카르도",
+        "중지 작은 형님",
+        "작은 형님"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1rHlbIDiufuB4KFpR8vFcRYbXzVKPTL1i.webp",
+      "image": "images/visual-quiz/character-14T3Ha7RrIH4qPO2Wa_OQD7IR2-9bbdct.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1rHlbIDiufuB4KFpR8vFcRYbXzVKPTL1i/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/14T3Ha7RrIH4qPO2Wa_OQD7IR2-9bbdct/view?usp=drivesdk"
     },
     {
-      "id": "character-1rvSi25nL3AxKLTj790zapdCTdPmTb1i2",
-      "name": "갈고리 사무소 해적 (3)",
+      "id": "character-13YlWtEBhVIpFLdstZCF-GR9myRNaqeVw",
+      "name": "리카르도 (안경 없음)",
       "aliases": [
-        "갈고리 사무소 해적"
+        "중지 큰 형님",
+        "중지 큰 형님 (안경 없음)",
+        "리카르도",
+        "중지 작은 형님",
+        "작은 형님"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1rvSi25nL3AxKLTj790zapdCTdPmTb1i2.webp",
+      "image": "images/visual-quiz/character-13YlWtEBhVIpFLdstZCF-GR9myRNaqeVw.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1rvSi25nL3AxKLTj790zapdCTdPmTb1i2/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/13YlWtEBhVIpFLdstZCF-GR9myRNaqeVw/view?usp=drivesdk"
     },
     {
-      "id": "character-15VWds-E_Uczp5G1pO-RzQOznnXaqBeTF",
-      "name": "갈고리 사무소 해적 (4)",
+      "id": "character-1sAcJ-O4llQV5SaTexD5dO57A5kn6Y6V2",
+      "name": "리카르도 (안경)",
       "aliases": [
-        "갈고리 사무소 해적"
+        "중지 큰 형님",
+        "중지 큰 형님 (안경)",
+        "리카르도",
+        "중지 작은 형님",
+        "작은 형님"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-15VWds-E_Uczp5G1pO-RzQOznnXaqBeTF.webp",
+      "image": "images/visual-quiz/character-1sAcJ-O4llQV5SaTexD5dO57A5kn6Y6V2.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/15VWds-E_Uczp5G1pO-RzQOznnXaqBeTF/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1UGwky30chivJaRNgwzO9pKJBhPtH2L2S",
-      "name": "갈고리 사무소 해적 (5)",
-      "aliases": [
-        "갈고리 사무소 해적"
-      ],
-      "chapter": 5,
-      "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1UGwky30chivJaRNgwzO9pKJBhPtH2L2S.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1UGwky30chivJaRNgwzO9pKJBhPtH2L2S/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1GYb2fJ0c0C5-IWCA0WI1_iWVlXoCzl9k",
-      "name": "남색의 노인",
-      "aliases": [],
-      "chapter": 5,
-      "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1GYb2fJ0c0C5-IWCA0WI1_iWVlXoCzl9k.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1GYb2fJ0c0C5-IWCA0WI1_iWVlXoCzl9k/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1ofF9_aDiIiqtGu1Ia6wKTPnDjMZRqNKK",
-      "name": "남색의 노인 (무기)",
-      "aliases": [
-        "남색의 노인"
-      ],
-      "chapter": 5,
-      "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1ofF9_aDiIiqtGu1Ia6wKTPnDjMZRqNKK.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1ofF9_aDiIiqtGu1Ia6wKTPnDjMZRqNKK/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1Ka-XqS0eCgkxqqZAAFA1UOsBR-8jKW5F",
-      "name": "남색의 노인 (후드)",
-      "aliases": [
-        "남색의 노인"
-      ],
-      "chapter": 5,
-      "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1Ka-XqS0eCgkxqqZAAFA1UOsBR-8jKW5F.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1Ka-XqS0eCgkxqqZAAFA1UOsBR-8jKW5F/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1sAcJ-O4llQV5SaTexD5dO57A5kn6Y6V2/view?usp=drivesdk"
     },
     {
       "id": "character-15DFDv9rKbwmDPNlbGlML-Haw46lzZSCr",
@@ -1149,13 +1210,99 @@
     },
     {
       "id": "character-10xS6LDtTYPRzjStpkHUz8eDrdS3PlAg8",
-      "name": "스터브",
-      "aliases": [],
+      "name": "스텁",
+      "aliases": [
+        "스터브"
+      ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
       "image": "images/visual-quiz/character-10xS6LDtTYPRzjStpkHUz8eDrdS3PlAg8.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/10xS6LDtTYPRzjStpkHUz8eDrdS3PlAg8/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1r1x9Lib6ET9utumV56OJ2CsNJ_0hxvTz",
+      "name": "쌍갈고리 해적단 조직원 (1)",
+      "aliases": [
+        "갈고리 사무소 해적",
+        "갈고리 사무소 해적 (1)",
+        "쌍갈고리 해적단 조직원",
+        "쌍갈고리 해적단",
+        "쌍갈고리파 조직원",
+        "납치범"
+      ],
+      "chapter": 5,
+      "location": "메인 스토리 · 제5장",
+      "image": "images/visual-quiz/character-1r1x9Lib6ET9utumV56OJ2CsNJ_0hxvTz.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1r1x9Lib6ET9utumV56OJ2CsNJ_0hxvTz/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1rHlbIDiufuB4KFpR8vFcRYbXzVKPTL1i",
+      "name": "쌍갈고리 해적단 조직원 (2)",
+      "aliases": [
+        "갈고리 사무소 해적",
+        "갈고리 사무소 해적 (2)",
+        "쌍갈고리 해적단 조직원",
+        "쌍갈고리 해적단",
+        "쌍갈고리파 조직원",
+        "납치범",
+        "당황한 조직원"
+      ],
+      "chapter": 5,
+      "location": "메인 스토리 · 제5장",
+      "image": "images/visual-quiz/character-1rHlbIDiufuB4KFpR8vFcRYbXzVKPTL1i.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1rHlbIDiufuB4KFpR8vFcRYbXzVKPTL1i/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1rvSi25nL3AxKLTj790zapdCTdPmTb1i2",
+      "name": "쌍갈고리 해적단 조직원 (3)",
+      "aliases": [
+        "갈고리 사무소 해적",
+        "갈고리 사무소 해적 (3)",
+        "쌍갈고리 해적단 조직원",
+        "쌍갈고리 해적단",
+        "쌍갈고리파 조직원",
+        "문지기"
+      ],
+      "chapter": 5,
+      "location": "메인 스토리 · 제5장",
+      "image": "images/visual-quiz/character-1rvSi25nL3AxKLTj790zapdCTdPmTb1i2.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1rvSi25nL3AxKLTj790zapdCTdPmTb1i2/view?usp=drivesdk"
+    },
+    {
+      "id": "character-15VWds-E_Uczp5G1pO-RzQOznnXaqBeTF",
+      "name": "쌍갈고리 해적단 조직원 (4)",
+      "aliases": [
+        "갈고리 사무소 해적",
+        "갈고리 사무소 해적 (4)",
+        "쌍갈고리 해적단 조직원",
+        "쌍갈고리 해적단",
+        "쌍갈고리파 조직원"
+      ],
+      "chapter": 5,
+      "location": "메인 스토리 · 제5장",
+      "image": "images/visual-quiz/character-15VWds-E_Uczp5G1pO-RzQOznnXaqBeTF.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/15VWds-E_Uczp5G1pO-RzQOznnXaqBeTF/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1UGwky30chivJaRNgwzO9pKJBhPtH2L2S",
+      "name": "쌍갈고리 해적단 조직원 (5)",
+      "aliases": [
+        "갈고리 사무소 해적",
+        "갈고리 사무소 해적 (5)",
+        "쌍갈고리 해적단 조직원",
+        "쌍갈고리 해적단",
+        "쌍갈고리파 조직원"
+      ],
+      "chapter": 5,
+      "location": "메인 스토리 · 제5장",
+      "image": "images/visual-quiz/character-1UGwky30chivJaRNgwzO9pKJBhPtH2L2S.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1UGwky30chivJaRNgwzO9pKJBhPtH2L2S/view?usp=drivesdk"
     },
     {
       "id": "character-1b1x141uZ1SVeZypn1VjgYKSO-KLWg5MI",
@@ -1206,7 +1353,9 @@
     {
       "id": "character-1tvfnb20SPmGbqs-xzGEVdBBzeAulh_JF",
       "name": "중지 작은 아우",
-      "aliases": [],
+      "aliases": [
+        "작은 아우"
+      ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
       "image": "images/visual-quiz/character-1tvfnb20SPmGbqs-xzGEVdBBzeAulh_JF.webp",
@@ -1214,52 +1363,44 @@
       "sourceImage": "https://drive.google.com/file/d/1tvfnb20SPmGbqs-xzGEVdBBzeAulh_JF/view?usp=drivesdk"
     },
     {
-      "id": "character-15DCtt_cLrQ7kbAoK75mpqs4B8Sr05Nb6",
-      "name": "중지 큰 형님 (발광)",
+      "id": "character-1GYb2fJ0c0C5-IWCA0WI1_iWVlXoCzl9k",
+      "name": "쪽빛노인",
       "aliases": [
-        "중지 큰 형님"
+        "남색의 노인"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-15DCtt_cLrQ7kbAoK75mpqs4B8Sr05Nb6.webp",
+      "image": "images/visual-quiz/character-1GYb2fJ0c0C5-IWCA0WI1_iWVlXoCzl9k.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/15DCtt_cLrQ7kbAoK75mpqs4B8Sr05Nb6/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1GYb2fJ0c0C5-IWCA0WI1_iWVlXoCzl9k/view?usp=drivesdk"
     },
     {
-      "id": "character-14T3Ha7RrIH4qPO2Wa_OQD7IR2-9bbdct",
-      "name": "중지 큰 형님 (부상)",
+      "id": "character-1ofF9_aDiIiqtGu1Ia6wKTPnDjMZRqNKK",
+      "name": "쪽빛노인 (무기)",
       "aliases": [
-        "중지 큰 형님"
+        "남색의 노인",
+        "남색의 노인 (무기)",
+        "쪽빛노인"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-14T3Ha7RrIH4qPO2Wa_OQD7IR2-9bbdct.webp",
+      "image": "images/visual-quiz/character-1ofF9_aDiIiqtGu1Ia6wKTPnDjMZRqNKK.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/14T3Ha7RrIH4qPO2Wa_OQD7IR2-9bbdct/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1ofF9_aDiIiqtGu1Ia6wKTPnDjMZRqNKK/view?usp=drivesdk"
     },
     {
-      "id": "character-13YlWtEBhVIpFLdstZCF-GR9myRNaqeVw",
-      "name": "중지 큰 형님 (안경 없음)",
+      "id": "character-1Ka-XqS0eCgkxqqZAAFA1UOsBR-8jKW5F",
+      "name": "쪽빛노인 (후드)",
       "aliases": [
-        "중지 큰 형님"
+        "남색의 노인",
+        "남색의 노인 (후드)",
+        "쪽빛노인"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-13YlWtEBhVIpFLdstZCF-GR9myRNaqeVw.webp",
+      "image": "images/visual-quiz/character-1Ka-XqS0eCgkxqqZAAFA1UOsBR-8jKW5F.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/13YlWtEBhVIpFLdstZCF-GR9myRNaqeVw/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1sAcJ-O4llQV5SaTexD5dO57A5kn6Y6V2",
-      "name": "중지 큰 형님 (안경)",
-      "aliases": [
-        "중지 큰 형님"
-      ],
-      "chapter": 5,
-      "location": "메인 스토리 · 제5장",
-      "image": "images/visual-quiz/character-1sAcJ-O4llQV5SaTexD5dO57A5kn6Y6V2.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1sAcJ-O4llQV5SaTexD5dO57A5kn6Y6V2/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1Ka-XqS0eCgkxqqZAAFA1UOsBR-8jKW5F/view?usp=drivesdk"
     },
     {
       "id": "character-1OppGDeA5tj2glZLpk_Vt7dsL2XkQjk5r",
@@ -1285,8 +1426,11 @@
     },
     {
       "id": "character-1Kp2tRRBttCY5G1NQDADiLg0G77tnA8eP",
-      "name": "클럽 사람",
-      "aliases": [],
+      "name": "클럽 손님",
+      "aliases": [
+        "클럽 사람",
+        "손님"
+      ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
       "image": "images/visual-quiz/character-1Kp2tRRBttCY5G1NQDADiLg0G77tnA8eP.webp",
@@ -1305,9 +1449,12 @@
     },
     {
       "id": "character-1b1nwMlMt8RvhZr1AqzSbxmNJNUZcI1Ob",
-      "name": "피쿼드 마을 주민 (1)",
+      "name": "피쿼드타운 주민 (1)",
       "aliases": [
-        "피쿼드 마을 주민"
+        "피쿼드 마을 주민",
+        "피쿼드 마을 주민 (1)",
+        "피쿼드타운 주민",
+        "눈이 먼 피쿼드타운 주민"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
@@ -1317,9 +1464,14 @@
     },
     {
       "id": "character-15NSRKleNyYirHz0Al-d3X4rygrC9wbcy",
-      "name": "피쿼드 마을 주민 (2)",
+      "name": "피쿼드타운 주민 (2)",
       "aliases": [
-        "피쿼드 마을 주민"
+        "피쿼드 마을 주민",
+        "피쿼드 마을 주민 (2)",
+        "피쿼드타운 주민",
+        "입이 막힌 피쿼드타운 주민",
+        "망설이는 주민",
+        "매달리는 주민"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
@@ -1351,9 +1503,11 @@
     },
     {
       "id": "character-1rAbxI5wdLZSXeUst6qM03lIVGkYsvXsO",
-      "name": "LCCB 직원 (1)",
+      "name": "LCCB 대원 (1)",
       "aliases": [
-        "LCCB 직원"
+        "LCCB 직원",
+        "LCCB 직원 (1)",
+        "LCCB 대원"
       ],
       "chapter": 5,
       "location": "메인 스토리 · 제5장",
@@ -1373,8 +1527,10 @@
     },
     {
       "id": "character-13LUF1VtIZ9YI6MFl4kGyqVorbZpzahKd",
-      "name": "데드레빗츠 두목",
-      "aliases": [],
+      "name": "데드레빗츠 보스",
+      "aliases": [
+        "데드레빗츠 두목"
+      ],
       "chapter": 6,
       "location": "메인 스토리 · 제6장",
       "image": "images/visual-quiz/character-13LUF1VtIZ9YI6MFl4kGyqVorbZpzahKd.webp",
@@ -1385,7 +1541,9 @@
       "id": "character-1jd-fHuz6OCJbohh3CTAX9z0KDA-YSX7-",
       "name": "데드레빗츠 조직원 (1)",
       "aliases": [
-        "데드레빗츠 조직원"
+        "데드레빗츠 조직원",
+        "이상한 데드레빗츠 조직원",
+        "힌들리의 수하"
       ],
       "chapter": 6,
       "location": "메인 스토리 · 제6장",
@@ -1416,28 +1574,58 @@
       "sourceImage": "https://drive.google.com/file/d/1cHbdjqOQ9vpY-DydsDDqD1VBOX9oTXY2/view?usp=drivesdk"
     },
     {
-      "id": "character-1et0ahKDj8vaDnjzd8QRyJq_RdOSmZ2Qs",
-      "name": "린튼가 집사 (1)",
+      "id": "character-1w4l0HOq6NStnwvN1bYNr5A0U2r6LpwDy",
+      "name": "마왕 히스클리프",
       "aliases": [
-        "린튼가 집사"
+        "히스클리프",
+        "히스클리프 (어두운 모습) (1)"
       ],
       "chapter": 6,
       "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-1et0ahKDj8vaDnjzd8QRyJq_RdOSmZ2Qs.webp",
+      "image": "images/visual-quiz/character-1w4l0HOq6NStnwvN1bYNr5A0U2r6LpwDy.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1et0ahKDj8vaDnjzd8QRyJq_RdOSmZ2Qs/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1w4l0HOq6NStnwvN1bYNr5A0U2r6LpwDy/view?usp=drivesdk"
     },
     {
-      "id": "character-1lbg53dz2hKp54vMIVWhiknHVgLqGEcdf",
-      "name": "린튼가 집사 (2)",
+      "id": "character-1sXu4jSXvWpheHOKrTEXPKXs_ragyM75f",
+      "name": "마음이 찢겨진 히스클리프",
       "aliases": [
-        "린튼가 집사"
+        "히스클리프",
+        "히스클리프 (늑대)"
       ],
       "chapter": 6,
       "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-1lbg53dz2hKp54vMIVWhiknHVgLqGEcdf.webp",
+      "image": "images/visual-quiz/character-1sXu4jSXvWpheHOKrTEXPKXs_ragyM75f.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1lbg53dz2hKp54vMIVWhiknHVgLqGEcdf/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1sXu4jSXvWpheHOKrTEXPKXs_ragyM75f/view?usp=drivesdk"
+    },
+    {
+      "id": "character-16noBG-qhQZ04W41lKdQ337qq0bUZYU_R",
+      "name": "모든 캐서린",
+      "aliases": [
+        "캐서린",
+        "캐서린 (어두운 모습)"
+      ],
+      "chapter": 6,
+      "location": "메인 스토리 · 제6장",
+      "image": "images/visual-quiz/character-16noBG-qhQZ04W41lKdQ337qq0bUZYU_R.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/16noBG-qhQZ04W41lKdQ337qq0bUZYU_R/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1cZpC3DeDM6oja5tdznuK2cVibzD2fWYF",
+      "name": "시간없는 T사 갱단",
+      "aliases": [
+        "T사 뒷골목 조직원",
+        "T사 뒷골목 조직원 (2)",
+        "T사 갱단원",
+        "겁먹은 T사 갱단원"
+      ],
+      "chapter": 6,
+      "location": "메인 스토리 · 제6장",
+      "image": "images/visual-quiz/character-1cZpC3DeDM6oja5tdznuK2cVibzD2fWYF.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1cZpC3DeDM6oja5tdznuK2cVibzD2fWYF/view?usp=drivesdk"
     },
     {
       "id": "character-1Na7bKhGwSsyyHwaYV1PhoOceDJaUonRN",
@@ -1450,9 +1638,27 @@
       "sourceImage": "https://drive.google.com/file/d/1Na7bKhGwSsyyHwaYV1PhoOceDJaUonRN/view?usp=drivesdk"
     },
     {
+      "id": "character-1et0ahKDj8vaDnjzd8QRyJq_RdOSmZ2Qs",
+      "name": "엄격한 버틀러",
+      "aliases": [
+        "린튼가 집사",
+        "린튼가 집사 (1)",
+        "버틀러",
+        "에드가 가문 버틀러"
+      ],
+      "chapter": 6,
+      "location": "메인 스토리 · 제6장",
+      "image": "images/visual-quiz/character-1et0ahKDj8vaDnjzd8QRyJq_RdOSmZ2Qs.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1et0ahKDj8vaDnjzd8QRyJq_RdOSmZ2Qs/view?usp=drivesdk"
+    },
+    {
       "id": "character-1L4Ox60Z2GkNaH59Jma417SRXTPJ0Eqdp",
-      "name": "외우피 협회 책임자",
-      "aliases": [],
+      "name": "외우피 해결사 부장",
+      "aliases": [
+        "외우피 협회 책임자",
+        "외우피 협회 부장"
+      ],
       "chapter": 6,
       "location": "메인 스토리 · 제6장",
       "image": "images/visual-quiz/character-1L4Ox60Z2GkNaH59Jma417SRXTPJ0Eqdp.webp",
@@ -1494,6 +1700,35 @@
       "sourceImage": "https://drive.google.com/file/d/18zYCJy2ySrx5OW5JJ7oROITiOHVIsXmD/view?usp=drivesdk"
     },
     {
+      "id": "character-1lbg53dz2hKp54vMIVWhiknHVgLqGEcdf",
+      "name": "조심스러운 버틀러",
+      "aliases": [
+        "린튼가 집사",
+        "린튼가 집사 (2)",
+        "버틀러",
+        "에드가 가문 버틀러"
+      ],
+      "chapter": 6,
+      "location": "메인 스토리 · 제6장",
+      "image": "images/visual-quiz/character-1lbg53dz2hKp54vMIVWhiknHVgLqGEcdf.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1lbg53dz2hKp54vMIVWhiknHVgLqGEcdf/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1MmY1-6uKmQxEZo1Pljj5h29cVf6MlJyx",
+      "name": "촉박한 T사 갱단원",
+      "aliases": [
+        "T사 뒷골목 조직원",
+        "T사 뒷골목 조직원 (1)",
+        "T사 갱단원"
+      ],
+      "chapter": 6,
+      "location": "메인 스토리 · 제6장",
+      "image": "images/visual-quiz/character-1MmY1-6uKmQxEZo1Pljj5h29cVf6MlJyx.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1MmY1-6uKmQxEZo1Pljj5h29cVf6MlJyx/view?usp=drivesdk"
+    },
+    {
       "id": "character-1P8i-XnnU-fG8HhLvILX_vcyIbk1ZqFZ3",
       "name": "캐서린",
       "aliases": [],
@@ -1502,18 +1737,6 @@
       "image": "images/visual-quiz/character-1P8i-XnnU-fG8HhLvILX_vcyIbk1ZqFZ3.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1P8i-XnnU-fG8HhLvILX_vcyIbk1ZqFZ3/view?usp=drivesdk"
-    },
-    {
-      "id": "character-16noBG-qhQZ04W41lKdQ337qq0bUZYU_R",
-      "name": "캐서린 (어두운 모습)",
-      "aliases": [
-        "캐서린"
-      ],
-      "chapter": 6,
-      "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-16noBG-qhQZ04W41lKdQ337qq0bUZYU_R.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/16noBG-qhQZ04W41lKdQ337qq0bUZYU_R/view?usp=drivesdk"
     },
     {
       "id": "character-1Fu7AvANutxuqDPh1BpGOD1X5GQ4f95Bd",
@@ -1528,6 +1751,19 @@
       "sourceImage": "https://drive.google.com/file/d/1Fu7AvANutxuqDPh1BpGOD1X5GQ4f95Bd/view?usp=drivesdk"
     },
     {
+      "id": "character-1Xq7BB8QnBqjsZmD_kyB_YdIo9fadAnvN",
+      "name": "호들갑 떠는 시민",
+      "aliases": [
+        "T사 주민",
+        "T사 시민"
+      ],
+      "chapter": 6,
+      "location": "메인 스토리 · 제6장",
+      "image": "images/visual-quiz/character-1Xq7BB8QnBqjsZmD_kyB_YdIo9fadAnvN.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1Xq7BB8QnBqjsZmD_kyB_YdIo9fadAnvN/view?usp=drivesdk"
+    },
+    {
       "id": "character-18cdVdfhjuVN_crWlNy5Hn-UEcZ2h18TP",
       "name": "히스클리프 (과거)",
       "aliases": [
@@ -1538,18 +1774,6 @@
       "image": "images/visual-quiz/character-18cdVdfhjuVN_crWlNy5Hn-UEcZ2h18TP.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/18cdVdfhjuVN_crWlNy5Hn-UEcZ2h18TP/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1sXu4jSXvWpheHOKrTEXPKXs_ragyM75f",
-      "name": "히스클리프 (늑대)",
-      "aliases": [
-        "히스클리프"
-      ],
-      "chapter": 6,
-      "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-1sXu4jSXvWpheHOKrTEXPKXs_ragyM75f.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1sXu4jSXvWpheHOKrTEXPKXs_ragyM75f/view?usp=drivesdk"
     },
     {
       "id": "character-1ig1jGC8kO5S2u9HWx8KlTV12ohZHtRC9",
@@ -1574,18 +1798,6 @@
       "image": "images/visual-quiz/character-1v1Mc_nPPc2n4pfj3teWBQk0xYYL-vlMn.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1v1Mc_nPPc2n4pfj3teWBQk0xYYL-vlMn/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1w4l0HOq6NStnwvN1bYNr5A0U2r6LpwDy",
-      "name": "히스클리프 (어두운 모습) (1)",
-      "aliases": [
-        "히스클리프"
-      ],
-      "chapter": 6,
-      "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-1w4l0HOq6NStnwvN1bYNr5A0U2r6LpwDy.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1w4l0HOq6NStnwvN1bYNr5A0U2r6LpwDy/view?usp=drivesdk"
     },
     {
       "id": "character-1H_5ACyzetmimpIlCFI2wFIbzsYbDTnUT",
@@ -1658,40 +1870,6 @@
       "sourceImage": "https://drive.google.com/file/d/1yWYS6qH0uo6_cNZWdnUbgK-_FUcI1A3n/view?usp=drivesdk"
     },
     {
-      "id": "character-1MmY1-6uKmQxEZo1Pljj5h29cVf6MlJyx",
-      "name": "T사 뒷골목 조직원 (1)",
-      "aliases": [
-        "T사 뒷골목 조직원"
-      ],
-      "chapter": 6,
-      "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-1MmY1-6uKmQxEZo1Pljj5h29cVf6MlJyx.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1MmY1-6uKmQxEZo1Pljj5h29cVf6MlJyx/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1cZpC3DeDM6oja5tdznuK2cVibzD2fWYF",
-      "name": "T사 뒷골목 조직원 (2)",
-      "aliases": [
-        "T사 뒷골목 조직원"
-      ],
-      "chapter": 6,
-      "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-1cZpC3DeDM6oja5tdznuK2cVibzD2fWYF.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1cZpC3DeDM6oja5tdznuK2cVibzD2fWYF/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1Xq7BB8QnBqjsZmD_kyB_YdIo9fadAnvN",
-      "name": "T사 주민",
-      "aliases": [],
-      "chapter": 6,
-      "location": "메인 스토리 · 제6장",
-      "image": "images/visual-quiz/character-1Xq7BB8QnBqjsZmD_kyB_YdIo9fadAnvN.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1Xq7BB8QnBqjsZmD_kyB_YdIo9fadAnvN/view?usp=drivesdk"
-    },
-    {
       "id": "character-1jk8H8_Iv-TNqA_gAauKwQgEDDWOvaSzJ",
       "name": "가면 쓴 인물",
       "aliases": [],
@@ -1714,9 +1892,62 @@
       "sourceImage": "https://drive.google.com/file/d/1sanCq674h-rdJ2h7JGisusIzGTCZl2uF/view?usp=drivesdk"
     },
     {
+      "id": "character-1HXptUdwa2tauql8lgaGe5U9DoeoXNqon",
+      "name": "가시춘",
+      "aliases": [
+        "시춘"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-1HXptUdwa2tauql8lgaGe5U9DoeoXNqon.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1HXptUdwa2tauql8lgaGe5U9DoeoXNqon/view?usp=drivesdk"
+    },
+    {
+      "id": "character-17znjriZamGM14GBLfMaW9OM5dJsLpXM7",
+      "name": "가위를 든 혈귀",
+      "aliases": [
+        "이발사 (직원)"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-17znjriZamGM14GBLfMaW9OM5dJsLpXM7.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/17znjriZamGM14GBLfMaW9OM5dJsLpXM7/view?usp=drivesdk"
+    },
+    {
+      "id": "character-155d2b7DVhrtdazezwue1EKOvgbCDT8TK",
+      "name": "감격에 찬 해결사",
+      "aliases": [
+        "불주먹",
+        "불주먹 사무소 해결사"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-155d2b7DVhrtdazezwue1EKOvgbCDT8TK.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/155d2b7DVhrtdazezwue1EKOvgbCDT8TK/view?usp=drivesdk"
+    },
+    {
+      "id": "character-13FoNdX9W-FHTIbaArtQBfYNUB7EecZbF",
+      "name": "기도하는 혈귀",
+      "aliases": [
+        "신부 (직원)",
+        "깜짝 놀란 혈귀",
+        "화난 혈귀"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-13FoNdX9W-FHTIbaArtQBfYNUB7EecZbF.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/13FoNdX9W-FHTIbaArtQBfYNUB7EecZbF/view?usp=drivesdk"
+    },
+    {
       "id": "character-14tp2PsBzCpSJZpe-6O_mesQuBQsSRCih",
       "name": "기사의 그림자",
-      "aliases": [],
+      "aliases": [
+        "하얀 달의 기사"
+      ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
       "image": "images/visual-quiz/character-14tp2PsBzCpSJZpe-6O_mesQuBQsSRCih.webp",
@@ -1724,10 +1955,37 @@
       "sourceImage": "https://drive.google.com/file/d/14tp2PsBzCpSJZpe-6O_mesQuBQsSRCih/view?usp=drivesdk"
     },
     {
+      "id": "character-17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY",
+      "name": "까미유",
+      "aliases": [
+        "카미유"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1yPnzy_SEie3e4Bo5GjJ6YgweE-3-ldeo",
+      "name": "까미유 (rose)",
+      "aliases": [
+        "카미유",
+        "카미유 (rose)",
+        "까미유"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-1yPnzy_SEie3e4Bo5GjJ6YgweE-3-ldeo.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1yPnzy_SEie3e4Bo5GjJ6YgweE-3-ldeo/view?usp=drivesdk"
+    },
+    {
       "id": "character-1Oh6VW8tm2oZ-KTuK7ab3l9hLfr5tDWps",
       "name": "돈키호테 (망각)",
       "aliases": [
-        "돈키호테"
+        "돈키호테",
+        "산초"
       ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
@@ -1773,8 +2031,10 @@
     },
     {
       "id": "character-1f9a2EH-EE3lKNMsaz4_R0wYitbiY8a1E",
-      "name": "둘시네아",
-      "aliases": [],
+      "name": "돌시네아",
+      "aliases": [
+        "둘시네아"
+      ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
       "image": "images/visual-quiz/character-1f9a2EH-EE3lKNMsaz4_R0wYitbiY8a1E.webp",
@@ -1782,46 +2042,12 @@
       "sourceImage": "https://drive.google.com/file/d/1f9a2EH-EE3lKNMsaz4_R0wYitbiY8a1E/view?usp=drivesdk"
     },
     {
-      "id": "character-1sV2ZporZMHY0Y307ZxrMTUnOf9fksZOC",
-      "name": "둘시네아 (직원 1)",
-      "aliases": [
-        "둘시네아"
-      ],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-1sV2ZporZMHY0Y307ZxrMTUnOf9fksZOC.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1sV2ZporZMHY0Y307ZxrMTUnOf9fksZOC/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1RVj52WVgqn4URIikOsFj6ksga2Yaz8Fn",
-      "name": "둘시네아 (직원 2)",
-      "aliases": [
-        "둘시네아"
-      ],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-1RVj52WVgqn4URIikOsFj6ksga2Yaz8Fn.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1RVj52WVgqn4URIikOsFj6ksga2Yaz8Fn/view?usp=drivesdk"
-    },
-    {
-      "id": "character-17vG3tD4rhyfyH4n3uPMUMkS_IwtxfEcG",
-      "name": "둘시네아 (직원 3)",
-      "aliases": [
-        "둘시네아"
-      ],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-17vG3tD4rhyfyH4n3uPMUMkS_IwtxfEcG.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/17vG3tD4rhyfyH4n3uPMUMkS_IwtxfEcG/view?usp=drivesdk"
-    },
-    {
       "id": "character-1jKxe7vGZVQoH_ZuUPfavlewtA1Et4waD",
-      "name": "둘시네아 (P)",
+      "name": "돌시네아 (P)",
       "aliases": [
-        "둘시네아"
+        "둘시네아",
+        "둘시네아 (P)",
+        "돌시네아"
       ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
@@ -1848,16 +2074,6 @@
       "image": "images/visual-quiz/character-1L4CyImRpEZ7VO11P4Nm-EL1DAxUeK_mH.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1L4CyImRpEZ7VO11P4Nm-EL1DAxUeK_mH/view?usp=drivesdk"
-    },
-    {
-      "id": "character-155d2b7DVhrtdazezwue1EKOvgbCDT8TK",
-      "name": "불주먹",
-      "aliases": [],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-155d2b7DVhrtdazezwue1EKOvgbCDT8TK.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/155d2b7DVhrtdazezwue1EKOvgbCDT8TK/view?usp=drivesdk"
     },
     {
       "id": "character-1C-PVsbvYpEuWeY-p9Af9FKO4vrzrZxHT",
@@ -1892,16 +2108,6 @@
       "sourceImage": "https://drive.google.com/file/d/1yyOhB0IdReuB6YGnNg0DiTkmczYRcv1s/view?usp=drivesdk"
     },
     {
-      "id": "character-1HXptUdwa2tauql8lgaGe5U9DoeoXNqon",
-      "name": "시춘",
-      "aliases": [],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-1HXptUdwa2tauql8lgaGe5U9DoeoXNqon.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1HXptUdwa2tauql8lgaGe5U9DoeoXNqon/view?usp=drivesdk"
-    },
-    {
       "id": "character-1huASRFqQf9DynpVtoDLhXZ9BTDeEsDYe",
       "name": "신부",
       "aliases": [],
@@ -1910,18 +2116,6 @@
       "image": "images/visual-quiz/character-1huASRFqQf9DynpVtoDLhXZ9BTDeEsDYe.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1huASRFqQf9DynpVtoDLhXZ9BTDeEsDYe/view?usp=drivesdk"
-    },
-    {
-      "id": "character-13FoNdX9W-FHTIbaArtQBfYNUB7EecZbF",
-      "name": "신부 (직원)",
-      "aliases": [
-        "신부"
-      ],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-13FoNdX9W-FHTIbaArtQBfYNUB7EecZbF.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/13FoNdX9W-FHTIbaArtQBfYNUB7EecZbF/view?usp=drivesdk"
     },
     {
       "id": "character-1D4pvUhRpJ1RVvbyTpHE8sMzBAjAvHlEH",
@@ -1946,6 +2140,51 @@
       "sourceImage": "https://drive.google.com/file/d/1NiBzLcVvParGKDudKgiVWASx9wLfcF01/view?usp=drivesdk"
     },
     {
+      "id": "character-1sV2ZporZMHY0Y307ZxrMTUnOf9fksZOC",
+      "name": "양산을 든 혈귀 (1)",
+      "aliases": [
+        "둘시네아 (직원 1)",
+        "양산을 든 혈귀",
+        "양산을 쥔 혈귀",
+        "돌시네아 직원"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-1sV2ZporZMHY0Y307ZxrMTUnOf9fksZOC.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1sV2ZporZMHY0Y307ZxrMTUnOf9fksZOC/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1RVj52WVgqn4URIikOsFj6ksga2Yaz8Fn",
+      "name": "양산을 든 혈귀 (2)",
+      "aliases": [
+        "둘시네아 (직원 2)",
+        "양산을 든 혈귀",
+        "양산을 쥔 혈귀",
+        "돌시네아 직원"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-1RVj52WVgqn4URIikOsFj6ksga2Yaz8Fn.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1RVj52WVgqn4URIikOsFj6ksga2Yaz8Fn/view?usp=drivesdk"
+    },
+    {
+      "id": "character-17vG3tD4rhyfyH4n3uPMUMkS_IwtxfEcG",
+      "name": "양산을 든 혈귀 (3)",
+      "aliases": [
+        "둘시네아 (직원 3)",
+        "양산을 든 혈귀",
+        "양산을 쥔 혈귀",
+        "돌시네아 직원"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-17vG3tD4rhyfyH4n3uPMUMkS_IwtxfEcG.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/17vG3tD4rhyfyH4n3uPMUMkS_IwtxfEcG/view?usp=drivesdk"
+    },
+    {
       "id": "character-1gUI2uxKQ3mXKOL8snTtuFPAEgGQALYv3",
       "name": "웨이",
       "aliases": [],
@@ -1966,18 +2205,6 @@
       "sourceImage": "https://drive.google.com/file/d/1Pd1BCS4D-kQEbww1FLKHcKQgf2NNQ0Gj/view?usp=drivesdk"
     },
     {
-      "id": "character-17znjriZamGM14GBLfMaW9OM5dJsLpXM7",
-      "name": "이발사 (직원)",
-      "aliases": [
-        "이발사"
-      ],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-17znjriZamGM14GBLfMaW9OM5dJsLpXM7.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/17znjriZamGM14GBLfMaW9OM5dJsLpXM7/view?usp=drivesdk"
-    },
-    {
       "id": "character-1jxdEy7K7zEiCPqOUafk5lSsD2uf6Z9VQ",
       "name": "이발사 (P)",
       "aliases": [
@@ -1990,19 +2217,11 @@
       "sourceImage": "https://drive.google.com/file/d/1jxdEy7K7zEiCPqOUafk5lSsD2uf6Z9VQ/view?usp=drivesdk"
     },
     {
-      "id": "character-1sirjReMaOvJ5LKcIcfVDcqLxpK6XdiTD",
-      "name": "장미 사냥꾼 직원",
-      "aliases": [],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-1sirjReMaOvJ5LKcIcfVDcqLxpK6XdiTD.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1sirjReMaOvJ5LKcIcfVDcqLxpK6XdiTD/view?usp=drivesdk"
-    },
-    {
       "id": "character-1Hxz6hpWtTwDFMYUzq7IZq02iVeD_jiLz",
-      "name": "체사레",
-      "aliases": [],
+      "name": "체사라",
+      "aliases": [
+        "체사레"
+      ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
       "image": "images/visual-quiz/character-1Hxz6hpWtTwDFMYUzq7IZq02iVeD_jiLz.webp",
@@ -2010,26 +2229,16 @@
       "sourceImage": "https://drive.google.com/file/d/1Hxz6hpWtTwDFMYUzq7IZq02iVeD_jiLz/view?usp=drivesdk"
     },
     {
-      "id": "character-17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY",
-      "name": "카미유",
-      "aliases": [],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/17fRrVtLOUAsj1ctJTts0qmBMTa-v4OaY/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1yPnzy_SEie3e4Bo5GjJ6YgweE-3-ldeo",
-      "name": "카미유 (rose)",
+      "id": "character-1sirjReMaOvJ5LKcIcfVDcqLxpK6XdiTD",
+      "name": "침식된 혈귀",
       "aliases": [
-        "카미유"
+        "장미 사냥꾼 직원"
       ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-1yPnzy_SEie3e4Bo5GjJ6YgweE-3-ldeo.webp",
+      "image": "images/visual-quiz/character-1sirjReMaOvJ5LKcIcfVDcqLxpK6XdiTD.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1yPnzy_SEie3e4Bo5GjJ6YgweE-3-ldeo/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1sirjReMaOvJ5LKcIcfVDcqLxpK6XdiTD/view?usp=drivesdk"
     },
     {
       "id": "character-11puxXHKXZ8n9B5lwW4cKus1G-ODe0n0d",
@@ -2040,6 +2249,19 @@
       "image": "images/visual-quiz/character-11puxXHKXZ8n9B5lwW4cKus1G-ODe0n0d.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/11puxXHKXZ8n9B5lwW4cKus1G-ODe0n0d/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1s58BT6watzTr0kil8VzXrI0mR7j3Vs3t",
+      "name": "피주머니",
+      "aliases": [
+        "혈액 주머니",
+        "살아남은 해결사"
+      ],
+      "chapter": 7,
+      "location": "메인 스토리 · 제7장",
+      "image": "images/visual-quiz/character-1s58BT6watzTr0kil8VzXrI0mR7j3Vs3t.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1s58BT6watzTr0kil8VzXrI0mR7j3Vs3t/view?usp=drivesdk"
     },
     {
       "id": "character-1ln57JJzw2xnxJU6o0f35fOOrujYxV2eI",
@@ -2054,7 +2276,9 @@
     {
       "id": "character-1L14IyiCov6mM194Qi13rkocBmCIs6xrG",
       "name": "혈귀 사냥꾼",
-      "aliases": [],
+      "aliases": [
+        "범상치 않은 해결사"
+      ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
       "image": "images/visual-quiz/character-1L14IyiCov6mM194Qi13rkocBmCIs6xrG.webp",
@@ -2062,19 +2286,11 @@
       "sourceImage": "https://drive.google.com/file/d/1L14IyiCov6mM194Qi13rkocBmCIs6xrG/view?usp=drivesdk"
     },
     {
-      "id": "character-1s58BT6watzTr0kil8VzXrI0mR7j3Vs3t",
-      "name": "혈액 주머니",
-      "aliases": [],
-      "chapter": 7,
-      "location": "메인 스토리 · 제7장",
-      "image": "images/visual-quiz/character-1s58BT6watzTr0kil8VzXrI0mR7j3Vs3t.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1s58BT6watzTr0kil8VzXrI0mR7j3Vs3t/view?usp=drivesdk"
-    },
-    {
       "id": "character-1pN_b4MNYDKTk9AKpwqgIZGSOHA3q-3A7",
       "name": "휴고",
-      "aliases": [],
+      "aliases": [
+        "호들갑 떠는 해결사"
+      ],
       "chapter": 7,
       "location": "메인 스토리 · 제7장",
       "image": "images/visual-quiz/character-1pN_b4MNYDKTk9AKpwqgIZGSOHA3q-3A7.webp",
@@ -2126,6 +2342,48 @@
       "sourceImage": "https://drive.google.com/file/d/15RAoRVm2LFS1KLB96GlkLBElpxJm2tAO/view?usp=drivesdk"
     },
     {
+      "id": "character-1docTpcMH_CvhBqcdKBNF_KWwTYkoho-J",
+      "name": "가보옥 (과거)",
+      "aliases": [
+        "홍루",
+        "홍루 (과거)",
+        "가보옥"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1docTpcMH_CvhBqcdKBNF_KWwTYkoho-J.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1docTpcMH_CvhBqcdKBNF_KWwTYkoho-J/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1o0o2cI2hICc2gHaKe_adDS1SaLguavAp",
+      "name": "가보옥 (어린 시절)",
+      "aliases": [
+        "홍루",
+        "홍루 (어린 시절)",
+        "가보옥"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1o0o2cI2hICc2gHaKe_adDS1SaLguavAp.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1o0o2cI2hICc2gHaKe_adDS1SaLguavAp/view?usp=drivesdk"
+    },
+    {
+      "id": "character-17CiB2H6LbdSC0n0UNFumAf3HX_sYjk5n",
+      "name": "가시춘 (어린 시절)",
+      "aliases": [
+        "시춘",
+        "시춘 (어린 시절)",
+        "가시춘"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-17CiB2H6LbdSC0n0UNFumAf3HX_sYjk5n.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/17CiB2H6LbdSC0n0UNFumAf3HX_sYjk5n/view?usp=drivesdk"
+    },
+    {
       "id": "character-1Py1iFwB1lTPwOxLdmP5rPdUKiMgigq6A",
       "name": "가원춘",
       "aliases": [],
@@ -2134,6 +2392,34 @@
       "image": "images/visual-quiz/character-1Py1iFwB1lTPwOxLdmP5rPdUKiMgigq6A.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1Py1iFwB1lTPwOxLdmP5rPdUKiMgigq6A/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1YzOBKQHcEg79HOX8V_D1TxZoDfWIZyHd",
+      "name": "가정",
+      "aliases": [
+        "홍루 (아버지)",
+        "홍루의 아버지"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1YzOBKQHcEg79HOX8V_D1TxZoDfWIZyHd.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1YzOBKQHcEg79HOX8V_D1TxZoDfWIZyHd/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1dv3DuCutEI-xLBK3xso49moExRdtkcUa",
+      "name": "가치우 (과거)",
+      "aliases": [
+        "치우",
+        "치우 (추정) (과거)",
+        "가치우",
+        "공치우"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1dv3DuCutEI-xLBK3xso49moExRdtkcUa.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1dv3DuCutEI-xLBK3xso49moExRdtkcUa/view?usp=drivesdk"
     },
     {
       "id": "character-1uqeJ57sEdISsiAeWoH2ZHzn7vX5n7Oek",
@@ -2172,20 +2458,12 @@
       "sourceImage": "https://drive.google.com/file/d/1TuF-OQ4nJI1X4aTsgTIdu7jG5z7kAtbc/view?usp=drivesdk"
     },
     {
-      "id": "character-18pfG8imlymPx5AUtTah-xGEDNdmgvKu0",
-      "name": "공가 가주",
-      "aliases": [],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-18pfG8imlymPx5AUtTah-xGEDNdmgvKu0.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/18pfG8imlymPx5AUtTah-xGEDNdmgvKu0/view?usp=drivesdk"
-    },
-    {
       "id": "character-1HXoE85Ch8MYLfkt2rvevJ5sLH9qRSf5C",
-      "name": "공가 가주 (2)",
+      "name": "공사혜",
       "aliases": [
-        "공가 가주"
+        "공가 가주",
+        "공가 가주 (2)",
+        "공씨 가주"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2194,33 +2472,38 @@
       "sourceImage": "https://drive.google.com/file/d/1HXoE85Ch8MYLfkt2rvevJ5sLH9qRSf5C/view?usp=drivesdk"
     },
     {
-      "id": "character-1xClkANZisRxn_Wn46KZXNIK9CjL0ZFMX",
-      "name": "공가 사람 (1)",
+      "id": "character-18pfG8imlymPx5AUtTah-xGEDNdmgvKu0",
+      "name": "공우진",
       "aliases": [
-        "공가 사람"
+        "공가 가주",
+        "공씨 가주"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1xClkANZisRxn_Wn46KZXNIK9CjL0ZFMX.webp",
+      "image": "images/visual-quiz/character-18pfG8imlymPx5AUtTah-xGEDNdmgvKu0.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1xClkANZisRxn_Wn46KZXNIK9CjL0ZFMX/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/18pfG8imlymPx5AUtTah-xGEDNdmgvKu0/view?usp=drivesdk"
     },
     {
-      "id": "character-1gcsENx-Bz0AbiAdpOTjumNlt0h1Dd27E",
-      "name": "공가 사람 (2)",
+      "id": "character-1rmP9YNI9heoYKHeyt0IU5mJAcuhedLNt",
+      "name": "과묵한 하인",
       "aliases": [
-        "공가 사람"
+        "하인",
+        "하인 (1)",
+        "괴로워하는 하인"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1gcsENx-Bz0AbiAdpOTjumNlt0h1Dd27E.webp",
+      "image": "images/visual-quiz/character-1rmP9YNI9heoYKHeyt0IU5mJAcuhedLNt.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1gcsENx-Bz0AbiAdpOTjumNlt0h1Dd27E/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1rmP9YNI9heoYKHeyt0IU5mJAcuhedLNt/view?usp=drivesdk"
     },
     {
       "id": "character-1dyqrMX0RWVHFuUlwu2iu97V32er4VYDs",
-      "name": "괴인",
-      "aliases": [],
+      "name": "괴한",
+      "aliases": [
+        "괴인"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
       "image": "images/visual-quiz/character-1dyqrMX0RWVHFuUlwu2iu97V32er4VYDs.webp",
@@ -2240,36 +2523,56 @@
       "sourceImage": "https://drive.google.com/file/d/1ceMMIPS1H8eCzDx3zCJzOWuJJ7IyRVpw/view?usp=drivesdk"
     },
     {
-      "id": "character-11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG",
-      "name": "대옥",
-      "aliases": [],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1H7Ez83aFhkT62R5Le69LQOPjGaeftZlO",
-      "name": "대옥 (어린 시절)",
-      "aliases": [
-        "대옥"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1H7Ez83aFhkT62R5Le69LQOPjGaeftZlO.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1H7Ez83aFhkT62R5Le69LQOPjGaeftZlO/view?usp=drivesdk"
-    },
-    {
       "id": "character-1vnelVZhORlD-zOImFNITd87YuDbif0JW",
-      "name": "레이헝",
-      "aliases": [],
+      "name": "뇌횡",
+      "aliases": [
+        "레이헝"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
       "image": "images/visual-quiz/character-1vnelVZhORlD-zOImFNITd87YuDbif0JW.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1vnelVZhORlD-zOImFNITd87YuDbif0JW/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1L37HNYmofpvqbpSwZkBRBkBul9ftn_a2",
+      "name": "무심한 하인",
+      "aliases": [
+        "하인",
+        "하인 (4)",
+        "가모의 시종"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1L37HNYmofpvqbpSwZkBRBkBul9ftn_a2.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1L37HNYmofpvqbpSwZkBRBkBul9ftn_a2/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1ptZ3dVEO-4gjp3lYv4_4Uof2saEmyIFT",
+      "name": "반듯한 하인",
+      "aliases": [
+        "하인",
+        "하인 (2)"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1ptZ3dVEO-4gjp3lYv4_4Uof2saEmyIFT.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1ptZ3dVEO-4gjp3lYv4_4Uof2saEmyIFT/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1xClkANZisRxn_Wn46KZXNIK9CjL0ZFMX",
+      "name": "반발하는 주민",
+      "aliases": [
+        "공가 사람",
+        "공가 사람 (1)"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1xClkANZisRxn_Wn46KZXNIK9CjL0ZFMX.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1xClkANZisRxn_Wn46KZXNIK9CjL0ZFMX/view?usp=drivesdk"
     },
     {
       "id": "character-1pVmSuWsbUH8bKD2LRHVuQrlWjmzxQw_M",
@@ -2282,14 +2585,16 @@
       "sourceImage": "https://drive.google.com/file/d/1pVmSuWsbUH8bKD2LRHVuQrlWjmzxQw_M/view?usp=drivesdk"
     },
     {
-      "id": "character-1yys2GqQk_yXo-km5ZK0gZtDFHfrjGSyW",
-      "name": "보채",
-      "aliases": [],
+      "id": "character-1O4moijxnWVjLQJIJgWCcQGryhBud47g9",
+      "name": "불안해하는 사람",
+      "aliases": [
+        "H사 주민"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1yys2GqQk_yXo-km5ZK0gZtDFHfrjGSyW.webp",
+      "image": "images/visual-quiz/character-1O4moijxnWVjLQJIJgWCcQGryhBud47g9.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1yys2GqQk_yXo-km5ZK0gZtDFHfrjGSyW/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1O4moijxnWVjLQJIJgWCcQGryhBud47g9/view?usp=drivesdk"
     },
     {
       "id": "character-1O_Lo_KDYSMmdqVx5LAMdDaYUSrjbhDvc",
@@ -2302,10 +2607,27 @@
       "sourceImage": "https://drive.google.com/file/d/1O_Lo_KDYSMmdqVx5LAMdDaYUSrjbhDvc/view?usp=drivesdk"
     },
     {
-      "id": "character-1s8g3u5QPCBA2-uLnc0t2dLX7r4h1eFsV",
-      "name": "사가 병사 (1)",
+      "id": "character-11SKp2t58oM1vZakxmzvPuH6JeDtpaG3P",
+      "name": "사사정",
       "aliases": [
-        "사가 병사"
+        "사정"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-11SKp2t58oM1vZakxmzvPuH6JeDtpaG3P.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/11SKp2t58oM1vZakxmzvPuH6JeDtpaG3P/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1s8g3u5QPCBA2-uLnc0t2dLX7r4h1eFsV",
+      "name": "사씨 가문 세력원 (1)",
+      "aliases": [
+        "사가 병사",
+        "사가 병사 (1)",
+        "사씨 가문 세력원",
+        "세력원",
+        "관대한 세력원",
+        "냉철한 세력원"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2315,9 +2637,13 @@
     },
     {
       "id": "character-1l4x0SuAb9xWK_u18t8TU8zEoSNVbzVYr",
-      "name": "사가 병사 (2)",
+      "name": "사씨 가문 세력원 (2)",
       "aliases": [
-        "사가 병사"
+        "사가 병사",
+        "사가 병사 (2)",
+        "사씨 가문 세력원",
+        "세력원",
+        "불안한 세력원"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2327,9 +2653,11 @@
     },
     {
       "id": "character-1-Zb6eoC-YcliajJx95Y2rAtzF8bOQqNx",
-      "name": "사애화 (생존)",
+      "name": "사이화 (생존)",
       "aliases": [
-        "사애화"
+        "사애화",
+        "사애화 (생존)",
+        "사이화"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2338,14 +2666,16 @@
       "sourceImage": "https://drive.google.com/file/d/1-Zb6eoC-YcliajJx95Y2rAtzF8bOQqNx/view?usp=drivesdk"
     },
     {
-      "id": "character-11SKp2t58oM1vZakxmzvPuH6JeDtpaG3P",
-      "name": "사정",
-      "aliases": [],
+      "id": "character-1xC_JlIM88v9NBLkNIPKHPc6kxNGkal3a",
+      "name": "사화정",
+      "aliases": [
+        "화정"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-11SKp2t58oM1vZakxmzvPuH6JeDtpaG3P.webp",
+      "image": "images/visual-quiz/character-1xC_JlIM88v9NBLkNIPKHPc6kxNGkal3a.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/11SKp2t58oM1vZakxmzvPuH6JeDtpaG3P/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1xC_JlIM88v9NBLkNIPKHPc6kxNGkal3a/view?usp=drivesdk"
     },
     {
       "id": "character-1WEY1XP2NSeEMoJd_advleD3HRf1c9FqT",
@@ -2356,28 +2686,6 @@
       "image": "images/visual-quiz/character-1WEY1XP2NSeEMoJd_advleD3HRf1c9FqT.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1WEY1XP2NSeEMoJd_advleD3HRf1c9FqT/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1nZhNpDuS0r3ETVgY6bwMD3zc8PQOFLQB",
-      "name": "설가 병사",
-      "aliases": [],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1nZhNpDuS0r3ETVgY6bwMD3zc8PQOFLQB.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1nZhNpDuS0r3ETVgY6bwMD3zc8PQOFLQB/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1ee_1sV4VV92CPffVd24t3WKjzEc9qE3C",
-      "name": "설가 병사 (이름 있는 인물)",
-      "aliases": [
-        "설가 병사"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1ee_1sV4VV92CPffVd24t3WKjzEc9qE3C.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1ee_1sV4VV92CPffVd24t3WKjzEc9qE3C/view?usp=drivesdk"
     },
     {
       "id": "character-1R1sIZEJDCaAjutMpghomur9xvm31Sn3c",
@@ -2402,6 +2710,44 @@
       "sourceImage": "https://drive.google.com/file/d/1ZCqFofRNb3gmTTIQcnAQi3WaNUlt0uR5/view?usp=drivesdk"
     },
     {
+      "id": "character-1yys2GqQk_yXo-km5ZK0gZtDFHfrjGSyW",
+      "name": "설보차",
+      "aliases": [
+        "보채",
+        "보차"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1yys2GqQk_yXo-km5ZK0gZtDFHfrjGSyW.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1yys2GqQk_yXo-km5ZK0gZtDFHfrjGSyW/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1nZhNpDuS0r3ETVgY6bwMD3zc8PQOFLQB",
+      "name": "설씨 가문 사병",
+      "aliases": [
+        "설가 병사"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1nZhNpDuS0r3ETVgY6bwMD3zc8PQOFLQB.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1nZhNpDuS0r3ETVgY6bwMD3zc8PQOFLQB/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1ee_1sV4VV92CPffVd24t3WKjzEc9qE3C",
+      "name": "설씨 가문 사병 수장",
+      "aliases": [
+        "설가 병사",
+        "설가 병사 (이름 있는 인물)"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1ee_1sV4VV92CPffVd24t3WKjzEc9qE3C.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1ee_1sV4VV92CPffVd24t3WKjzEc9qE3C/view?usp=drivesdk"
+    },
+    {
       "id": "character-11wwm9VDSp14fkrj-AE-ut-tD0Iz6bCk1",
       "name": "습인",
       "aliases": [],
@@ -2410,18 +2756,6 @@
       "image": "images/visual-quiz/character-11wwm9VDSp14fkrj-AE-ut-tD0Iz6bCk1.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/11wwm9VDSp14fkrj-AE-ut-tD0Iz6bCk1/view?usp=drivesdk"
-    },
-    {
-      "id": "character-17CiB2H6LbdSC0n0UNFumAf3HX_sYjk5n",
-      "name": "시춘 (어린 시절)",
-      "aliases": [
-        "시춘"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-17CiB2H6LbdSC0n0UNFumAf3HX_sYjk5n.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/17CiB2H6LbdSC0n0UNFumAf3HX_sYjk5n/view?usp=drivesdk"
     },
     {
       "id": "character-1A2NMwg-p-kLwMoOIhda-qIdxkiOfIu2v",
@@ -2435,9 +2769,11 @@
     },
     {
       "id": "character-1-cjWvYjK24yRqe7gy-6ALo3DH0CfgNhT",
-      "name": "엄지 솔다토 (1)",
+      "name": "엄지 조직원 (1)",
       "aliases": [
-        "엄지 솔다토"
+        "엄지 솔다토",
+        "엄지 솔다토 (1)",
+        "엄지 조직원"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2447,9 +2783,11 @@
     },
     {
       "id": "character-1a9l460qjijKTYOtN-BXuHMe_GGcpzx6h",
-      "name": "엄지 솔다토 (2)",
+      "name": "엄지 조직원 (2)",
       "aliases": [
-        "엄지 솔다토"
+        "엄지 솔다토",
+        "엄지 솔다토 (2)",
+        "엄지 조직원"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2459,13 +2797,28 @@
     },
     {
       "id": "character-1_i50n1TWrK7FA-z_lv0wm4SywmJVOvvJ",
-      "name": "왕대인",
-      "aliases": [],
+      "name": "왕대위",
+      "aliases": [
+        "왕대인"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
       "image": "images/visual-quiz/character-1_i50n1TWrK7FA-z_lv0wm4SywmJVOvvJ.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1_i50n1TWrK7FA-z_lv0wm4SywmJVOvvJ/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1AyxrNJZiWXuHpQ3Wtb7rKnmoEWmaM8xt",
+      "name": "왕부인",
+      "aliases": [
+        "홍루 (어머니)",
+        "홍루의 어머니"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1AyxrNJZiWXuHpQ3Wtb7rKnmoEWmaM8xt.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1AyxrNJZiWXuHpQ3Wtb7rKnmoEWmaM8xt/view?usp=drivesdk"
     },
     {
       "id": "character-1O759x9F_kSM_xdt0o9-GfUnUTwrATI9o",
@@ -2479,8 +2832,10 @@
     },
     {
       "id": "character-1CEuYPTFPAHQaMCxjQILK8PT2_iRXVLxW",
-      "name": "자우",
-      "aliases": [],
+      "name": "왕자우",
+      "aliases": [
+        "자우"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
       "image": "images/visual-quiz/character-1CEuYPTFPAHQaMCxjQILK8PT2_iRXVLxW.webp",
@@ -2489,8 +2844,10 @@
     },
     {
       "id": "character-1-4BGhY_GjilICP3Eeesh7Y922BRcqMFX",
-      "name": "청산",
-      "aliases": [],
+      "name": "왕청산",
+      "aliases": [
+        "청산"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
       "image": "images/visual-quiz/character-1-4BGhY_GjilICP3Eeesh7Y922BRcqMFX.webp",
@@ -2498,9 +2855,50 @@
       "sourceImage": "https://drive.google.com/file/d/1-4BGhY_GjilICP3Eeesh7Y922BRcqMFX/view?usp=drivesdk"
     },
     {
+      "id": "character-1gcsENx-Bz0AbiAdpOTjumNlt0h1Dd27E",
+      "name": "의아해하는 주민",
+      "aliases": [
+        "공가 사람",
+        "공가 사람 (2)"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1gcsENx-Bz0AbiAdpOTjumNlt0h1Dd27E.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1gcsENx-Bz0AbiAdpOTjumNlt0h1Dd27E/view?usp=drivesdk"
+    },
+    {
+      "id": "character-11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG",
+      "name": "임대옥",
+      "aliases": [
+        "대옥"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/11aa6UbYNFP_oKWprdo9oZppZ2Zxg4XAG/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1H7Ez83aFhkT62R5Le69LQOPjGaeftZlO",
+      "name": "임대옥 (어린 시절)",
+      "aliases": [
+        "대옥",
+        "대옥 (어린 시절)",
+        "임대옥"
+      ],
+      "chapter": 8,
+      "location": "메인 스토리 · 제8장",
+      "image": "images/visual-quiz/character-1H7Ez83aFhkT62R5Le69LQOPjGaeftZlO.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1H7Ez83aFhkT62R5Le69LQOPjGaeftZlO/view?usp=drivesdk"
+    },
+    {
       "id": "character-1IvivT3yM1iLyYoqSsZqMwgeS4fDr0iIB",
-      "name": "취객",
-      "aliases": [],
+      "name": "취수야객",
+      "aliases": [
+        "취객"
+      ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
       "image": "images/visual-quiz/character-1IvivT3yM1iLyYoqSsZqMwgeS4fDr0iIB.webp",
@@ -2508,64 +2906,17 @@
       "sourceImage": "https://drive.google.com/file/d/1IvivT3yM1iLyYoqSsZqMwgeS4fDr0iIB/view?usp=drivesdk"
     },
     {
-      "id": "character-1dv3DuCutEI-xLBK3xso49moExRdtkcUa",
-      "name": "치우 (추정) (과거)",
+      "id": "character-1BGm7uCXLIn9HkFn48N-741xISuIW9zgN",
+      "name": "피주머니 (2)",
       "aliases": [
-        "치우"
+        "혈액 주머니",
+        "피주머니"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1dv3DuCutEI-xLBK3xso49moExRdtkcUa.webp",
+      "image": "images/visual-quiz/character-1BGm7uCXLIn9HkFn48N-741xISuIW9zgN.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1dv3DuCutEI-xLBK3xso49moExRdtkcUa/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1rmP9YNI9heoYKHeyt0IU5mJAcuhedLNt",
-      "name": "하인 (1)",
-      "aliases": [
-        "하인"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1rmP9YNI9heoYKHeyt0IU5mJAcuhedLNt.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1rmP9YNI9heoYKHeyt0IU5mJAcuhedLNt/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1ptZ3dVEO-4gjp3lYv4_4Uof2saEmyIFT",
-      "name": "하인 (2)",
-      "aliases": [
-        "하인"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1ptZ3dVEO-4gjp3lYv4_4Uof2saEmyIFT.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1ptZ3dVEO-4gjp3lYv4_4Uof2saEmyIFT/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1fJP_mVYvU4EVq6YkxIWenV0loYi2ihgK",
-      "name": "하인 (3)",
-      "aliases": [
-        "하인"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1fJP_mVYvU4EVq6YkxIWenV0loYi2ihgK.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1fJP_mVYvU4EVq6YkxIWenV0loYi2ihgK/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1L37HNYmofpvqbpSwZkBRBkBul9ftn_a2",
-      "name": "하인 (4)",
-      "aliases": [
-        "하인"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1L37HNYmofpvqbpSwZkBRBkBul9ftn_a2.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1L37HNYmofpvqbpSwZkBRBkBul9ftn_a2/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1BGm7uCXLIn9HkFn48N-741xISuIW9zgN/view?usp=drivesdk"
     },
     {
       "id": "character-1pCnQopWl5sB3XQYjKqB2i4WJkxOx8nfg",
@@ -2578,72 +2929,44 @@
       "sourceImage": "https://drive.google.com/file/d/1pCnQopWl5sB3XQYjKqB2i4WJkxOx8nfg/view?usp=drivesdk"
     },
     {
-      "id": "character-1BGm7uCXLIn9HkFn48N-741xISuIW9zgN",
-      "name": "혈액 주머니",
-      "aliases": [],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1BGm7uCXLIn9HkFn48N-741xISuIW9zgN.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1BGm7uCXLIn9HkFn48N-741xISuIW9zgN/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1docTpcMH_CvhBqcdKBNF_KWwTYkoho-J",
-      "name": "홍루 (과거)",
+      "id": "character-14K1odyvEeSRBZsZVyFRJtpC2VlkIxqGo",
+      "name": "홍원의 죄수",
       "aliases": [
-        "홍루"
+        "H사 죄수"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1docTpcMH_CvhBqcdKBNF_KWwTYkoho-J.webp",
+      "image": "images/visual-quiz/character-14K1odyvEeSRBZsZVyFRJtpC2VlkIxqGo.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1docTpcMH_CvhBqcdKBNF_KWwTYkoho-J/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/14K1odyvEeSRBZsZVyFRJtpC2VlkIxqGo/view?usp=drivesdk"
     },
     {
-      "id": "character-1YzOBKQHcEg79HOX8V_D1TxZoDfWIZyHd",
-      "name": "홍루 (아버지)",
+      "id": "character-1VASnu0Kq3cg648W-GHpyw0hkipwAmwT2",
+      "name": "홍원의 죄수 (과거)",
       "aliases": [
-        "홍루"
+        "H사 죄수",
+        "H사 죄수 (과거)",
+        "홍원의 죄수"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1YzOBKQHcEg79HOX8V_D1TxZoDfWIZyHd.webp",
+      "image": "images/visual-quiz/character-1VASnu0Kq3cg648W-GHpyw0hkipwAmwT2.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1YzOBKQHcEg79HOX8V_D1TxZoDfWIZyHd/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1VASnu0Kq3cg648W-GHpyw0hkipwAmwT2/view?usp=drivesdk"
     },
     {
-      "id": "character-1o0o2cI2hICc2gHaKe_adDS1SaLguavAp",
-      "name": "홍루 (어린 시절)",
+      "id": "character-1fJP_mVYvU4EVq6YkxIWenV0loYi2ihgK",
+      "name": "화내는 하인",
       "aliases": [
-        "홍루"
+        "하인",
+        "하인 (3)",
+        "바빠보이는 시종"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1o0o2cI2hICc2gHaKe_adDS1SaLguavAp.webp",
+      "image": "images/visual-quiz/character-1fJP_mVYvU4EVq6YkxIWenV0loYi2ihgK.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1o0o2cI2hICc2gHaKe_adDS1SaLguavAp/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1AyxrNJZiWXuHpQ3Wtb7rKnmoEWmaM8xt",
-      "name": "홍루 (어머니)",
-      "aliases": [
-        "홍루"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1AyxrNJZiWXuHpQ3Wtb7rKnmoEWmaM8xt.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1AyxrNJZiWXuHpQ3Wtb7rKnmoEWmaM8xt/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1xC_JlIM88v9NBLkNIPKHPc6kxNGkal3a",
-      "name": "화정",
-      "aliases": [],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1xC_JlIM88v9NBLkNIPKHPc6kxNGkal3a.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1xC_JlIM88v9NBLkNIPKHPc6kxNGkal3a/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1fJP_mVYvU4EVq6YkxIWenV0loYi2ihgK/view?usp=drivesdk"
     },
     {
       "id": "character-1sD_qCHxMtJfmi6gZSlkVCbeLk9PXiGCb",
@@ -2669,7 +2992,8 @@
       "id": "character-13BypBPlFWaIrg9Gpa8zkRwWssvFVmafB",
       "name": "H사 원로 (1)",
       "aliases": [
-        "H사 원로"
+        "H사 원로",
+        "어르신"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2681,7 +3005,8 @@
       "id": "character-1B3gj-d4s41EZXRzfZnOlLiRnwS2XflCE",
       "name": "H사 원로 (2)",
       "aliases": [
-        "H사 원로"
+        "H사 원로",
+        "어르신"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2693,7 +3018,8 @@
       "id": "character-1B8MdTJfbqYsdDNcs-p9XXWHnnWs8RyZX",
       "name": "H사 원로 (3)",
       "aliases": [
-        "H사 원로"
+        "H사 원로",
+        "어르신"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2705,7 +3031,8 @@
       "id": "character-1pBbdNGU97gJhIlo2x46QsjpN50Taj_HU",
       "name": "H사 원로 (4)",
       "aliases": [
-        "H사 원로"
+        "H사 원로",
+        "어르신"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2717,7 +3044,8 @@
       "id": "character-1Lw1Sd7IYEXFrCTrHNOXeYV5ozxIJZlV-",
       "name": "H사 원로 (5)",
       "aliases": [
-        "H사 원로"
+        "H사 원로",
+        "어르신"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2729,7 +3057,8 @@
       "id": "character-1A-CGWDV1myMqV35TxtdxQZ7jEUndrLvL",
       "name": "H사 원로 (6)",
       "aliases": [
-        "H사 원로"
+        "H사 원로",
+        "어르신"
       ],
       "chapter": 8,
       "location": "메인 스토리 · 제8장",
@@ -2738,102 +3067,16 @@
       "sourceImage": "https://drive.google.com/file/d/1A-CGWDV1myMqV35TxtdxQZ7jEUndrLvL/view?usp=drivesdk"
     },
     {
-      "id": "character-14K1odyvEeSRBZsZVyFRJtpC2VlkIxqGo",
-      "name": "H사 죄수",
-      "aliases": [],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-14K1odyvEeSRBZsZVyFRJtpC2VlkIxqGo.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/14K1odyvEeSRBZsZVyFRJtpC2VlkIxqGo/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1VASnu0Kq3cg648W-GHpyw0hkipwAmwT2",
-      "name": "H사 죄수 (과거)",
-      "aliases": [
-        "H사 죄수"
-      ],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1VASnu0Kq3cg648W-GHpyw0hkipwAmwT2.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1VASnu0Kq3cg648W-GHpyw0hkipwAmwT2/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1O4moijxnWVjLQJIJgWCcQGryhBud47g9",
-      "name": "H사 주민",
-      "aliases": [],
-      "chapter": 8,
-      "location": "메인 스토리 · 제8장",
-      "image": "images/visual-quiz/character-1O4moijxnWVjLQJIJgWCcQGryhBud47g9.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1O4moijxnWVjLQJIJgWCcQGryhBud47g9/view?usp=drivesdk"
-    },
-    {
       "id": "character-1tZoCW9xskB6XhqoPml1WpBc1gphuM7M9",
-      "name": "검지 수행자",
-      "aliases": [],
+      "name": "검지 대행자",
+      "aliases": [
+        "대행자"
+      ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
       "image": "images/visual-quiz/character-1tZoCW9xskB6XhqoPml1WpBc1gphuM7M9.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1tZoCW9xskB6XhqoPml1WpBc1gphuM7M9/view?usp=drivesdk"
-    },
-    {
-      "id": "character-15lvH1Fddby9op1XMG080M0z5ktpj53H_",
-      "name": "검지 아버지",
-      "aliases": [],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-15lvH1Fddby9op1XMG080M0z5ktpj53H_.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/15lvH1Fddby9op1XMG080M0z5ktpj53H_/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1L_epuUCkXT7-CYvHeNEBkqUPAsqRF2m0",
-      "name": "검지 아버지 (2)",
-      "aliases": [
-        "검지 아버지"
-      ],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1L_epuUCkXT7-CYvHeNEBkqUPAsqRF2m0.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1L_epuUCkXT7-CYvHeNEBkqUPAsqRF2m0/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1S1pYuSTfZWmz6-p0CrG27QrOn4GLDtd0",
-      "name": "검지 아이",
-      "aliases": [],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1S1pYuSTfZWmz6-p0CrG27QrOn4GLDtd0.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1S1pYuSTfZWmz6-p0CrG27QrOn4GLDtd0/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1s4wA_mU7rVcRZw8U6zdd-EAZzKyUcH4x",
-      "name": "검지 아이 (2)",
-      "aliases": [
-        "검지 아이"
-      ],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1s4wA_mU7rVcRZw8U6zdd-EAZzKyUcH4x.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1s4wA_mU7rVcRZw8U6zdd-EAZzKyUcH4x/view?usp=drivesdk"
-    },
-    {
-      "id": "character-10sHIUEJCD-tE3Fl8mPlqBOgF_OBwGpuZ",
-      "name": "그레고르 (왕)",
-      "aliases": [
-        "그레고르"
-      ],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-10sHIUEJCD-tE3Fl8mPlqBOgF_OBwGpuZ.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/10sHIUEJCD-tE3Fl8mPlqBOgF_OBwGpuZ/view?usp=drivesdk"
     },
     {
       "id": "character-1dtTLPI9UhaA6xWJUlgGhICRkEmaHpqhR",
@@ -2858,14 +3101,71 @@
       "sourceImage": "https://drive.google.com/file/d/1RG3x7U5d742drwMcHS7eVymTGHrBqG-_/view?usp=drivesdk"
     },
     {
-      "id": "character-1DY34t_SEZ7ItPbKuYlJkuKxWDVTeVtWj",
-      "name": "료슈",
-      "aliases": [],
+      "id": "character-1iG2Kt9xlliZoP4LcMqZTQy3Sd3Cp7W9M",
+      "name": "렌",
+      "aliases": [
+        "소지 아이",
+        "소지 제자"
+      ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1DY34t_SEZ7ItPbKuYlJkuKxWDVTeVtWj.webp",
+      "image": "images/visual-quiz/character-1iG2Kt9xlliZoP4LcMqZTQy3Sd3Cp7W9M.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1DY34t_SEZ7ItPbKuYlJkuKxWDVTeVtWj/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1iG2Kt9xlliZoP4LcMqZTQy3Sd3Cp7W9M/view?usp=drivesdk"
+    },
+    {
+      "id": "character-13hgdsK-h6M-nccJBEMub2vDAvt-j3uEM",
+      "name": "루치오",
+      "aliases": [
+        "엄지 아이",
+        "엄지 제자"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-13hgdsK-h6M-nccJBEMub2vDAvt-j3uEM.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/13hgdsK-h6M-nccJBEMub2vDAvt-j3uEM/view?usp=drivesdk"
+    },
+    {
+      "id": "character-15lvH1Fddby9op1XMG080M0z5ktpj53H_",
+      "name": "뤼엔",
+      "aliases": [
+        "검지 아버지",
+        "검지 아비"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-15lvH1Fddby9op1XMG080M0z5ktpj53H_.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/15lvH1Fddby9op1XMG080M0z5ktpj53H_/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1L_epuUCkXT7-CYvHeNEBkqUPAsqRF2m0",
+      "name": "뤼엔 (2)",
+      "aliases": [
+        "검지 아버지",
+        "검지 아버지 (2)",
+        "뤼엔",
+        "검지 아비"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1L_epuUCkXT7-CYvHeNEBkqUPAsqRF2m0.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1L_epuUCkXT7-CYvHeNEBkqUPAsqRF2m0/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1UlDx7pKsFJp3QceobwpE3mbvr7J75-PG",
+      "name": "마티아스",
+      "aliases": [
+        "중지 아버지",
+        "중지 아비"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1UlDx7pKsFJp3QceobwpE3mbvr7J75-PG.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1UlDx7pKsFJp3QceobwpE3mbvr7J75-PG/view?usp=drivesdk"
     },
     {
       "id": "character-18efuZew0FZR1RX_79OuAYrxCHdq_Pem3",
@@ -2880,6 +3180,19 @@
       "sourceImage": "https://drive.google.com/file/d/18efuZew0FZR1RX_79OuAYrxCHdq_Pem3/view?usp=drivesdk"
     },
     {
+      "id": "character-1S4ofS6fyaSA6x5vLXgnmM-xGeYoMTi-Q",
+      "name": "발렌치나",
+      "aliases": [
+        "엄지 아버지",
+        "엄지 아비"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1S4ofS6fyaSA6x5vLXgnmM-xGeYoMTi-Q.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1S4ofS6fyaSA6x5vLXgnmM-xGeYoMTi-Q/view?usp=drivesdk"
+    },
+    {
       "id": "character-14LxRz97RvSGKUc3LSlNWhskmoWhRNbXy",
       "name": "베스파",
       "aliases": [],
@@ -2890,24 +3203,76 @@
       "sourceImage": "https://drive.google.com/file/d/14LxRz97RvSGKUc3LSlNWhskmoWhRNbXy/view?usp=drivesdk"
     },
     {
-      "id": "character-1U3Dr5BIzoIxIOt8T5zyKt_hBsbkOeOUD",
-      "name": "소지 아버지",
-      "aliases": [],
+      "id": "character-1kjwKlMaGXkC420oJsBGGSjiJwlsxAkxW",
+      "name": "벼락인간",
+      "aliases": [
+        "와제트",
+        "와제트 (병사)",
+        "LCA 대원"
+      ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1U3Dr5BIzoIxIOt8T5zyKt_hBsbkOeOUD.webp",
+      "image": "images/visual-quiz/character-1kjwKlMaGXkC420oJsBGGSjiJwlsxAkxW.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1U3Dr5BIzoIxIOt8T5zyKt_hBsbkOeOUD/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1kjwKlMaGXkC420oJsBGGSjiJwlsxAkxW/view?usp=drivesdk"
     },
     {
-      "id": "character-1iG2Kt9xlliZoP4LcMqZTQy3Sd3Cp7W9M",
-      "name": "소지 아이",
-      "aliases": [],
+      "id": "character-1S1pYuSTfZWmz6-p0CrG27QrOn4GLDtd0",
+      "name": "소라",
+      "aliases": [
+        "검지 아이",
+        "검지 제자"
+      ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1iG2Kt9xlliZoP4LcMqZTQy3Sd3Cp7W9M.webp",
+      "image": "images/visual-quiz/character-1S1pYuSTfZWmz6-p0CrG27QrOn4GLDtd0.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1iG2Kt9xlliZoP4LcMqZTQy3Sd3Cp7W9M/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1S1pYuSTfZWmz6-p0CrG27QrOn4GLDtd0/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1s4wA_mU7rVcRZw8U6zdd-EAZzKyUcH4x",
+      "name": "소라 (2)",
+      "aliases": [
+        "검지 아이",
+        "검지 아이 (2)",
+        "소라",
+        "검지 제자"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1s4wA_mU7rVcRZw8U6zdd-EAZzKyUcH4x.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1s4wA_mU7rVcRZw8U6zdd-EAZzKyUcH4x/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1pit5WM6TEgLi42Q3EAKzMhJQZFKzsg5K",
+      "name": "시체로 만들어진 인형 (1)",
+      "aliases": [
+        "작은 인형",
+        "작은 인형 (1)",
+        "시체로 만들어진 인형",
+        "시체 인형"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1pit5WM6TEgLi42Q3EAKzMhJQZFKzsg5K.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1pit5WM6TEgLi42Q3EAKzMhJQZFKzsg5K/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1fEm0iUwsgirez0IbSNxJhvUHmH8iNOxc",
+      "name": "시체로 만들어진 인형 (2)",
+      "aliases": [
+        "작은 인형",
+        "작은 인형 (2)",
+        "시체로 만들어진 인형",
+        "시체 인형"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1fEm0iUwsgirez0IbSNxJhvUHmH8iNOxc.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1fEm0iUwsgirez0IbSNxJhvUHmH8iNOxc/view?usp=drivesdk"
     },
     {
       "id": "character-1eO7yPsUxncUF4KjiR9AG_MMZ6p08_av5",
@@ -2923,8 +3288,10 @@
     },
     {
       "id": "character-1U9Ugvibhr8P4y-r_hxwjQuaXmUi-iwGN",
-      "name": "아뢰야",
-      "aliases": [],
+      "name": "아라야",
+      "aliases": [
+        "아뢰야"
+      ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
       "image": "images/visual-quiz/character-1U9Ugvibhr8P4y-r_hxwjQuaXmUi-iwGN.webp",
@@ -2933,9 +3300,11 @@
     },
     {
       "id": "character-19YlFA6p0i_bs_TG5UNHDFv6t0FzkVmrM",
-      "name": "아뢰야 (10대)",
+      "name": "아라야 (10대)",
       "aliases": [
-        "아뢰야"
+        "아뢰야",
+        "아뢰야 (10대)",
+        "아라야"
       ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
@@ -2945,9 +3314,11 @@
     },
     {
       "id": "character-1idZvGpdQdDb6hEgAm4jp3bViiCFM2tjV",
-      "name": "아뢰야 (2)",
+      "name": "아라야 (2)",
       "aliases": [
-        "아뢰야"
+        "아뢰야",
+        "아뢰야 (2)",
+        "아라야"
       ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
@@ -2957,9 +3328,11 @@
     },
     {
       "id": "character-1QlYbQk0op-dM-OuGVH_-0oqx6e0QAL70",
-      "name": "아뢰야 (20대)",
+      "name": "아라야 (20대)",
       "aliases": [
-        "아뢰야"
+        "아뢰야",
+        "아뢰야 (20대)",
+        "아라야"
       ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
@@ -2969,9 +3342,11 @@
     },
     {
       "id": "character-1DG_eX3g7ST6Qw5Hdi173RIPJhdsyJ_85",
-      "name": "아뢰야 (정장 2)",
+      "name": "아라야 (정장 2)",
       "aliases": [
-        "아뢰야"
+        "아뢰야",
+        "아뢰야 (정장 2)",
+        "아라야"
       ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
@@ -2981,15 +3356,47 @@
     },
     {
       "id": "character-1N14mZVWu3d_Vpp8ZypRwyelsVga5Hnb1",
-      "name": "아뢰야 (정장)",
+      "name": "아라야 (정장)",
       "aliases": [
-        "아뢰야"
+        "아뢰야",
+        "아뢰야 (정장)",
+        "아라야"
       ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
       "image": "images/visual-quiz/character-1N14mZVWu3d_Vpp8ZypRwyelsVga5Hnb1.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1N14mZVWu3d_Vpp8ZypRwyelsVga5Hnb1/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1mU_hMxfLDPoWyJzD-Hw15CbaAXT3ll5p",
+      "name": "알비나 (1)",
+      "aliases": [
+        "약지 아이",
+        "약지 아이 (1)",
+        "알비나",
+        "약지 제자"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1mU_hMxfLDPoWyJzD-Hw15CbaAXT3ll5p.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1mU_hMxfLDPoWyJzD-Hw15CbaAXT3ll5p/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1em9gYMWWsAXZnjtPNKCYFS8DVYr5MaaD",
+      "name": "알비나 (2)",
+      "aliases": [
+        "약지 아이",
+        "약지 아이 (2)",
+        "알비나",
+        "약지 제자"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1em9gYMWWsAXZnjtPNKCYFS8DVYr5MaaD.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1em9gYMWWsAXZnjtPNKCYFS8DVYr5MaaD/view?usp=drivesdk"
     },
     {
       "id": "character-1JJ_Aepv_-L-bZkm_GwNHuJLnJ4orfh7w",
@@ -3004,60 +3411,6 @@
       "sourceImage": "https://drive.google.com/file/d/1JJ_Aepv_-L-bZkm_GwNHuJLnJ4orfh7w/view?usp=drivesdk"
     },
     {
-      "id": "character-1NDRa5A1Y9wi5fLsm8cNsoZWKYH2pe6el",
-      "name": "약지 아버지",
-      "aliases": [],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1NDRa5A1Y9wi5fLsm8cNsoZWKYH2pe6el.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1NDRa5A1Y9wi5fLsm8cNsoZWKYH2pe6el/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1mU_hMxfLDPoWyJzD-Hw15CbaAXT3ll5p",
-      "name": "약지 아이 (1)",
-      "aliases": [
-        "약지 아이"
-      ],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1mU_hMxfLDPoWyJzD-Hw15CbaAXT3ll5p.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1mU_hMxfLDPoWyJzD-Hw15CbaAXT3ll5p/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1em9gYMWWsAXZnjtPNKCYFS8DVYr5MaaD",
-      "name": "약지 아이 (2)",
-      "aliases": [
-        "약지 아이"
-      ],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1em9gYMWWsAXZnjtPNKCYFS8DVYr5MaaD.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1em9gYMWWsAXZnjtPNKCYFS8DVYr5MaaD/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1S4ofS6fyaSA6x5vLXgnmM-xGeYoMTi-Q",
-      "name": "엄지 아버지",
-      "aliases": [],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1S4ofS6fyaSA6x5vLXgnmM-xGeYoMTi-Q.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1S4ofS6fyaSA6x5vLXgnmM-xGeYoMTi-Q/view?usp=drivesdk"
-    },
-    {
-      "id": "character-13hgdsK-h6M-nccJBEMub2vDAvt-j3uEM",
-      "name": "엄지 아이",
-      "aliases": [],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-13hgdsK-h6M-nccJBEMub2vDAvt-j3uEM.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/13hgdsK-h6M-nccJBEMub2vDAvt-j3uEM/view?usp=drivesdk"
-    },
-    {
       "id": "character-1lpptlpHy1RjWG4MNS-Z7DK2X6GRluOZP",
       "name": "에즈라",
       "aliases": [],
@@ -3066,30 +3419,6 @@
       "image": "images/visual-quiz/character-1lpptlpHy1RjWG4MNS-Z7DK2X6GRluOZP.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1lpptlpHy1RjWG4MNS-Z7DK2X6GRluOZP/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1kjwKlMaGXkC420oJsBGGSjiJwlsxAkxW",
-      "name": "와제트 (병사)",
-      "aliases": [
-        "와제트"
-      ],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1kjwKlMaGXkC420oJsBGGSjiJwlsxAkxW.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1kjwKlMaGXkC420oJsBGGSjiJwlsxAkxW/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1WcyiyXPQYWerI_fuI9iaONjMI2cgoo9d",
-      "name": "와제트 (정예)",
-      "aliases": [
-        "와제트"
-      ],
-      "chapter": 9,
-      "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1WcyiyXPQYWerI_fuI9iaONjMI2cgoo9d.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1WcyiyXPQYWerI_fuI9iaONjMI2cgoo9d/view?usp=drivesdk"
     },
     {
       "id": "character-1eacj2yTgDPzg15v583mWSJggvYCaArlY",
@@ -3114,43 +3443,67 @@
       "sourceImage": "https://drive.google.com/file/d/1srt9ZmgQi6JaUSeaoaw2Cp2Iop3utdP-/view?usp=drivesdk"
     },
     {
-      "id": "character-1pit5WM6TEgLi42Q3EAKzMhJQZFKzsg5K",
-      "name": "작은 인형 (1)",
+      "id": "character-1DY34t_SEZ7ItPbKuYlJkuKxWDVTeVtWj",
+      "name": "요시히데 (3)",
       "aliases": [
-        "작은 인형"
+        "료슈",
+        "요시히데"
       ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1pit5WM6TEgLi42Q3EAKzMhJQZFKzsg5K.webp",
+      "image": "images/visual-quiz/character-1DY34t_SEZ7ItPbKuYlJkuKxWDVTeVtWj.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1pit5WM6TEgLi42Q3EAKzMhJQZFKzsg5K/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1DY34t_SEZ7ItPbKuYlJkuKxWDVTeVtWj/view?usp=drivesdk"
     },
     {
-      "id": "character-1fEm0iUwsgirez0IbSNxJhvUHmH8iNOxc",
-      "name": "작은 인형 (2)",
+      "id": "character-1WcyiyXPQYWerI_fuI9iaONjMI2cgoo9d",
+      "name": "자밀라",
       "aliases": [
-        "작은 인형"
+        "와제트",
+        "와제트 (정예)",
+        "우제트",
+        "우제트 선봉팀"
       ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1fEm0iUwsgirez0IbSNxJhvUHmH8iNOxc.webp",
+      "image": "images/visual-quiz/character-1WcyiyXPQYWerI_fuI9iaONjMI2cgoo9d.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1fEm0iUwsgirez0IbSNxJhvUHmH8iNOxc/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1WcyiyXPQYWerI_fuI9iaONjMI2cgoo9d/view?usp=drivesdk"
     },
     {
-      "id": "character-1UlDx7pKsFJp3QceobwpE3mbvr7J75-PG",
-      "name": "중지 아버지",
-      "aliases": [],
+      "id": "character-1U3Dr5BIzoIxIOt8T5zyKt_hBsbkOeOUD",
+      "name": "지혜성",
+      "aliases": [
+        "소지 아버지",
+        "소지 아비"
+      ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
-      "image": "images/visual-quiz/character-1UlDx7pKsFJp3QceobwpE3mbvr7J75-PG.webp",
+      "image": "images/visual-quiz/character-1U3Dr5BIzoIxIOt8T5zyKt_hBsbkOeOUD.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1UlDx7pKsFJp3QceobwpE3mbvr7J75-PG/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1U3Dr5BIzoIxIOt8T5zyKt_hBsbkOeOUD/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1NDRa5A1Y9wi5fLsm8cNsoZWKYH2pe6el",
+      "name": "칼리스토",
+      "aliases": [
+        "약지 아버지",
+        "약지 아비"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-1NDRa5A1Y9wi5fLsm8cNsoZWKYH2pe6el.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1NDRa5A1Y9wi5fLsm8cNsoZWKYH2pe6el/view?usp=drivesdk"
     },
     {
       "id": "character-1RVjQOtLukx19hnjWws2vnPp1--sy5kCP",
-      "name": "중지 아이",
-      "aliases": [],
+      "name": "키라 (중지 제자)",
+      "aliases": [
+        "중지 아이",
+        "키라",
+        "중지 제자"
+      ],
       "chapter": 9,
       "location": "메인 스토리 · 제9장",
       "image": "images/visual-quiz/character-1RVjQOtLukx19hnjWws2vnPp1--sy5kCP.webp",
@@ -3168,6 +3521,19 @@
       "image": "images/visual-quiz/character-1E95KrJblZhXZks5I6To806rtgpIUCQ1b.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1E95KrJblZhXZks5I6To806rtgpIUCQ1b/view?usp=drivesdk"
+    },
+    {
+      "id": "character-10sHIUEJCD-tE3Fl8mPlqBOgF_OBwGpuZ",
+      "name": "UNGEZIEFER KAISER",
+      "aliases": [
+        "그레고르",
+        "그레고르 (왕)"
+      ],
+      "chapter": 9,
+      "location": "메인 스토리 · 제9장",
+      "image": "images/visual-quiz/character-10sHIUEJCD-tE3Fl8mPlqBOgF_OBwGpuZ.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/10sHIUEJCD-tE3Fl8mPlqBOgF_OBwGpuZ/view?usp=drivesdk"
     },
     {
       "id": "character-wiki-3f-floor-manager",
@@ -3194,18 +3560,6 @@
       "sourceImage": "https://drive.google.com/file/d/17PD6oNoLj-PZt1DJPd8dYGEeW3AvUUva/view?usp=drivesdk"
     },
     {
-      "id": "character-11bdVWVuFcA1Aoz4Yp596h0yBA3Q5I4ww",
-      "name": "가위 (3F)",
-      "aliases": [
-        "가위"
-      ],
-      "chapter": 10,
-      "location": "메인 스토리 · 제10장",
-      "image": "images/visual-quiz/character-11bdVWVuFcA1Aoz4Yp596h0yBA3Q5I4ww.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/11bdVWVuFcA1Aoz4Yp596h0yBA3Q5I4ww/view?usp=drivesdk"
-    },
-    {
       "id": "character-1Gv08kgEMPCrGLBhEK0mr1ACGqmmoYJ8T",
       "name": "가죽 괴물 (B3F)",
       "aliases": [
@@ -3226,6 +3580,19 @@
       "image": "images/visual-quiz/character-wiki-the-warden.webp",
       "hints": [],
       "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:The_Warden_StoryLog.png"
+    },
+    {
+      "id": "character-1xqY_5CI1gDrSgtAmAEvDNm7_DFVz-aNd",
+      "name": "검사",
+      "aliases": [
+        "N사 인물",
+        "N사 검사"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-1xqY_5CI1gDrSgtAmAEvDNm7_DFVz-aNd.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1xqY_5CI1gDrSgtAmAEvDNm7_DFVz-aNd/view?usp=drivesdk"
     },
     {
       "id": "character-1wt__ax7KbMCQOT1-MHWP8VoMI2AI4XqC",
@@ -3284,19 +3651,6 @@
       "image": "images/visual-quiz/character-13w4x6G6skn4rcxLG8qjs0GHp8YXjxBZC.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/13w4x6G6skn4rcxLG8qjs0GHp8YXjxBZC/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J",
-      "name": "네 다리 (4F)",
-      "aliases": [
-        "네 다리",
-        "포레그"
-      ],
-      "chapter": 10,
-      "location": "메인 스토리 · 제10장",
-      "image": "images/visual-quiz/character-1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J/view?usp=drivesdk"
     },
     {
       "id": "character-12jiBcmulyU-ms3J5GsF-HDbC0S100VHc",
@@ -3370,18 +3724,6 @@
       "sourceImage": "https://drive.google.com/file/d/1p_YfoxaNBuRHjz2NYhAdg4QhL4Xttaiv/view?usp=drivesdk"
     },
     {
-      "id": "character-1jCZ1BAQjvbBBY3q96_EdhC9iH66OLkEw",
-      "name": "루주 돔 (3F, 이전)",
-      "aliases": [
-        "루주 돔"
-      ],
-      "chapter": 10,
-      "location": "메인 스토리 · 제10장",
-      "image": "images/visual-quiz/character-1jCZ1BAQjvbBBY3q96_EdhC9iH66OLkEw.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1jCZ1BAQjvbBBY3q96_EdhC9iH66OLkEw/view?usp=drivesdk"
-    },
-    {
       "id": "character-1k26ncQXLHazVDS_3Tf_-4TC_-olh5FOv",
       "name": "루주 신발 (4F)",
       "aliases": [
@@ -3416,6 +3758,20 @@
       "image": "images/visual-quiz/character-wiki-brand-director.webp",
       "hints": [],
       "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Brand_Director_StoryLog.png"
+    },
+    {
+      "id": "character-1jCZ1BAQjvbBBY3q96_EdhC9iH66OLkEw",
+      "name": "리나모비블 (변신 전)",
+      "aliases": [
+        "루주 돔",
+        "루주 돔 (3F, 이전)",
+        "리나모비블"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-1jCZ1BAQjvbBBY3q96_EdhC9iH66OLkEw.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1jCZ1BAQjvbBBY3q96_EdhC9iH66OLkEw/view?usp=drivesdk"
     },
     {
       "id": "character-1X7dWOxSdEZGF5MH3OVlVAaKKEks_Wqb2",
@@ -3580,19 +3936,6 @@
       "sourceImage": "https://drive.google.com/file/d/11O9VKsDPqe35VfvwTQNGmn1b1wPLtonU/view?usp=drivesdk"
     },
     {
-      "id": "character-1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK",
-      "name": "뷔페 (어린 시절)",
-      "aliases": [
-        "뷔페",
-        "뿌이"
-      ],
-      "chapter": 10,
-      "location": "메인 스토리 · 제10장",
-      "image": "images/visual-quiz/character-1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK/view?usp=drivesdk"
-    },
-    {
       "id": "character-1UFSHUbY9O2Hr7qGY76nKUuYFpcZvkWeO",
       "name": "빛",
       "aliases": [],
@@ -3601,6 +3944,19 @@
       "image": "images/visual-quiz/character-1UFSHUbY9O2Hr7qGY76nKUuYFpcZvkWeO.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1UFSHUbY9O2Hr7qGY76nKUuYFpcZvkWeO/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK",
+      "name": "뿌이",
+      "aliases": [
+        "뷔페",
+        "뷔페 (어린 시절)"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK/view?usp=drivesdk"
     },
     {
       "id": "character-16G9DIhNleiabY0cYIK36dvdANpoUST3T",
@@ -3687,6 +4043,19 @@
       "sourceImage": "https://drive.google.com/file/d/1Wpe3RGvyrDlZhuHccH6Z4NJ1lcc1G-JK/view?usp=drivesdk"
     },
     {
+      "id": "character-11bdVWVuFcA1Aoz4Yp596h0yBA3Q5I4ww",
+      "name": "아네트",
+      "aliases": [
+        "가위",
+        "가위 (3F)"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-11bdVWVuFcA1Aoz4Yp596h0yBA3Q5I4ww.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/11bdVWVuFcA1Aoz4Yp596h0yBA3Q5I4ww/view?usp=drivesdk"
+    },
+    {
       "id": "character-wiki-jacob",
       "name": "야코프",
       "aliases": [],
@@ -3695,18 +4064,6 @@
       "image": "images/visual-quiz/character-wiki-jacob.webp",
       "hints": [],
       "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Jacob_StoryLog.png"
-    },
-    {
-      "id": "character-1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU",
-      "name": "에슈보 (B2F)",
-      "aliases": [
-        "에슈보"
-      ],
-      "chapter": 10,
-      "location": "메인 스토리 · 제10장",
-      "image": "images/visual-quiz/character-1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU/view?usp=drivesdk"
     },
     {
       "id": "character-1MGmx3C4gb2HUIh2UHVRrvvRuO14nrPCp",
@@ -3743,6 +4100,19 @@
       "sourceImage": "https://drive.google.com/file/d/1IHnqgLv_XBpHz1H8BSHDct8fosEdQPA4/view?usp=drivesdk"
     },
     {
+      "id": "character-1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA",
+      "name": "잔느 (과거)",
+      "aliases": [
+        "잔느",
+        "잔느 (외부)"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA/view?usp=drivesdk"
+    },
+    {
       "id": "character-wiki-jeanne-distorted",
       "name": "잔느 (변신)",
       "aliases": [
@@ -3755,16 +4125,18 @@
       "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Jeanne_Distorted_StoryLog.png"
     },
     {
-      "id": "character-1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA",
-      "name": "잔느 (외부)",
+      "id": "character-1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU",
+      "name": "지하 2층 플로어 매니저",
       "aliases": [
-        "잔느"
+        "에슈보",
+        "에슈보 (B2F)",
+        "B2F 플로어 매니저"
       ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
-      "image": "images/visual-quiz/character-1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA.webp",
+      "image": "images/visual-quiz/character-1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU/view?usp=drivesdk"
     },
     {
       "id": "character-1uq1xuvEcmP1diQzv7GSuQS5Qp9y-7SJ2",
@@ -3803,7 +4175,10 @@
     {
       "id": "character-1Zu4Rsg0PIcAd0IADjrx2lt0rx6JfaBHg",
       "name": "크로머의 자매",
-      "aliases": [],
+      "aliases": [
+        "크로머",
+        "하인리히 크로머"
+      ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
       "image": "images/visual-quiz/character-1Zu4Rsg0PIcAd0IADjrx2lt0rx6JfaBHg.webp",
@@ -3814,7 +4189,9 @@
       "id": "character-1vwlQAJ4WYgTDlSPFCMw9gcpGTEKh5DRA",
       "name": "크로머의 자매 (가림 없음)",
       "aliases": [
-        "크로머의 자매"
+        "크로머의 자매",
+        "크로머",
+        "하인리히 크로머"
       ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
@@ -3869,6 +4246,19 @@
       "sourceImage": "https://drive.google.com/file/d/1KP_jJNdqpq6Kc_FEP3EBpYnO6CeovBMD/view?usp=drivesdk"
     },
     {
+      "id": "character-1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J",
+      "name": "포레그",
+      "aliases": [
+        "네 다리",
+        "네 다리 (4F)"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J/view?usp=drivesdk"
+    },
+    {
       "id": "character-19FNeF6HnfvnQ5QocyNf7wdzymsVmll3E",
       "name": "푸른 옷의 여인",
       "aliases": [],
@@ -3918,9 +4308,10 @@
     },
     {
       "id": "character-1QfNbSJPtaPz_J2hjLTHKHgnRSnKK97vz",
-      "name": "해피 (4F)",
+      "name": "행복한 옷장",
       "aliases": [
-        "해피"
+        "해피",
+        "해피 (4F)"
       ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
@@ -3929,19 +4320,25 @@
       "sourceImage": "https://drive.google.com/file/d/1QfNbSJPtaPz_J2hjLTHKHgnRSnKK97vz/view?usp=drivesdk"
     },
     {
-      "id": "character-1xqY_5CI1gDrSgtAmAEvDNm7_DFVz-aNd",
-      "name": "N사 인물",
-      "aliases": [],
-      "chapter": 10,
-      "location": "메인 스토리 · 제10장",
-      "image": "images/visual-quiz/character-1xqY_5CI1gDrSgtAmAEvDNm7_DFVz-aNd.webp",
+      "id": "character-1LbA-m5exIQ5tF_nt5GxqaZPRKotdCBye",
+      "name": "가시춘 (최종 모습)",
+      "aliases": [
+        "시춘",
+        "시춘 (최종 모습)",
+        "가시춘"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VI-1",
+      "image": "images/visual-quiz/character-1LbA-m5exIQ5tF_nt5GxqaZPRKotdCBye.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1xqY_5CI1gDrSgtAmAEvDNm7_DFVz-aNd/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1LbA-m5exIQ5tF_nt5GxqaZPRKotdCBye/view?usp=drivesdk"
     },
     {
       "id": "character-1Gaq05Y_BWP_IbEM7PhF1QoucA7MyPSv2",
-      "name": "가 치우",
-      "aliases": [],
+      "name": "가치우",
+      "aliases": [
+        "공치우"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo V-2",
       "image": "images/visual-quiz/character-1Gaq05Y_BWP_IbEM7PhF1QoucA7MyPSv2.webp",
@@ -3949,44 +4346,23 @@
       "sourceImage": "https://drive.google.com/file/d/1Gaq05Y_BWP_IbEM7PhF1QoucA7MyPSv2/view?usp=drivesdk"
     },
     {
-      "id": "character-1QlowWhwlwlGg6F_UpJ27rWLNisuTZolg",
-      "name": "검계 (뒤틀림) (A)",
+      "id": "character-1eOQQhUh77Llux8gJT8kvEWeEghD45xz8",
+      "name": "검은 노움",
       "aliases": [
-        "검계"
+        "노움"
       ],
       "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1QlowWhwlwlGg6F_UpJ27rWLNisuTZolg.webp",
+      "location": "외전 · Intervallo III",
+      "image": "images/visual-quiz/character-1eOQQhUh77Llux8gJT8kvEWeEghD45xz8.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1QlowWhwlwlGg6F_UpJ27rWLNisuTZolg/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1MkD8sGQt8oRHuTIsBH9mlO_v8rbX37Gx",
-      "name": "검계 (뒤틀림) (B)",
-      "aliases": [
-        "검계"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1MkD8sGQt8oRHuTIsBH9mlO_v8rbX37Gx.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1MkD8sGQt8oRHuTIsBH9mlO_v8rbX37Gx/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1GJR8N3tgjDTIdeVENY29_1A5b-BTWxj-",
-      "name": "검은 토끼",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo V-2",
-      "image": "images/visual-quiz/character-1GJR8N3tgjDTIdeVENY29_1A5b-BTWxj-.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1GJR8N3tgjDTIdeVENY29_1A5b-BTWxj-/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1eOQQhUh77Llux8gJT8kvEWeEghD45xz8/view?usp=drivesdk"
     },
     {
       "id": "character-1JjgNI8ZTb6-UfwpcdnS0zkkCPw3vQB4g",
-      "name": "검지 조직원 (1)",
+      "name": "검지 수행자",
       "aliases": [
-        "검지 조직원"
+        "검지 조직원",
+        "검지 조직원 (1)"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo VII-1",
@@ -4005,38 +4381,17 @@
       "sourceImage": "https://drive.google.com/file/d/1MonK02E026BRRLDNjsBnkXXLWdBJnOM9/view?usp=drivesdk"
     },
     {
-      "id": "character-1nLL1ZH00HbueTPZMj2aYfnWo6Z9zxCJc",
-      "name": "경업",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1nLL1ZH00HbueTPZMj2aYfnWo6Z9zxCJc.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1nLL1ZH00HbueTPZMj2aYfnWo6Z9zxCJc/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1tsnKBGBnfHzjGRKc2Po98JN-Kc3TDa1c",
-      "name": "경업 (과거)",
+      "id": "character-1Jrgb2fj3nFLAGx7S-o6xngYLPeB1ej7D",
+      "name": "굽신대는 이사",
       "aliases": [
-        "경업"
+        "H사 상인",
+        "H사 이사"
       ],
       "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1tsnKBGBnfHzjGRKc2Po98JN-Kc3TDa1c.webp",
+      "location": "외전 · Intervallo VI-1",
+      "image": "images/visual-quiz/character-1Jrgb2fj3nFLAGx7S-o6xngYLPeB1ej7D.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1tsnKBGBnfHzjGRKc2Po98JN-Kc3TDa1c/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1LOkF_9lP9jQMWe0UWlKZPTSewhUG_XHw",
-      "name": "경업 (뒤틀림)",
-      "aliases": [
-        "경업"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1LOkF_9lP9jQMWe0UWlKZPTSewhUG_XHw.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1LOkF_9lP9jQMWe0UWlKZPTSewhUG_XHw/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1Jrgb2fj3nFLAGx7S-o6xngYLPeB1ej7D/view?usp=drivesdk"
     },
     {
       "id": "character-1Jj4B1SiDlz0yrPn2R3yhtYhaJIjJXDPD",
@@ -4061,6 +4416,36 @@
       "image": "images/visual-quiz/character-142MfAuZQjWYMULzQCPVvF65YDHiwZVTx.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/142MfAuZQjWYMULzQCPVvF65YDHiwZVTx/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1QlowWhwlwlGg6F_UpJ27rWLNisuTZolg",
+      "name": "기억 속 망자 (A)",
+      "aliases": [
+        "검계",
+        "검계 (뒤틀림) (A)",
+        "기억 속 망자",
+        "검계 살수"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1QlowWhwlwlGg6F_UpJ27rWLNisuTZolg.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1QlowWhwlwlGg6F_UpJ27rWLNisuTZolg/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1MkD8sGQt8oRHuTIsBH9mlO_v8rbX37Gx",
+      "name": "기억 속 망자 (B)",
+      "aliases": [
+        "검계",
+        "검계 (뒤틀림) (B)",
+        "기억 속 망자",
+        "검계 살수"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1MkD8sGQt8oRHuTIsBH9mlO_v8rbX37Gx.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1MkD8sGQt8oRHuTIsBH9mlO_v8rbX37Gx/view?usp=drivesdk"
     },
     {
       "id": "character-1op9TJGXqJTP9cz8zDYivy6iQ6hqqzO1O",
@@ -4121,54 +4506,18 @@
       "sourceImage": "https://drive.google.com/file/d/1A4Ee_YdDzY6qyFw_i8bXcPIMst_28Skt/view?usp=drivesdk"
     },
     {
-      "id": "character-1q9PHOQSwNpJq-hs4F-2jsbg3GQBm08sX",
-      "name": "김앵두",
-      "aliases": [],
+      "id": "character-17erz26wERnJDS8HW-wiy7hFSYkuguQn-",
+      "name": "까다로운 어린이",
+      "aliases": [
+        "약지 조직원",
+        "약지 조직원 (2)",
+        "약지 어린이"
+      ],
       "chapter": 11,
-      "location": "외전 · Intervallo III-2",
-      "image": "images/visual-quiz/character-1q9PHOQSwNpJq-hs4F-2jsbg3GQBm08sX.webp",
+      "location": "외전 · Intervallo VII-1",
+      "image": "images/visual-quiz/character-17erz26wERnJDS8HW-wiy7hFSYkuguQn-.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1q9PHOQSwNpJq-hs4F-2jsbg3GQBm08sX/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1eOQQhUh77Llux8gJT8kvEWeEghD45xz8",
-      "name": "노움",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo III",
-      "image": "images/visual-quiz/character-1eOQQhUh77Llux8gJT8kvEWeEghD45xz8.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1eOQQhUh77Llux8gJT8kvEWeEghD45xz8/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1QCjMMPiTmxEte0GtAIkQ9JieSEsi_vVU",
-      "name": "노움",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo III",
-      "image": "images/visual-quiz/character-1QCjMMPiTmxEte0GtAIkQ9JieSEsi_vVU.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1QCjMMPiTmxEte0GtAIkQ9JieSEsi_vVU/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1UCcqAAkUpR44hWN7QBxUiW6zHU81flbl",
-      "name": "노움",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo III",
-      "image": "images/visual-quiz/character-1UCcqAAkUpR44hWN7QBxUiW6zHU81flbl.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1UCcqAAkUpR44hWN7QBxUiW6zHU81flbl/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1ulHPDLXDBOyOge1xO-kwVptKZj-EAEry",
-      "name": "닥터",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VI-EX",
-      "image": "images/visual-quiz/character-1ulHPDLXDBOyOge1xO-kwVptKZj-EAEry.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1ulHPDLXDBOyOge1xO-kwVptKZj-EAEry/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/17erz26wERnJDS8HW-wiy7hFSYkuguQn-/view?usp=drivesdk"
     },
     {
       "id": "character-1uI1zFNYRC5Td__u6rSI1ei1zie6eGyrI",
@@ -4191,18 +4540,6 @@
       "sourceImage": "https://drive.google.com/file/d/1_WgxuXWOjgpWq1JZq5NUjJr-uMR8YLpx/view?usp=drivesdk"
     },
     {
-      "id": "character-19GAvG1Odkxk_cMOWETnS0zsVqplmW_T-",
-      "name": "닭 인간 (1)",
-      "aliases": [
-        "닭 인간"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo I",
-      "image": "images/visual-quiz/character-19GAvG1Odkxk_cMOWETnS0zsVqplmW_T-.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/19GAvG1Odkxk_cMOWETnS0zsVqplmW_T-/view?usp=drivesdk"
-    },
-    {
       "id": "character-1CNterkQkMErby9Ksw1nYKzSQXpLTa7FB",
       "name": "닭 인간 (2)",
       "aliases": [
@@ -4213,6 +4550,19 @@
       "image": "images/visual-quiz/character-1CNterkQkMErby9Ksw1nYKzSQXpLTa7FB.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1CNterkQkMErby9Ksw1nYKzSQXpLTa7FB/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1MMJoSFdOKvuijL0rFjB2iVHSTGI2EgH_",
+      "name": "닭머리 K사 검문소 요원",
+      "aliases": [
+        "K사 닭",
+        "닭머리 사람"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo I",
+      "image": "images/visual-quiz/character-1MMJoSFdOKvuijL0rFjB2iVHSTGI2EgH_.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1MMJoSFdOKvuijL0rFjB2iVHSTGI2EgH_/view?usp=drivesdk"
     },
     {
       "id": "character-1QkkvlX5MXCa-LOAbmhvD5bFxj2FnQKXv",
@@ -4250,13 +4600,41 @@
       "id": "character-159_hjg9ECdHN7wEV6lvhlaP37iKhHWU9",
       "name": "돈키호테 (실루엣) (2)",
       "aliases": [
-        "돈키호테"
+        "돈키호테",
+        "산초"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-2",
       "image": "images/visual-quiz/character-159_hjg9ECdHN7wEV6lvhlaP37iKhHWU9.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/159_hjg9ECdHN7wEV6lvhlaP37iKhHWU9/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1LOkF_9lP9jQMWe0UWlKZPTSewhUG_XHw",
+      "name": "뒤틀린 임경업",
+      "aliases": [
+        "경업",
+        "경업 (뒤틀림)",
+        "임경업"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1LOkF_9lP9jQMWe0UWlKZPTSewhUG_XHw.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1LOkF_9lP9jQMWe0UWlKZPTSewhUG_XHw/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1umzU44KSlgqfd_7Ksym_Gdbpxv6lJyTV",
+      "name": "뒤틀린 호엔하임",
+      "aliases": [
+        "호엔하임",
+        "호엔하임 (뒤틀림)"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo V-1",
+      "image": "images/visual-quiz/character-1umzU44KSlgqfd_7Ksym_Gdbpxv6lJyTV.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1umzU44KSlgqfd_7Ksym_Gdbpxv6lJyTV/view?usp=drivesdk"
     },
     {
       "id": "character-1MGIZZSSKC9yOVl4IHwEVt9j9B4JEpVZ_",
@@ -4339,14 +4717,54 @@
       "sourceImage": "https://drive.google.com/file/d/12V2xviVLACGpxYTsKGYBNLFg2ml4WpFg/view?usp=drivesdk"
     },
     {
+      "id": "character-1j_8fc0-omjqeIPBV23Mh5IkGDhHHnKuU",
+      "name": "루포",
+      "aliases": [
+        "야수파 도슨트"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-1",
+      "image": "images/visual-quiz/character-1j_8fc0-omjqeIPBV23Mh5IkGDhHHnKuU.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1j_8fc0-omjqeIPBV23Mh5IkGDhHHnKuU/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c",
+      "name": "루포 (2)",
+      "aliases": [
+        "야수파 도슨트",
+        "야수파 도슨트 (2)",
+        "루포"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-1",
+      "image": "images/visual-quiz/character-1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c/view?usp=drivesdk"
+    },
+    {
       "id": "character-1IOjTdm00MMCW7i-JSWaVxCVHyzGO6X8I",
       "name": "마법소녀",
-      "aliases": [],
+      "aliases": [
+        "증오의 여왕"
+      ],
       "chapter": 11,
       "location": "외전 · The 6th Walpurgis Night",
       "image": "images/visual-quiz/character-1IOjTdm00MMCW7i-JSWaVxCVHyzGO6X8I.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1IOjTdm00MMCW7i-JSWaVxCVHyzGO6X8I/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1AqSdiGfjcj0ccWkh_6mUSeAIT2X7vvD1",
+      "name": "마이",
+      "aliases": [
+        "T사 신입"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo IV-1",
+      "image": "images/visual-quiz/character-1AqSdiGfjcj0ccWkh_6mUSeAIT2X7vvD1.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1AqSdiGfjcj0ccWkh_6mUSeAIT2X7vvD1/view?usp=drivesdk"
     },
     {
       "id": "character-1SyU7faHE-oQu_Y0tqjnV67y0ni3FIZqu",
@@ -4357,6 +4775,19 @@
       "image": "images/visual-quiz/character-1SyU7faHE-oQu_Y0tqjnV67y0ni3FIZqu.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1SyU7faHE-oQu_Y0tqjnV67y0ni3FIZqu/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1CyoM2LXKPWFRbTnl1vsyVYQU8PLpzyKv",
+      "name": "마튼",
+      "aliases": [
+        "LCE 직원",
+        "LCE 직원 (1)"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo V-1",
+      "image": "images/visual-quiz/character-1CyoM2LXKPWFRbTnl1vsyVYQU8PLpzyKv.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1CyoM2LXKPWFRbTnl1vsyVYQU8PLpzyKv/view?usp=drivesdk"
     },
     {
       "id": "character-13CBuXdfIrhbIo__bsVGHSJbFT0bv_sMm",
@@ -4379,18 +4810,6 @@
       "image": "images/visual-quiz/character-1G-rXMgKHRKLqCyhBa-w74IdwiI1oFz4g.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1G-rXMgKHRKLqCyhBa-w74IdwiI1oFz4g/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1mMTBzRIQhKr6cMKxo23QufhThctxlqgX",
-      "name": "메이어스 (D)",
-      "aliases": [
-        "메이어스"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo VI-EX",
-      "image": "images/visual-quiz/character-1mMTBzRIQhKr6cMKxo23QufhThctxlqgX.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1mMTBzRIQhKr6cMKxo23QufhThctxlqgX/view?usp=drivesdk"
     },
     {
       "id": "character-1K1CtBJRm9nOHdtwBxsONLUHlPr5QOqxH",
@@ -4439,29 +4858,25 @@
       "sourceImage": "https://drive.google.com/file/d/1R4FFXh0CjHBpcVFYybxCw9uCQyG2q-Qp/view?usp=drivesdk"
     },
     {
-      "id": "character-1xC_AHHlYdwWlNrX1e4MqtuZsKHXr0lQ6",
-      "name": "바다의 공포",
-      "aliases": [],
+      "id": "character-1ulHPDLXDBOyOge1xO-kwVptKZj-EAEry",
+      "name": "박사",
+      "aliases": [
+        "닥터"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-EX",
-      "image": "images/visual-quiz/character-1xC_AHHlYdwWlNrX1e4MqtuZsKHXr0lQ6.webp",
+      "image": "images/visual-quiz/character-1ulHPDLXDBOyOge1xO-kwVptKZj-EAEry.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1xC_AHHlYdwWlNrX1e4MqtuZsKHXr0lQ6/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1VuuvDLpyT5VVH60rP7oafAE-4IVt-i_D",
-      "name": "뱀",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VI-1",
-      "image": "images/visual-quiz/character-1VuuvDLpyT5VVH60rP7oafAE-4IVt-i_D.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1VuuvDLpyT5VVH60rP7oafAE-4IVt-i_D/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1ulHPDLXDBOyOge1xO-kwVptKZj-EAEry/view?usp=drivesdk"
     },
     {
       "id": "character-1mdl5QIBpSDaO7_cUUq4eshReWb6YOkzI",
       "name": "범블",
-      "aliases": [],
+      "aliases": [
+        "어느 시계 공장주",
+        "T사 시계 공장주",
+        "시계 공장주"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
       "image": "images/visual-quiz/character-1mdl5QIBpSDaO7_cUUq4eshReWb6YOkzI.webp",
@@ -4492,45 +4907,16 @@
     },
     {
       "id": "character-1hjW7RBhUcn16dDzhiKrMKeEevu0MNlQA",
-      "name": "보살",
-      "aliases": [],
+      "name": "보살 치킨 사장",
+      "aliases": [
+        "보살",
+        "보살 치킨"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo I",
       "image": "images/visual-quiz/character-1hjW7RBhUcn16dDzhiKrMKeEevu0MNlQA.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1hjW7RBhUcn16dDzhiKrMKeEevu0MNlQA/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1KGG2fVYB82UyaemiLbGCH2jryF8eqX0t",
-      "name": "봉이아빠",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo I",
-      "image": "images/visual-quiz/character-1KGG2fVYB82UyaemiLbGCH2jryF8eqX0t.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1KGG2fVYB82UyaemiLbGCH2jryF8eqX0t/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1IlhjMd9EiRQlpKemrmTatGcn4m5FSuc3",
-      "name": "봉이아빠",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo I",
-      "image": "images/visual-quiz/character-1IlhjMd9EiRQlpKemrmTatGcn4m5FSuc3.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1IlhjMd9EiRQlpKemrmTatGcn4m5FSuc3/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1jI3SYA3gE_JgPs2GXutI8HHLKjNVcnN5",
-      "name": "북부 해결사 (1)",
-      "aliases": [
-        "북부 해결사"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo IV-2",
-      "image": "images/visual-quiz/character-1jI3SYA3gE_JgPs2GXutI8HHLKjNVcnN5.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1jI3SYA3gE_JgPs2GXutI8HHLKjNVcnN5/view?usp=drivesdk"
     },
     {
       "id": "character-1k4Mxw0e2ai2nc3eQdtcRBGF3Rza7sM8n",
@@ -4545,10 +4931,63 @@
       "sourceImage": "https://drive.google.com/file/d/1k4Mxw0e2ai2nc3eQdtcRBGF3Rza7sM8n/view?usp=drivesdk"
     },
     {
-      "id": "character-10uucRFBGS9bGL1mT4UD80n7P446CelYI",
-      "name": "북부 해결사 (B)",
+      "id": "character-16vpMIy-gzMTwKpIc9L2qRCqJ_8plxDdX",
+      "name": "불퉁한 어린이",
       "aliases": [
-        "북부 해결사"
+        "약지 조직원",
+        "약지 조직원 (1)",
+        "약지 어린이"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-1",
+      "image": "images/visual-quiz/character-16vpMIy-gzMTwKpIc9L2qRCqJ_8plxDdX.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/16vpMIy-gzMTwKpIc9L2qRCqJ_8plxDdX/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1UCcqAAkUpR44hWN7QBxUiW6zHU81flbl",
+      "name": "빨간 노움",
+      "aliases": [
+        "노움"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo III",
+      "image": "images/visual-quiz/character-1UCcqAAkUpR44hWN7QBxUiW6zHU81flbl.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1UCcqAAkUpR44hWN7QBxUiW6zHU81flbl/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1uQjjfSx_d9568x70IIvlRCz65fUx8BKk",
+      "name": "빵가게 주인",
+      "aliases": [
+        "빵집 주인"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1uQjjfSx_d9568x70IIvlRCz65fUx8BKk.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1uQjjfSx_d9568x70IIvlRCz65fUx8BKk/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1jI3SYA3gE_JgPs2GXutI8HHLKjNVcnN5",
+      "name": "사샤",
+      "aliases": [
+        "북부 해결사",
+        "북부 해결사 (1)"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo IV-2",
+      "image": "images/visual-quiz/character-1jI3SYA3gE_JgPs2GXutI8HHLKjNVcnN5.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1jI3SYA3gE_JgPs2GXutI8HHLKjNVcnN5/view?usp=drivesdk"
+    },
+    {
+      "id": "character-10uucRFBGS9bGL1mT4UD80n7P446CelYI",
+      "name": "사샤 (혈귀)",
+      "aliases": [
+        "북부 해결사",
+        "북부 해결사 (B)",
+        "사샤"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-2",
@@ -4557,19 +4996,11 @@
       "sourceImage": "https://drive.google.com/file/d/10uucRFBGS9bGL1mT4UD80n7P446CelYI/view?usp=drivesdk"
     },
     {
-      "id": "character-1uQjjfSx_d9568x70IIvlRCz65fUx8BKk",
-      "name": "빵집 주인",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1uQjjfSx_d9568x70IIvlRCz65fUx8BKk.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1uQjjfSx_d9568x70IIvlRCz65fUx8BKk/view?usp=drivesdk"
-    },
-    {
       "id": "character-1bpugU35gESMtJWVuoXw6-DNInHJ__N21",
-      "name": "사애화",
-      "aliases": [],
+      "name": "사이화",
+      "aliases": [
+        "사애화"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo V-2",
       "image": "images/visual-quiz/character-1bpugU35gESMtJWVuoXw6-DNInHJ__N21.webp",
@@ -4615,6 +5046,32 @@
       "image": "images/visual-quiz/character-1SooZBMeNdFwTa8GCngy27obMmTzXdZO3.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1SooZBMeNdFwTa8GCngy27obMmTzXdZO3/view?usp=drivesdk"
+    },
+    {
+      "id": "character-19GAvG1Odkxk_cMOWETnS0zsVqplmW_T-",
+      "name": "생닭",
+      "aliases": [
+        "닭 인간",
+        "닭 인간 (1)"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo I",
+      "image": "images/visual-quiz/character-19GAvG1Odkxk_cMOWETnS0zsVqplmW_T-.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/19GAvG1Odkxk_cMOWETnS0zsVqplmW_T-/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1mMTBzRIQhKr6cMKxo23QufhThctxlqgX",
+      "name": "선망하여 표류하는 메이어스",
+      "aliases": [
+        "메이어스",
+        "메이어스 (D)"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VI-EX",
+      "image": "images/visual-quiz/character-1mMTBzRIQhKr6cMKxo23QufhThctxlqgX.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1mMTBzRIQhKr6cMKxo23QufhThctxlqgX/view?usp=drivesdk"
     },
     {
       "id": "character-1yKfLK018JZ1Hj8ZXJ4Qi_iD2hfVVA2nO",
@@ -4664,8 +5121,11 @@
     },
     {
       "id": "character-1S7QVmOXdIdnThXmlduxCQPYHIJ4IPHQc",
-      "name": "시간살인마의 형제",
-      "aliases": [],
+      "name": "시간살인마의 동생",
+      "aliases": [
+        "시간살인마의 형제",
+        "동생"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
       "image": "images/visual-quiz/character-1S7QVmOXdIdnThXmlduxCQPYHIJ4IPHQc.webp",
@@ -4673,21 +5133,23 @@
       "sourceImage": "https://drive.google.com/file/d/1S7QVmOXdIdnThXmlduxCQPYHIJ4IPHQc/view?usp=drivesdk"
     },
     {
-      "id": "character-1LbA-m5exIQ5tF_nt5GxqaZPRKotdCBye",
-      "name": "시춘 (최종 모습)",
+      "id": "character-1xC_AHHlYdwWlNrX1e4MqtuZsKHXr0lQ6",
+      "name": "시테러",
       "aliases": [
-        "시춘"
+        "바다의 공포"
       ],
       "chapter": 11,
-      "location": "외전 · Intervallo VI-1",
-      "image": "images/visual-quiz/character-1LbA-m5exIQ5tF_nt5GxqaZPRKotdCBye.webp",
+      "location": "외전 · Intervallo VI-EX",
+      "image": "images/visual-quiz/character-1xC_AHHlYdwWlNrX1e4MqtuZsKHXr0lQ6.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1LbA-m5exIQ5tF_nt5GxqaZPRKotdCBye/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1xC_AHHlYdwWlNrX1e4MqtuZsKHXr0lQ6/view?usp=drivesdk"
     },
     {
       "id": "character-1fMlR9bz0OgDBgQtEjD3Y7wSfx7gk-8tm",
-      "name": "심해의 신도",
-      "aliases": [],
+      "name": "심해 신도",
+      "aliases": [
+        "심해의 신도"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-EX",
       "image": "images/visual-quiz/character-1fMlR9bz0OgDBgQtEjD3Y7wSfx7gk-8tm.webp",
@@ -4722,13 +5184,27 @@
       "id": "character-1N_hbqRgYpDYYIqsEJ9NPkmWgPLdtWts3",
       "name": "아이린 (명일방주)",
       "aliases": [
-        "아이린"
+        "아이린",
+        "재판관"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-EX",
       "image": "images/visual-quiz/character-1N_hbqRgYpDYYIqsEJ9NPkmWgPLdtWts3.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1N_hbqRgYpDYYIqsEJ9NPkmWgPLdtWts3/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1dFk8d4HEsE0uf6Pq2ME-4MyJPs6pWPPQ",
+      "name": "알리사",
+      "aliases": [
+        "LCE 직원",
+        "LCE 직원 (2)"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo V-1",
+      "image": "images/visual-quiz/character-1dFk8d4HEsE0uf6Pq2ME-4MyJPs6pWPPQ.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1dFk8d4HEsE0uf6Pq2ME-4MyJPs6pWPPQ/view?usp=drivesdk"
     },
     {
       "id": "character-1ejKi1fsJW82BKjYZH_55M0OKCToo7btu",
@@ -4743,6 +5219,18 @@
       "sourceImage": "https://drive.google.com/file/d/1ejKi1fsJW82BKjYZH_55M0OKCToo7btu/view?usp=drivesdk"
     },
     {
+      "id": "character-1q9PHOQSwNpJq-hs4F-2jsbg3GQBm08sX",
+      "name": "앵두",
+      "aliases": [
+        "김앵두"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo III-2",
+      "image": "images/visual-quiz/character-1q9PHOQSwNpJq-hs4F-2jsbg3GQBm08sX.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1q9PHOQSwNpJq-hs4F-2jsbg3GQBm08sX/view?usp=drivesdk"
+    },
+    {
       "id": "character-1m709J-NJl2Q72yPdBMVrRHGPymok1Ljc",
       "name": "앵두 (LCD, 새 모습)",
       "aliases": [
@@ -4755,42 +5243,12 @@
       "sourceImage": "https://drive.google.com/file/d/1m709J-NJl2Q72yPdBMVrRHGPymok1Ljc/view?usp=drivesdk"
     },
     {
-      "id": "character-1j_8fc0-omjqeIPBV23Mh5IkGDhHHnKuU",
-      "name": "야수파 도슨트",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-1",
-      "image": "images/visual-quiz/character-1j_8fc0-omjqeIPBV23Mh5IkGDhHHnKuU.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1j_8fc0-omjqeIPBV23Mh5IkGDhHHnKuU/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c",
-      "name": "야수파 도슨트 (2)",
-      "aliases": [
-        "야수파 도슨트"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-1",
-      "image": "images/visual-quiz/character-1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1KLhSj87H5MdFrnQwlc01bFKCAFfrrN3c/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1aI3j5EloCVqYgt06bjUl2RVqPp7rVWXd",
-      "name": "야수파 마에스트로",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-1",
-      "image": "images/visual-quiz/character-1aI3j5EloCVqYgt06bjUl2RVqPp7rVWXd.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1aI3j5EloCVqYgt06bjUl2RVqPp7rVWXd/view?usp=drivesdk"
-    },
-    {
       "id": "character-1CH6MR_WF0nXJ_nLx9Fzc6k-Nuu1bFBMV",
-      "name": "야수파 조직원 (1)",
+      "name": "야수파 스튜던트 (1)",
       "aliases": [
-        "야수파 조직원"
+        "야수파 조직원",
+        "야수파 조직원 (1)",
+        "야수파 스튜던트"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo VII-1",
@@ -4800,9 +5258,11 @@
     },
     {
       "id": "character-1D25AqCQfe882xgW8K8p5wCg5NNu1CV4f",
-      "name": "야수파 조직원 (2)",
+      "name": "야수파 스튜던트 (2)",
       "aliases": [
-        "야수파 조직원"
+        "야수파 조직원",
+        "야수파 조직원 (2)",
+        "야수파 스튜던트"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo VII-1",
@@ -4811,38 +5271,17 @@
       "sourceImage": "https://drive.google.com/file/d/1D25AqCQfe882xgW8K8p5wCg5NNu1CV4f/view?usp=drivesdk"
     },
     {
-      "id": "character-16vpMIy-gzMTwKpIc9L2qRCqJ_8plxDdX",
-      "name": "약지 조직원 (1)",
+      "id": "character-1aI3j5EloCVqYgt06bjUl2RVqPp7rVWXd",
+      "name": "에밀 브누아",
       "aliases": [
-        "약지 조직원"
+        "야수파 마에스트로",
+        "브누아"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo VII-1",
-      "image": "images/visual-quiz/character-16vpMIy-gzMTwKpIc9L2qRCqJ_8plxDdX.webp",
+      "image": "images/visual-quiz/character-1aI3j5EloCVqYgt06bjUl2RVqPp7rVWXd.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/16vpMIy-gzMTwKpIc9L2qRCqJ_8plxDdX/view?usp=drivesdk"
-    },
-    {
-      "id": "character-17erz26wERnJDS8HW-wiy7hFSYkuguQn-",
-      "name": "약지 조직원 (2)",
-      "aliases": [
-        "약지 조직원"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-1",
-      "image": "images/visual-quiz/character-17erz26wERnJDS8HW-wiy7hFSYkuguQn-.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/17erz26wERnJDS8HW-wiy7hFSYkuguQn-/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm",
-      "name": "열차의 아이",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo IV-2",
-      "image": "images/visual-quiz/character-1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1aI3j5EloCVqYgt06bjUl2RVqPp7rVWXd/view?usp=drivesdk"
     },
     {
       "id": "character-wiki-oscar",
@@ -4910,13 +5349,29 @@
     },
     {
       "id": "character-1A19_fU3WBc6czDSrFZb4VSnv6lMS_6Mj",
-      "name": "왕가 아이",
-      "aliases": [],
+      "name": "왕씨 아이",
+      "aliases": [
+        "왕가 아이"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-1",
       "image": "images/visual-quiz/character-1A19_fU3WBc6czDSrFZb4VSnv6lMS_6Mj.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1A19_fU3WBc6czDSrFZb4VSnv6lMS_6Mj/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1Kp6xFSK0B4W3xdzX7DV5-wZte7-vYshp",
+      "name": "왕청산 (N)",
+      "aliases": [
+        "청산",
+        "청산 (N)",
+        "왕청산"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VI-1",
+      "image": "images/visual-quiz/character-1Kp6xFSK0B4W3xdzX7DV5-wZte7-vYshp.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1Kp6xFSK0B4W3xdzX7DV5-wZte7-vYshp/view?usp=drivesdk"
     },
     {
       "id": "character-1_OZ7lN9GhN4WyDW0u2Kq8FdkhL4gMzdm",
@@ -4941,10 +5396,28 @@
       "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Yuna_StoryLog.png"
     },
     {
-      "id": "character-15l0z7uGfzYh3Sl1be7djUBYD5R2JYEzh",
-      "name": "유로지비 조직원 (1)",
+      "id": "character-1nQhPWURgDzzNnEjAZHLJ4ev0UhEdxroG",
+      "name": "유로지비 대장",
       "aliases": [
-        "유로지비 조직원"
+        "유로지비 지도자"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo IV-1",
+      "image": "images/visual-quiz/character-1nQhPWURgDzzNnEjAZHLJ4ev0UhEdxroG.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1nQhPWURgDzzNnEjAZHLJ4ev0UhEdxroG/view?usp=drivesdk"
+    },
+    {
+      "id": "character-15l0z7uGfzYh3Sl1be7djUBYD5R2JYEzh",
+      "name": "유로지비 활동단원 (1)",
+      "aliases": [
+        "유로지비 조직원",
+        "유로지비 조직원 (1)",
+        "유로지비 활동단원",
+        "활동단원",
+        "도망치던 활동단원",
+        "계획적인 활동단원",
+        "기절한 활동단원"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
@@ -4954,9 +5427,14 @@
     },
     {
       "id": "character-1oH5AaT-S-7IRjEJSHm4diVazKdwf_Mep",
-      "name": "유로지비 조직원 (2)",
+      "name": "유로지비 활동단원 (2)",
       "aliases": [
-        "유로지비 조직원"
+        "유로지비 조직원",
+        "유로지비 조직원 (2)",
+        "유로지비 활동단원",
+        "활동단원",
+        "화난 활동단원",
+        "과격한 활동단원"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
@@ -4965,14 +5443,30 @@
       "sourceImage": "https://drive.google.com/file/d/1oH5AaT-S-7IRjEJSHm4diVazKdwf_Mep/view?usp=drivesdk"
     },
     {
-      "id": "character-1nQhPWURgDzzNnEjAZHLJ4ev0UhEdxroG",
-      "name": "유로지비 지도자",
-      "aliases": [],
+      "id": "character-1IlhjMd9EiRQlpKemrmTatGcn4m5FSuc3",
+      "name": "은봉이네 호프집 사장",
+      "aliases": [
+        "봉이아빠",
+        "은봉이네 호프집 주인"
+      ],
       "chapter": 11,
-      "location": "외전 · Intervallo IV-1",
-      "image": "images/visual-quiz/character-1nQhPWURgDzzNnEjAZHLJ4ev0UhEdxroG.webp",
+      "location": "외전 · Intervallo I",
+      "image": "images/visual-quiz/character-1IlhjMd9EiRQlpKemrmTatGcn4m5FSuc3.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1nQhPWURgDzzNnEjAZHLJ4ev0UhEdxroG/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1IlhjMd9EiRQlpKemrmTatGcn4m5FSuc3/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1KGG2fVYB82UyaemiLbGCH2jryF8eqX0t",
+      "name": "은봉이네 호프집 주인",
+      "aliases": [
+        "봉이아빠",
+        "은봉이네 호프집 사장"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo I",
+      "image": "images/visual-quiz/character-1KGG2fVYB82UyaemiLbGCH2jryF8eqX0t.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1KGG2fVYB82UyaemiLbGCH2jryF8eqX0t/view?usp=drivesdk"
     },
     {
       "id": "character-1P9Tha69fwW_3GSf0dpIneKTk7DvEbTc2",
@@ -5009,7 +5503,9 @@
     {
       "id": "character-1Rjh9FdpiMM7OdZvtPI95BXUSi1J9-M_S",
       "name": "이베리아 주민",
-      "aliases": [],
+      "aliases": [
+        "마을 주민"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-EX",
       "image": "images/visual-quiz/character-1Rjh9FdpiMM7OdZvtPI95BXUSi1J9-M_S.webp",
@@ -5020,7 +5516,8 @@
       "id": "character-1xGehnKdjZrts7CT9bCB97z267xXNUyQg",
       "name": "이베리아 주민 (2)",
       "aliases": [
-        "이베리아 주민"
+        "이베리아 주민",
+        "마을 주민"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-EX",
@@ -5051,6 +5548,32 @@
       "image": "images/visual-quiz/character-1XVFd_DT02ojUgykqHuMcif1-TrNIaWRP.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1XVFd_DT02ojUgykqHuMcif1-TrNIaWRP/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1nLL1ZH00HbueTPZMj2aYfnWo6Z9zxCJc",
+      "name": "임경업",
+      "aliases": [
+        "경업"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1nLL1ZH00HbueTPZMj2aYfnWo6Z9zxCJc.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1nLL1ZH00HbueTPZMj2aYfnWo6Z9zxCJc/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1tsnKBGBnfHzjGRKc2Po98JN-Kc3TDa1c",
+      "name": "임경업 (과거)",
+      "aliases": [
+        "경업",
+        "경업 (과거)",
+        "임경업"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1tsnKBGBnfHzjGRKc2Po98JN-Kc3TDa1c.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1tsnKBGBnfHzjGRKc2Po98JN-Kc3TDa1c/view?usp=drivesdk"
     },
     {
       "id": "character-1Y9INap3EFEiXT1KCl1g9tUuBGtpRTuFf",
@@ -5095,16 +5618,17 @@
       "sourceImage": "https://drive.google.com/file/d/1IxO-29QXCAt72r_2AOcggbXXSBF6Yp47/view?usp=drivesdk"
     },
     {
-      "id": "character-1Kp6xFSK0B4W3xdzX7DV5-wZte7-vYshp",
-      "name": "청산 (N)",
+      "id": "character-1y968DGtdiZsH_t1So0w0EMn1nBfu8RPI",
+      "name": "쩔쩔매는 이사",
       "aliases": [
-        "청산"
+        "H사 관리자",
+        "H사 이사"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-1",
-      "image": "images/visual-quiz/character-1Kp6xFSK0B4W3xdzX7DV5-wZte7-vYshp.webp",
+      "image": "images/visual-quiz/character-1y968DGtdiZsH_t1So0w0EMn1nBfu8RPI.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1Kp6xFSK0B4W3xdzX7DV5-wZte7-vYshp/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1y968DGtdiZsH_t1So0w0EMn1nBfu8RPI/view?usp=drivesdk"
     },
     {
       "id": "character-1E083xMfrAreWAAB3w1-vS3gd1FSbpE11",
@@ -5129,6 +5653,18 @@
       "image": "images/visual-quiz/character-1hCtJ39NN133dmO0h20GGDYkcTcIJb6pO.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1hCtJ39NN133dmO0h20GGDYkcTcIJb6pO/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1QCjMMPiTmxEte0GtAIkQ9JieSEsi_vVU",
+      "name": "초록 노움",
+      "aliases": [
+        "노움"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo III",
+      "image": "images/visual-quiz/character-1QCjMMPiTmxEte0GtAIkQ9JieSEsi_vVU.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1QCjMMPiTmxEte0GtAIkQ9JieSEsi_vVU/view?usp=drivesdk"
     },
     {
       "id": "character-1wvC-wIcOlsOS14nEoE53GGP25cKI2a7c",
@@ -5219,6 +5755,18 @@
       "sourceImage": "https://drive.google.com/file/d/1H5l5Sfcg46mwdzyUedvNNButBjtF1GqW/view?usp=drivesdk"
     },
     {
+      "id": "character-1MTPPwB2K-up5KABDmlKrqFy_qvH6CU8C",
+      "name": "테드",
+      "aliases": [
+        "T사 부장"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VII-1",
+      "image": "images/visual-quiz/character-1MTPPwB2K-up5KABDmlKrqFy_qvH6CU8C.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1MTPPwB2K-up5KABDmlKrqFy_qvH6CU8C/view?usp=drivesdk"
+    },
+    {
       "id": "character-wiki-pamela",
       "name": "파멜라",
       "aliases": [],
@@ -5241,7 +5789,9 @@
     {
       "id": "character-1XjKFTnN8h8ATsbjQ_HxB4Gb_p36yKRcb",
       "name": "파비우스",
-      "aliases": [],
+      "aliases": [
+        "촌장"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo VI-EX",
       "image": "images/visual-quiz/character-1XjKFTnN8h8ATsbjQ_HxB4Gb_p36yKRcb.webp",
@@ -5281,6 +5831,18 @@
       "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Philip_StoryLog.png"
     },
     {
+      "id": "character-1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm",
+      "name": "호기심 많은 아이",
+      "aliases": [
+        "열차의 아이"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo IV-2",
+      "image": "images/visual-quiz/character-1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm/view?usp=drivesdk"
+    },
+    {
       "id": "character-1ejDk2QW6c6as4tuQmuVr6FhLvCknLmbe",
       "name": "호엔하임",
       "aliases": [],
@@ -5301,18 +5863,6 @@
       "image": "images/visual-quiz/character-18DOLUFTwUIburMIvPkRpvmDlzqvMK4CK.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/18DOLUFTwUIburMIvPkRpvmDlzqvMK4CK/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1umzU44KSlgqfd_7Ksym_Gdbpxv6lJyTV",
-      "name": "호엔하임 (뒤틀림)",
-      "aliases": [
-        "호엔하임"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo V-1",
-      "image": "images/visual-quiz/character-1umzU44KSlgqfd_7Ksym_Gdbpxv6lJyTV.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1umzU44KSlgqfd_7Ksym_Gdbpxv6lJyTV/view?usp=drivesdk"
     },
     {
       "id": "character-1DRv5fBxpBY2N6Q6ROVjauYO6sWNJUF9i",
@@ -5337,6 +5887,30 @@
       "image": "images/visual-quiz/character-1l6kdwqZdToPGISopdPPiam2ZGHo5xdmn.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1l6kdwqZdToPGISopdPPiam2ZGHo5xdmn/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1GJR8N3tgjDTIdeVENY29_1A5b-BTWxj-",
+      "name": "흑수 - 묘",
+      "aliases": [
+        "검은 토끼"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo V-2",
+      "image": "images/visual-quiz/character-1GJR8N3tgjDTIdeVENY29_1A5b-BTWxj-.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1GJR8N3tgjDTIdeVENY29_1A5b-BTWxj-/view?usp=drivesdk"
+    },
+    {
+      "id": "character-1VuuvDLpyT5VVH60rP7oafAE-4IVt-i_D",
+      "name": "흑수 - 사",
+      "aliases": [
+        "뱀"
+      ],
+      "chapter": 11,
+      "location": "외전 · Intervallo VI-1",
+      "image": "images/visual-quiz/character-1VuuvDLpyT5VVH60rP7oafAE-4IVt-i_D.webp",
+      "hints": [],
+      "sourceImage": "https://drive.google.com/file/d/1VuuvDLpyT5VVH60rP7oafAE-4IVt-i_D/view?usp=drivesdk"
     },
     {
       "id": "character-1GiVlFkSw8AwRSxenmBtllCRyQXY2VQPl",
@@ -5375,58 +5949,34 @@
       "sourceImage": "https://drive.google.com/file/d/1IDS0oqg97TEaig2aW5cg3N087YivKWuB/view?usp=drivesdk"
     },
     {
-      "id": "character-1y968DGtdiZsH_t1So0w0EMn1nBfu8RPI",
-      "name": "H사 관리자",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VI-1",
-      "image": "images/visual-quiz/character-1y968DGtdiZsH_t1So0w0EMn1nBfu8RPI.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1y968DGtdiZsH_t1So0w0EMn1nBfu8RPI/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1Jrgb2fj3nFLAGx7S-o6xngYLPeB1ej7D",
-      "name": "H사 상인",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VI-1",
-      "image": "images/visual-quiz/character-1Jrgb2fj3nFLAGx7S-o6xngYLPeB1ej7D.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1Jrgb2fj3nFLAGx7S-o6xngYLPeB1ej7D/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1MMJoSFdOKvuijL0rFjB2iVHSTGI2EgH_",
-      "name": "K사 닭",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo I",
-      "image": "images/visual-quiz/character-1MMJoSFdOKvuijL0rFjB2iVHSTGI2EgH_.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1MMJoSFdOKvuijL0rFjB2iVHSTGI2EgH_/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1CyoM2LXKPWFRbTnl1vsyVYQU8PLpzyKv",
-      "name": "LCE 직원 (1)",
+      "id": "character-1B0clhRTvD09PzUNRPe8yeKD3Dw7qMZ3e",
+      "name": "N사 2등급 고정팀 직원 (A)",
       "aliases": [
-        "LCE 직원"
+        "N사 해결사",
+        "N사 해결사 (A)",
+        "N사 2등급 고정팀 직원",
+        "2등급 고정팀 직원"
       ],
       "chapter": 11,
-      "location": "외전 · Intervallo V-1",
-      "image": "images/visual-quiz/character-1CyoM2LXKPWFRbTnl1vsyVYQU8PLpzyKv.webp",
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1B0clhRTvD09PzUNRPe8yeKD3Dw7qMZ3e.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1CyoM2LXKPWFRbTnl1vsyVYQU8PLpzyKv/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1B0clhRTvD09PzUNRPe8yeKD3Dw7qMZ3e/view?usp=drivesdk"
     },
     {
-      "id": "character-1dFk8d4HEsE0uf6Pq2ME-4MyJPs6pWPPQ",
-      "name": "LCE 직원 (2)",
+      "id": "character-1e5LMU3JEo-DqzcEpH6lGDnm640GvvCsO",
+      "name": "N사 2등급 고정팀 직원 (B)",
       "aliases": [
-        "LCE 직원"
+        "N사 해결사",
+        "N사 해결사 (B)",
+        "N사 2등급 고정팀 직원",
+        "2등급 고정팀 직원"
       ],
       "chapter": 11,
-      "location": "외전 · Intervallo V-1",
-      "image": "images/visual-quiz/character-1dFk8d4HEsE0uf6Pq2ME-4MyJPs6pWPPQ.webp",
+      "location": "외전 · Intervallo VII-2",
+      "image": "images/visual-quiz/character-1e5LMU3JEo-DqzcEpH6lGDnm640GvvCsO.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1dFk8d4HEsE0uf6Pq2ME-4MyJPs6pWPPQ/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1e5LMU3JEo-DqzcEpH6lGDnm640GvvCsO/view?usp=drivesdk"
     },
     {
       "id": "character-1Dm3qygN6tQ_WpkQcxnAv4hODWlvf2jfB",
@@ -5439,33 +5989,25 @@
       "sourceImage": "https://drive.google.com/file/d/1Dm3qygN6tQ_WpkQcxnAv4hODWlvf2jfB/view?usp=drivesdk"
     },
     {
-      "id": "character-1B0clhRTvD09PzUNRPe8yeKD3Dw7qMZ3e",
-      "name": "N사 해결사 (A)",
+      "id": "character-1GV3erDpqWIVHbmkzje11c9Cjw4jBe08n",
+      "name": "T사 2등급 사무직 직원",
       "aliases": [
-        "N사 해결사"
+        "T사 징수직",
+        "2등급 사무직 직원"
       ],
       "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1B0clhRTvD09PzUNRPe8yeKD3Dw7qMZ3e.webp",
+      "location": "외전 · Intervallo IV-1",
+      "image": "images/visual-quiz/character-1GV3erDpqWIVHbmkzje11c9Cjw4jBe08n.webp",
       "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1B0clhRTvD09PzUNRPe8yeKD3Dw7qMZ3e/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1e5LMU3JEo-DqzcEpH6lGDnm640GvvCsO",
-      "name": "N사 해결사 (B)",
-      "aliases": [
-        "N사 해결사"
-      ],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-2",
-      "image": "images/visual-quiz/character-1e5LMU3JEo-DqzcEpH6lGDnm640GvvCsO.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1e5LMU3JEo-DqzcEpH6lGDnm640GvvCsO/view?usp=drivesdk"
+      "sourceImage": "https://drive.google.com/file/d/1GV3erDpqWIVHbmkzje11c9Cjw4jBe08n/view?usp=drivesdk"
     },
     {
       "id": "character-14Z38N4LcLUnda4lJVBnp05eMmlofgbFI",
-      "name": "T사 2급 징수직",
-      "aliases": [],
+      "name": "T사 2등급 징수직 직원",
+      "aliases": [
+        "T사 2급 징수직",
+        "2등급 징수직 직원"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
       "image": "images/visual-quiz/character-14Z38N4LcLUnda4lJVBnp05eMmlofgbFI.webp",
@@ -5474,8 +6016,11 @@
     },
     {
       "id": "character-1AJ1_2HmfXzTfiTIIc4rQ15Tcdm48Xqw-",
-      "name": "T사 3급 징수직",
-      "aliases": [],
+      "name": "T사 4등급 징수직 직원",
+      "aliases": [
+        "T사 3급 징수직",
+        "4등급 징수직 직원"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
       "image": "images/visual-quiz/character-1AJ1_2HmfXzTfiTIIc4rQ15Tcdm48Xqw-.webp",
@@ -5483,30 +6028,12 @@
       "sourceImage": "https://drive.google.com/file/d/1AJ1_2HmfXzTfiTIIc4rQ15Tcdm48Xqw-/view?usp=drivesdk"
     },
     {
-      "id": "character-1MTPPwB2K-up5KABDmlKrqFy_qvH6CU8C",
-      "name": "T사 부장",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo VII-1",
-      "image": "images/visual-quiz/character-1MTPPwB2K-up5KABDmlKrqFy_qvH6CU8C.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1MTPPwB2K-up5KABDmlKrqFy_qvH6CU8C/view?usp=drivesdk"
-    },
-    {
-      "id": "character-1AqSdiGfjcj0ccWkh_6mUSeAIT2X7vvD1",
-      "name": "T사 신입",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo IV-1",
-      "image": "images/visual-quiz/character-1AqSdiGfjcj0ccWkh_6mUSeAIT2X7vvD1.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1AqSdiGfjcj0ccWkh_6mUSeAIT2X7vvD1/view?usp=drivesdk"
-    },
-    {
       "id": "character-1m-gSgy-mghbXpN-IAbc71LjEthI6NMnq",
-      "name": "T사 인물 (DP)",
+      "name": "T사 대표",
       "aliases": [
-        "T사 인물"
+        "T사 인물",
+        "T사 인물 (DP)",
+        "대표"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
@@ -5517,7 +6044,9 @@
     {
       "id": "character-10E44v5FvS5B3USi6oB8udjbAJItTDOxK",
       "name": "T사 조수",
-      "aliases": [],
+      "aliases": [
+        "조수"
+      ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-1",
       "image": "images/visual-quiz/character-10E44v5FvS5B3USi6oB8udjbAJItTDOxK.webp",
@@ -5525,20 +6054,11 @@
       "sourceImage": "https://drive.google.com/file/d/10E44v5FvS5B3USi6oB8udjbAJItTDOxK/view?usp=drivesdk"
     },
     {
-      "id": "character-1GV3erDpqWIVHbmkzje11c9Cjw4jBe08n",
-      "name": "T사 징수직",
-      "aliases": [],
-      "chapter": 11,
-      "location": "외전 · Intervallo IV-1",
-      "image": "images/visual-quiz/character-1GV3erDpqWIVHbmkzje11c9Cjw4jBe08n.webp",
-      "hints": [],
-      "sourceImage": "https://drive.google.com/file/d/1GV3erDpqWIVHbmkzje11c9Cjw4jBe08n/view?usp=drivesdk"
-    },
-    {
       "id": "character-1upEw9Gr_FynOIqrTZGheNgNuMxp7Q73a",
       "name": "W사 정리 요원 (1)",
       "aliases": [
-        "W사 정리 요원"
+        "W사 정리 요원",
+        "정리 요원"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-2",
@@ -5550,7 +6070,8 @@
       "id": "character-1aKyTCAFO4KB-lUHQ3NHVdUGXn2Balbuc",
       "name": "W사 정리 요원 (2)",
       "aliases": [
-        "W사 정리 요원"
+        "W사 정리 요원",
+        "정리 요원"
       ],
       "chapter": 11,
       "location": "외전 · Intervallo IV-2",

@@ -60,7 +60,7 @@ npx serve .     # 로컬 서버 실행 후 http://localhost:3000 접속
 정답·문제 전환 연출은 자동으로 재생됩니다.
 
 - `visualQuizData.json`: 배포용 정답·등장 기록·힌트·출처 데이터. 수정 후 `npm run build`로 반영합니다.
-- `visualQuizCharacterReview.json`: 인물 엑셀의 이름 초안과 제외 목록. `x`·빈칸·`확인 필요`는 출제하지 않습니다. 과거·변형 표기가 붙은 이름은 기본 이름도 정답으로 인정합니다.
+- `visualQuizCharacterReview.json`: 인물 이름과 제외 목록. 이름은 인물 엑셀의 초안에서 시작해 v0.17.16에 게임 대사의 표시 이름으로 바로잡았습니다(아래 "인물 퀴즈 이름을 게임과 맞추기"). `x`·빈칸·`확인 필요`는 출제하지 않습니다. 과거·변형 표기가 붙은 이름은 기본 이름도 정답으로 인정합니다.
 - `visualQuizBossReview.json`: 사용자 검수 보스 이름과 제외 목록. 제외로 표시한 11개 파일을 빼고 44개 보스를 출제합니다. 원본 재수집 시에도 이 검수 결과를 우선합니다.
 - `images/visual-quiz/`: 로컬 WebP 이미지. 드라이브 인증이나 외부 이미지 서버 없이 동작합니다.
 - `visualQuizData.js`: `scripts/build-visual-quiz.js`의 생성 파일. `file://` 실행도 지원합니다.
@@ -154,6 +154,27 @@ $py = ".game-extract\venv\Scripts\python"; $tool = "scripts\game-extract\limbus_
 ```
 
 `match`에서 `NEW`로 나오는 것이 퀴즈에 없는 그림입니다. 미니보스 아이콘은 검수에서 일부러 뺀 것도 `NEW`로 나오므로 `visualQuizBossReview.json`의 제외 목록과 함께 봅니다.
+
+## 인물 퀴즈 이름을 게임과 맞추기
+
+인물 퀴즈 이름은 처음에 초상화 파일 이름을 보고 붙인 초안이라 게임 표기와 다른 것이 많았습니다(경업 → 임경업, 검지 아버지 → 뤼엔 등).
+`scripts/game-extract/character-names.js`는 초상화마다 게임 대사창에 실제로 표시되는 이름을 모아 퀴즈 이름과 비교합니다. 저장소 파일은 건드리지 않습니다.
+
+```powershell
+node scripts\game-extract\character-names.js
+```
+
+- 연결 순서: 초상화 파일 이름 → 스토리 모델 표(`StaticData/static-data/scenario-asset`의 `portraitSpritePath`·`fileName`) → 모델 코드 → 그 모델을 쓰는 대사 줄의 이름표(현지화 저장소 `StoryData/*.json`의 `teller`, 없으면 `ScenarioModelCodes-AutoCreated.json`의 기본 이름).
+- 모델 표의 `krname`은 `뒤틀린닭1`, `T사사무직` 같은 내부 코드명이 섞여 있어 그대로 쓰지 않습니다. 대사에 한 번도 나오지 않는 인물에 한해 참고합니다.
+- 출력의 "정답으로 받지 않는 행"이 고칠 후보입니다. `--all`은 대사에 이름표가 없거나(`???`만 나옴) 모델 표와 연결되지 않아 확인할 수 없는 행도 보여 줍니다.
+- 이름을 고칠 때는 `visualQuizCharacterReview.json`, `visualQuizData.json`, `visualQuizImageManifest.json`의 `name`과 `aliases`를 함께 고치고 `npm run build`를 돌립니다.
+
+v0.17.16에서 200명의 표시 이름을 게임 이름으로 바꾸고 31명에는 게임 이름을 정답으로 추가했습니다. 정한 규칙은 다음과 같습니다.
+
+- 예전 이름은 계속 정답으로 받습니다. 다른 인물을 가리키는 이름 10개만 뺐습니다(홍루의 부모 그림에 `홍루`, 돌시네아의 부하 그림에 `둘시네아` 등).
+- 같은 이름으로 여러 그림이 있으면 기존처럼 괄호 표기를 붙이고 괄호 없는 이름도 정답으로 받습니다(`임경업 (과거)`).
+- 게임 이름표가 `조수`, `어르신`, `정리 요원`처럼 소속 없이는 알아보기 어려운 일반 인물은 `T사 조수`, `H사 원로`, `W사 정리 요원`처럼 소속을 붙인 이름을 두고 게임 이름표를 정답으로 추가했습니다.
+- 대사에 이름표가 없는 인물과 10장 백화점 가구·소품 그림처럼 게임 자료로 확인할 수 없는 89명은 예전 이름 그대로입니다.
 
 ## 인격·E.G.O·기프트를 게임과 맞추기
 
