@@ -3983,6 +3983,166 @@
       "name": "이상",
       "chapter": 0,
       "location": "LCB 수감자 일행"
+    },
+    {
+      "id": "wiki-heinrich-kromer",
+      "title": "Heinrich Kromer StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Heinrich_Kromer_StoryLog.png",
+      "name": "하인리히 크로머",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-jacob",
+      "title": "Jacob StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Jacob_StoryLog.png",
+      "name": "야코프",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-carmen",
+      "title": "Carmen StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Carmen_StoryLog.png",
+      "name": "카르멘",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-jeanne-distorted",
+      "title": "Jeanne Distorted StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Jeanne_Distorted_StoryLog.png",
+      "name": "잔느 (변신)",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-maman",
+      "title": "Maman StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Maman_StoryLog.png",
+      "name": "뫼르소의 어머니",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-the-chaplain",
+      "title": "The Chaplain StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:The_Chaplain_StoryLog.png",
+      "name": "신부 (거인)",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-maurice",
+      "title": "Maurice StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Maurice_StoryLog.png",
+      "name": "모리스",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-the-warden",
+      "title": "The Warden StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:The_Warden_StoryLog.png",
+      "name": "간수",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-meursault-past",
+      "title": "Meursault Past StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Meursault_Past_StoryLog.png",
+      "name": "뫼르소 (과거)",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-brand-director",
+      "title": "Brand Director StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Brand_Director_StoryLog.png",
+      "name": "르루주 브랜드 디렉터",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-mimosa",
+      "title": "Mimosa StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Mimosa_StoryLog.png",
+      "name": "미모사",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-gustave",
+      "title": "Gustave StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Gustave_StoryLog.png",
+      "name": "구스타프",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-the-overseer",
+      "title": "The Overseer StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:The_Overseer_StoryLog.png",
+      "name": "통제자",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-3f-floor-manager",
+      "title": "3F Floor Manager StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:3F_Floor_Manager_StoryLog.png",
+      "name": "3층 플로어 매니저",
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장"
+    },
+    {
+      "id": "wiki-salvador",
+      "title": "Salvador StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Salvador_StoryLog.png",
+      "name": "살바도르",
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night"
+    },
+    {
+      "id": "wiki-philip",
+      "title": "Philip StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Philip_StoryLog.png",
+      "name": "필립",
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night"
+    },
+    {
+      "id": "wiki-yuna",
+      "title": "Yuna StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Yuna_StoryLog.png",
+      "name": "유나",
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night"
+    },
+    {
+      "id": "wiki-oscar",
+      "title": "Oscar StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Oscar_StoryLog.png",
+      "name": "오스카",
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night"
+    },
+    {
+      "id": "wiki-pamela",
+      "title": "Pamela StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Pamela_StoryLog.png",
+      "name": "파멜라",
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night"
+    },
+    {
+      "id": "wiki-pameli",
+      "title": "Pameli StoryLog.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Pameli_StoryLog.png",
+      "name": "파멜리",
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night"
     }
   ],
   "boss": [
@@ -4285,6 +4445,46 @@
       "title": "8244.png",
       "url": "https://drive.google.com/file/d/1b_jMQOdDEY-66F_sQLN7m8h5tJAkPNsd/view?usp=drivesdk",
       "chapter": 11
+    },
+    {
+      "id": "game-dn-10845",
+      "title": "DN-10845.png",
+      "url": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "chapter": 8,
+      "name": "사이화",
+      "aliases": [
+        "사사정",
+        "사화?",
+        "사씨 가문",
+        "Shi Yihua",
+        "Shi Sijing",
+        "Shi Hua... something?"
+      ],
+      "sourceFile": "Enemies-a1c8p2.json"
+    },
+    {
+      "id": "game-dn-10839",
+      "title": "DN-10839.png",
+      "url": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "chapter": 8,
+      "name": "설반",
+      "aliases": [
+        "설씨 가문",
+        "Xue Pan"
+      ],
+      "sourceFile": "Enemies-a1c8p2.json"
+    },
+    {
+      "id": "game-dn-10823",
+      "title": "DN-10823.png",
+      "url": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "chapter": 8,
+      "name": "왕청산",
+      "aliases": [
+        "왕씨 가문",
+        "Wang Qingshan"
+      ],
+      "sourceFile": "Enemies-a1c8p2.json"
     }
   ],
   "panic": [
@@ -4717,6 +4917,71 @@
       "id": "1L8xeNghlSEM_Uiln6gzlT7_U3zUrSxTn",
       "title": "1017 300860.png",
       "url": "https://drive.google.com/file/d/1L8xeNghlSEM_Uiln6gzlT7_U3zUrSxTn/view?usp=drivesdk"
+    },
+    {
+      "id": "wiki-1112",
+      "title": "1112.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Disabled_Overseeing_Panic.png"
+    },
+    {
+      "id": "wiki-1114",
+      "title": "1114.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Le_D%C3%A9sir_Panic.png",
+      "aliases": [
+        "르 데지르",
+        "le désir",
+        "le desir"
+      ]
+    },
+    {
+      "id": "wiki-1116",
+      "title": "1116.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Sync_Error_Panic.png"
+    },
+    {
+      "id": "wiki-1117",
+      "title": "1117.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Compunction_Panic.png"
+    },
+    {
+      "id": "wiki-1118",
+      "title": "1118.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:The_Obsidian_God_-_The_Giant_of_Le_Noir_-_The_Chaplain_-_Les_Marteaux_Panic.png"
+    },
+    {
+      "id": "wiki-1120",
+      "title": "1120.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Farther_Past_the_Hide!_Panic.png"
+    },
+    {
+      "id": "wiki-1122",
+      "title": "1122.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:La_Naus%C3%A9e_Panic.png",
+      "aliases": [
+        "라 노제",
+        "la nausée",
+        "la nausee"
+      ]
+    },
+    {
+      "id": "wiki-1123",
+      "title": "1123.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Dawn_Office_Panic.png"
+    },
+    {
+      "id": "wiki-1124",
+      "title": "1124.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Wedge_Office_Panic.png"
+    },
+    {
+      "id": "wiki-1125",
+      "title": "1125.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Waxen_Pinion_Panic.png"
+    },
+    {
+      "id": "wiki-1126",
+      "title": "1126.png",
+      "url": "https://limbuscompany.wiki.gg/wiki/File:Overbearing_Hubris_Panic.png"
     }
   ]
 }

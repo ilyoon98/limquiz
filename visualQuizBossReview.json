@@ -310,5 +310,23 @@
     "file": "8262.png",
     "name": "울음 두꺼비",
     "excluded": false
+  },
+  {
+    "id": "game-dn-10845",
+    "file": "DN-10845.png",
+    "name": "사이화",
+    "excluded": false
+  },
+  {
+    "id": "game-dn-10839",
+    "file": "DN-10839.png",
+    "name": "설반",
+    "excluded": false
+  },
+  {
+    "id": "game-dn-10823",
+    "file": "DN-10823.png",
+    "name": "왕청산",
+    "excluded": false
   }
 ]

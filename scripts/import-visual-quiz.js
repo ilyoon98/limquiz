@@ -57,7 +57,7 @@ async function main() {
   const keywords = new Map();
   for (const file of keywordFiles.sort()) for (const item of keywordRows.get(file)) if (item.name) keywords.set(String(item.id), item.name);
   const plain = s => String(s || '').replace(/<[^>]*>/g, '').replace(/\[([^\]]+)\]/g, (full, key) => keywords.get(key) || full).trim();
-  const result = { version: 1, sources: { images: 'https://drive.google.com/drive/folders/1DkcKQWgYLf9Kzk3JdsLHKxr1iei7XmrV', text: 'https://github.com/x1bViolet/Limbus-Localization-Files/tree/Korean' }, character: [], boss: [], panic: [] };
+  const result = { version: 1, sources: { images: 'https://drive.google.com/drive/folders/1DkcKQWgYLf9Kzk3JdsLHKxr1iei7XmrV', wikiImages: 'https://limbuscompany.wiki.gg/', gameImages: 'https://store.steampowered.com/app/1973530/Limbus_Company/', text: 'https://github.com/x1bViolet/Limbus-Localization-Files/tree/Korean' }, character: [], boss: [], panic: [] };
   const skipped = [];
   const jobs = [];
   for (const [mode, images] of Object.entries(manifest)) for (const image of images) {
@@ -75,13 +75,14 @@ async function main() {
       const row = /^\d+$/.test(stem) ? bosses.get(Number(stem)) : bossNames.get(normalize(knownFileAliases[stem] || stem));
       if (!row?.name && !reviewed?.name) { skipped.push({ mode, file: image.title, reason: 'No exact localized name match' }); continue; }
       name = reviewed?.name || plain(row.name);
-      aliases = [...new Set([row?.english, row?.name && plain(row.name), !/^\d+$/.test(stem) ? stem : null].filter(value => value && value !== name))];
-      sourceFile = row?.file || '';
+      aliases = image.aliases || [...new Set([row?.english, row?.name && plain(row.name), !/^\d+$/.test(stem) ? stem : null].filter(value => value && value !== name))];
+      sourceFile = row?.file || image.sourceFile || '';
     }
     if (mode === 'panic') {
       const row = panic.get(parseInt(stem));
       if (!row?.panicName || row.panicName === '???') { skipped.push({ mode, file: image.title, reason: 'Unknown panic name' }); continue; }
       name = plain(row.panicName); sourceFile = row.file;
+      aliases = image.aliases || [];
       chapter = Number(row.file.match(/a1c(\d+)/)?.[1] || 11);
       hints = [{ label: '사기저하', text: plain(row.lowMoraleDescription) }, { label: '패닉', text: plain(row.panicDescription) }].filter(x => x.text);
     }

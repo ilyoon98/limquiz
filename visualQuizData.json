@@ -2,6 +2,8 @@
   "version": 1,
   "sources": {
     "images": "https://drive.google.com/drive/folders/1DkcKQWgYLf9Kzk3JdsLHKxr1iei7XmrV",
+    "wikiImages": "https://limbuscompany.wiki.gg/",
+    "gameImages": "https://store.steampowered.com/app/1973530/Limbus_Company/",
     "text": "https://github.com/x1bViolet/Limbus-Localization-Files/tree/Korean"
   },
   "character": [
@@ -3168,6 +3170,18 @@
       "sourceImage": "https://drive.google.com/file/d/1E95KrJblZhXZks5I6To806rtgpIUCQ1b/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-3f-floor-manager",
+      "name": "3층 플로어 매니저",
+      "aliases": [
+        "3F 플로어 매니저"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-3f-floor-manager.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:3F_Floor_Manager_StoryLog.png"
+    },
+    {
       "id": "character-17PD6oNoLj-PZt1DJPd8dYGEeW3AvUUva",
       "name": "가방 (4F)",
       "aliases": [
@@ -3204,6 +3218,16 @@
       "sourceImage": "https://drive.google.com/file/d/1Gv08kgEMPCrGLBhEK0mr1ACGqmmoYJ8T/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-the-warden",
+      "name": "간수",
+      "aliases": [],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-the-warden.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:The_Warden_StoryLog.png"
+    },
+    {
       "id": "character-1wt__ax7KbMCQOT1-MHWP8VoMI2AI4XqC",
       "name": "경비",
       "aliases": [],
@@ -3224,6 +3248,18 @@
       "image": "images/visual-quiz/character-1aTw2tvaUIvGj-avb00cbdV9TtkgYb8Br.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1aTw2tvaUIvGj-avb00cbdV9TtkgYb8Br/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-gustave",
+      "name": "구스타프",
+      "aliases": [
+        "르누아르 점원 구스타프"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-gustave.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Gustave_StoryLog.png"
     },
     {
       "id": "character-1TL7U-Aoqv0zahKyeOEunH5ltm8wFVX8j",
@@ -3253,7 +3289,8 @@
       "id": "character-1Ly1DI5AglAtd9BgkrwB5JrSjobkITB6J",
       "name": "네 다리 (4F)",
       "aliases": [
-        "네 다리"
+        "네 다리",
+        "포레그"
       ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
@@ -3277,7 +3314,8 @@
       "id": "character-1ynaeBlfELdnRS1VFDepnWtAGGdL8yC9i",
       "name": "누아르 대장 (2F)",
       "aliases": [
-        "누아르 대장"
+        "누아르 대장",
+        "르누아르 브랜드 매니저"
       ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
@@ -3368,6 +3406,18 @@
       "sourceImage": "https://drive.google.com/file/d/1Kv6fZJAzEmxSgzPAZNAxFT3dpDhey60H/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-brand-director",
+      "name": "르루주 브랜드 디렉터",
+      "aliases": [
+        "브랜드 디렉터"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-brand-director.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Brand_Director_StoryLog.png"
+    },
+    {
       "id": "character-1X7dWOxSdEZGF5MH3OVlVAaKKEks_Wqb2",
       "name": "마리",
       "aliases": [],
@@ -3426,6 +3476,28 @@
       "sourceImage": "https://drive.google.com/file/d/18f1q4S65Pa20Gs0zZi_SURamSvck1JoC/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-maurice",
+      "name": "모리스",
+      "aliases": [],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-maurice.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Maurice_StoryLog.png"
+    },
+    {
+      "id": "character-wiki-meursault-past",
+      "name": "뫼르소 (과거)",
+      "aliases": [
+        "뫼르소"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-meursault-past.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Meursault_Past_StoryLog.png"
+    },
+    {
       "id": "character-1XfMEsXEvKHAK3Nv0J0FeSJ88dBGqiSUf",
       "name": "뫼르소의 어머니",
       "aliases": [],
@@ -3434,6 +3506,30 @@
       "image": "images/visual-quiz/character-1XfMEsXEvKHAK3Nv0J0FeSJ88dBGqiSUf.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1XfMEsXEvKHAK3Nv0J0FeSJ88dBGqiSUf/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-maman",
+      "name": "뫼르소의 어머니",
+      "aliases": [
+        "어머니"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-maman.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Maman_StoryLog.png"
+    },
+    {
+      "id": "character-wiki-mimosa",
+      "name": "미모사",
+      "aliases": [
+        "르루주 점원 미모사"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-mimosa.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Mimosa_StoryLog.png"
     },
     {
       "id": "character-11Ds8ZlnvwQqlzcNUxwniZug_yYAPbY9x",
@@ -3487,7 +3583,8 @@
       "id": "character-1LNnhN3Yi0k-LvIZmKqTYjthl6SqxH5RK",
       "name": "뷔페 (어린 시절)",
       "aliases": [
-        "뷔페"
+        "뷔페",
+        "뿌이"
       ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
@@ -3554,6 +3651,18 @@
       "sourceImage": "https://drive.google.com/file/d/1QdB5zyGmSKDdvi1rZ1SV1FSPHXC4IfWP/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-the-chaplain",
+      "name": "신부 (거인)",
+      "aliases": [
+        "신부"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-the-chaplain.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:The_Chaplain_StoryLog.png"
+    },
+    {
       "id": "character-1md9DmIPsgxKsKgj7y_5wr8pa_ig5Koqv",
       "name": "실 (B2F)",
       "aliases": [
@@ -3576,6 +3685,16 @@
       "image": "images/visual-quiz/character-1Wpe3RGvyrDlZhuHccH6Z4NJ1lcc1G-JK.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1Wpe3RGvyrDlZhuHccH6Z4NJ1lcc1G-JK/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-jacob",
+      "name": "야코프",
+      "aliases": [],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-jacob.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Jacob_StoryLog.png"
     },
     {
       "id": "character-1WUgKkawHmhwsaKsI3yI-Uy61eKcreUkU",
@@ -3624,6 +3743,18 @@
       "sourceImage": "https://drive.google.com/file/d/1IHnqgLv_XBpHz1H8BSHDct8fosEdQPA4/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-jeanne-distorted",
+      "name": "잔느 (변신)",
+      "aliases": [
+        "잔느"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-jeanne-distorted.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Jeanne_Distorted_StoryLog.png"
+    },
+    {
       "id": "character-1CNLsmkdMx6n4_DFi3vroaVyxruWxDSoA",
       "name": "잔느 (외부)",
       "aliases": [
@@ -3646,6 +3777,16 @@
       "image": "images/visual-quiz/character-1uq1xuvEcmP1diQzv7GSuQS5Qp9y-7SJ2.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1uq1xuvEcmP1diQzv7GSuQS5Qp9y-7SJ2/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-carmen",
+      "name": "카르멘",
+      "aliases": [],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-carmen.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Carmen_StoryLog.png"
     },
     {
       "id": "character-1EvJ_wXybs7Sk_gg8gh1EL9UREFDAJSF9",
@@ -3680,6 +3821,16 @@
       "image": "images/visual-quiz/character-1vwlQAJ4WYgTDlSPFCMw9gcpGTEKh5DRA.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1vwlQAJ4WYgTDlSPFCMw9gcpGTEKh5DRA/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-the-overseer",
+      "name": "통제자",
+      "aliases": [],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-the-overseer.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:The_Overseer_StoryLog.png"
     },
     {
       "id": "character-1tG6wWhlbGYMBcMvVqOYnq5pftP8UGRcq",
@@ -3743,13 +3894,27 @@
       "id": "character-15FvhMRDcVHjpXEjIJ_n0TeQiI7rm-b90",
       "name": "핀의 왕 (B2F)",
       "aliases": [
-        "핀의 왕"
+        "핀의 왕",
+        "바느질의 왕"
       ],
       "chapter": 10,
       "location": "메인 스토리 · 제10장",
       "image": "images/visual-quiz/character-15FvhMRDcVHjpXEjIJ_n0TeQiI7rm-b90.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/15FvhMRDcVHjpXEjIJ_n0TeQiI7rm-b90/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-heinrich-kromer",
+      "name": "하인리히 크로머",
+      "aliases": [
+        "크로머",
+        "크로머의 자매"
+      ],
+      "chapter": 10,
+      "location": "메인 스토리 · 제10장",
+      "image": "images/visual-quiz/character-wiki-heinrich-kromer.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Heinrich_Kromer_StoryLog.png"
     },
     {
       "id": "character-1QfNbSJPtaPz_J2hjLTHKHgnRSnKK97vz",
@@ -4422,6 +4587,16 @@
       "sourceImage": "https://drive.google.com/file/d/1L5K68szDpZcy0AmEAjDyzcMH-WWNu_GR/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-salvador",
+      "name": "살바도르",
+      "aliases": [],
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night",
+      "image": "images/visual-quiz/character-wiki-salvador.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Salvador_StoryLog.png"
+    },
+    {
       "id": "character-1kD3pz5oSl8efoieguAEg6-aofgpA6wHi",
       "name": "삼삼",
       "aliases": [],
@@ -4670,6 +4845,16 @@
       "sourceImage": "https://drive.google.com/file/d/1zAsZAhbF3vJqLzVCmxEaXW6aezeu_XDm/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-oscar",
+      "name": "오스카",
+      "aliases": [],
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night",
+      "image": "images/visual-quiz/character-wiki-oscar.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Oscar_StoryLog.png"
+    },
+    {
       "id": "character-1zQQ0VnP2i1s2n5PpkfSjl-NmOMOjQ66g",
       "name": "오티스 (만우절)",
       "aliases": [
@@ -4744,6 +4929,16 @@
       "image": "images/visual-quiz/character-1_OZ7lN9GhN4WyDW0u2Kq8FdkhL4gMzdm.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1_OZ7lN9GhN4WyDW0u2Kq8FdkhL4gMzdm/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-yuna",
+      "name": "유나",
+      "aliases": [],
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night",
+      "image": "images/visual-quiz/character-wiki-yuna.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Yuna_StoryLog.png"
     },
     {
       "id": "character-15l0z7uGfzYh3Sl1be7djUBYD5R2JYEzh",
@@ -5024,6 +5219,26 @@
       "sourceImage": "https://drive.google.com/file/d/1H5l5Sfcg46mwdzyUedvNNButBjtF1GqW/view?usp=drivesdk"
     },
     {
+      "id": "character-wiki-pamela",
+      "name": "파멜라",
+      "aliases": [],
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night",
+      "image": "images/visual-quiz/character-wiki-pamela.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Pamela_StoryLog.png"
+    },
+    {
+      "id": "character-wiki-pameli",
+      "name": "파멜리",
+      "aliases": [],
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night",
+      "image": "images/visual-quiz/character-wiki-pameli.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Pameli_StoryLog.png"
+    },
+    {
       "id": "character-1XjKFTnN8h8ATsbjQ_HxB4Gb_p36yKRcb",
       "name": "파비우스",
       "aliases": [],
@@ -5054,6 +5269,16 @@
       "image": "images/visual-quiz/character-1xFGg0q4HuuLT5uehJ8zR2mNAZmieZlD9.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1xFGg0q4HuuLT5uehJ8zR2mNAZmieZlD9/view?usp=drivesdk"
+    },
+    {
+      "id": "character-wiki-philip",
+      "name": "필립",
+      "aliases": [],
+      "chapter": 11,
+      "location": "외전 · The 10th Walpurgis Night",
+      "image": "images/visual-quiz/character-wiki-philip.webp",
+      "hints": [],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Philip_StoryLog.png"
     },
     {
       "id": "character-1ejDk2QW6c6as4tuQmuVr6FhLvCknLmbe",
@@ -5671,6 +5896,49 @@
       "image": "images/visual-quiz/boss-1ghzKqhckGLPPU-13QrLMhcHEoEk2sqtt.webp",
       "hints": [],
       "sourceImage": "https://drive.google.com/file/d/1ghzKqhckGLPPU-13QrLMhcHEoEk2sqtt/view?usp=drivesdk"
+    },
+    {
+      "id": "boss-game-dn-10845",
+      "name": "사이화",
+      "aliases": [
+        "사사정",
+        "사화?",
+        "사씨 가문",
+        "Shi Yihua",
+        "Shi Sijing",
+        "Shi Hua... something?"
+      ],
+      "chapter": 8,
+      "image": "images/visual-quiz/boss-game-dn-10845.webp",
+      "hints": [],
+      "sourceImage": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/Enemies-a1c8p2.json"
+    },
+    {
+      "id": "boss-game-dn-10839",
+      "name": "설반",
+      "aliases": [
+        "설씨 가문",
+        "Xue Pan"
+      ],
+      "chapter": 8,
+      "image": "images/visual-quiz/boss-game-dn-10839.webp",
+      "hints": [],
+      "sourceImage": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/Enemies-a1c8p2.json"
+    },
+    {
+      "id": "boss-game-dn-10823",
+      "name": "왕청산",
+      "aliases": [
+        "왕씨 가문",
+        "Wang Qingshan"
+      ],
+      "chapter": 8,
+      "image": "images/visual-quiz/boss-game-dn-10823.webp",
+      "hints": [],
+      "sourceImage": "https://store.steampowered.com/app/1973530/Limbus_Company/",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/Enemies-a1c8p2.json"
     },
     {
       "id": "boss-1UeMFS-79nn3fOT3XkBKepYSGf4cwBT5H",
@@ -6714,6 +6982,25 @@
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p1.json"
     },
     {
+      "id": "panic-wiki-1118",
+      "name": "검은신-르누아르의 거인-신부-망치파",
+      "aliases": [],
+      "chapter": 10,
+      "image": "images/visual-quiz/panic-wiki-1118.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "확인 불가"
+        },
+        {
+          "label": "패닉",
+          "text": "확인 불가"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:The_Obsidian_God_-_The_Giant_of_Le_Noir_-_The_Chaplain_-_Les_Marteaux_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p3.json"
+    },
+    {
       "id": "panic-1aE84jiA8XSn0XcLBJgE3vj8vylTI8aSB",
       "name": "껍질 속으로…",
       "aliases": [],
@@ -6731,6 +7018,52 @@
       ],
       "sourceImage": "https://drive.google.com/file/d/1aE84jiA8XSn0XcLBJgE3vj8vylTI8aSB/view?usp=drivesdk",
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p1.json"
+    },
+    {
+      "id": "panic-wiki-1122",
+      "name": "라 노제(la nausée)",
+      "aliases": [
+        "라 노제",
+        "la nausée",
+        "la nausee"
+      ],
+      "chapter": 10,
+      "image": "images/visual-quiz/panic-wiki-1122.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "가하는 피해량 -10%"
+        },
+        {
+          "label": "패닉",
+          "text": "기본 위력 -1, 가하는 피해량 -10%"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:La_Naus%C3%A9e_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p3.json"
+    },
+    {
+      "id": "panic-wiki-1114",
+      "name": "르 데지르(le désir)",
+      "aliases": [
+        "르 데지르",
+        "le désir",
+        "le desir"
+      ],
+      "chapter": 10,
+      "image": "images/visual-quiz/panic-wiki-1114.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "공격 레벨 +3, 방어 레벨 +3"
+        },
+        {
+          "label": "패닉",
+          "text": "공격 레벨 +5, 방어 레벨 +5"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Le_D%C3%A9sir_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p3.json"
     },
     {
       "id": "panic-1ralYYnjtrW1m2j0K2RY8Nt3ZBWTHIowK",
@@ -6790,6 +7123,25 @@
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p2.json"
     },
     {
+      "id": "panic-wiki-1116",
+      "name": "싱크 오류",
+      "aliases": [],
+      "chapter": 10,
+      "image": "images/visual-quiz/panic-wiki-1116.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "받는 피해량 +12.5%\n속도 최솟값, 최댓값 -1\n보존을 소모하는 스킬의 피해량 -15%"
+        },
+        {
+          "label": "패닉",
+          "text": "받는 피해량 +20%\n속도 최솟값, 최댓값 -2\n보존을 소모하는 스킬의 피해량 -25%"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Sync_Error_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p3.json"
+    },
+    {
       "id": "panic-1h01h61wp3yCUxA6lzVFUXteg3BTocbDy",
       "name": "요리갈망",
       "aliases": [],
@@ -6847,6 +7199,44 @@
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p2.json"
     },
     {
+      "id": "panic-wiki-1120",
+      "name": "좀 더 가죽 밖으로!",
+      "aliases": [],
+      "chapter": 10,
+      "image": "images/visual-quiz/panic-wiki-1120.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "방어 레벨 -2, 공격 레벨 +2"
+        },
+        {
+          "label": "패닉",
+          "text": "방어 레벨 -5, 공격 레벨 +3"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Farther_Past_the_Hide!_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p3.json"
+    },
+    {
+      "id": "panic-wiki-1117",
+      "name": "죄악감",
+      "aliases": [],
+      "chapter": 10,
+      "image": "images/visual-quiz/panic-wiki-1117.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "속도 최솟값, 최댓값 -1\n자신보다 속도가 높은 대상에게 받는 피해량 +10%"
+        },
+        {
+          "label": "패닉",
+          "text": "속도 최솟값, 최댓값 -2\n자신보다 속도가 높은 대상에게 받는 피해량 +15%"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Compunction_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p3.json"
+    },
+    {
       "id": "panic-1reCHVUAuYRu1AoDG3jrSsb-M_NdI4V54",
       "name": "첫 껍질속으로…",
       "aliases": [],
@@ -6863,6 +7253,25 @@
         }
       ],
       "sourceImage": "https://drive.google.com/file/d/1reCHVUAuYRu1AoDG3jrSsb-M_NdI4V54/view?usp=drivesdk",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p2.json"
+    },
+    {
+      "id": "panic-wiki-1112",
+      "name": "통제 불능",
+      "aliases": [],
+      "chapter": 10,
+      "image": "images/visual-quiz/panic-wiki-1112.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "스킬 최종 위력 +1\n턴 시작시 자신을 제외한 모든 아군에게 공격 위력 감소 1 부여"
+        },
+        {
+          "label": "패닉",
+          "text": "스킬 최종 위력 +1\n턴 시작시 자신을 제외한 모든 아군에게 공격 위력 감소 1, 피해량 감소 1 부여"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Disabled_Overseeing_Panic.png",
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-a1c10p2.json"
     },
     {
@@ -7075,6 +7484,25 @@
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-x1p1c1.json"
     },
     {
+      "id": "panic-wiki-1125",
+      "name": "밀랍날개",
+      "aliases": [],
+      "chapter": 11,
+      "image": "images/visual-quiz/panic-wiki-1125.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "취약 1 얻음\n화상이 있는 적에게 가하는 피해량 +10%"
+        },
+        {
+          "label": "패닉",
+          "text": "취약 1 얻음\n화상이 있는 적에게 가하는 피해량 +25%"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Waxen_Pinion_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-walpu10.json"
+    },
+    {
       "id": "panic-1JRKrQ7sCKkxWkivXIALNeLSat-kGVwpR",
       "name": "사랑과 증오",
       "aliases": [],
@@ -7109,6 +7537,25 @@
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-fools.json"
     },
     {
+      "id": "panic-wiki-1123",
+      "name": "새벽 사무소",
+      "aliases": [],
+      "chapter": 11,
+      "image": "images/visual-quiz/panic-wiki-1123.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "화상이 있는 적에게 가하는 피해량 -5%\n진동이 있는 적에게 가하는 흐트러짐 피해량 +5%"
+        },
+        {
+          "label": "패닉",
+          "text": "화상이 있는 적에게 가하는 피해량 -10%\n진동이 있는 적에게 가하는 흐트러짐 피해량 +10%"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Dawn_Office_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-walpu10.json"
+    },
+    {
       "id": "panic-10c7eaqpEH-r0NIcR_NV-fLjpHlMG5Qts",
       "name": "선의의 마음",
       "aliases": [],
@@ -7126,6 +7573,44 @@
       ],
       "sourceImage": "https://drive.google.com/file/d/10c7eaqpEH-r0NIcR_NV-fLjpHlMG5Qts/view?usp=drivesdk",
       "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-pilgrimage.json"
+    },
+    {
+      "id": "panic-wiki-1124",
+      "name": "쐐기 사무소",
+      "aliases": [],
+      "chapter": 11,
+      "image": "images/visual-quiz/panic-wiki-1124.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "크리티컬 피해량 -5%\n진동이 있는 적에게 가하는 흐트러짐 피해량 +5%"
+        },
+        {
+          "label": "패닉",
+          "text": "크리티컬 피해량 -10%\n진동이 있는 적에게 가하는 흐트러짐 피해량 +10%"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Wedge_Office_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-walpu10.json"
+    },
+    {
+      "id": "panic-wiki-1126",
+      "name": "안하무인",
+      "aliases": [],
+      "chapter": 11,
+      "image": "images/visual-quiz/panic-wiki-1126.webp",
+      "hints": [
+        {
+          "label": "사기저하",
+          "text": "턴 시작 시 피해량 증가 1, 취약 1을 얻음"
+        },
+        {
+          "label": "패닉",
+          "text": "턴 시작 시 피해량 증가 2, 취약 2를 얻음"
+        }
+      ],
+      "sourceImage": "https://limbuscompany.wiki.gg/wiki/File:Overbearing_Hubris_Panic.png",
+      "sourceText": "https://github.com/x1bViolet/Limbus-Localization-Files/blob/Korean/PanicInfo-schema.json"
     },
     {
       "id": "panic-1PMZR2uRknVCe9LdrhN_cJAJIY3UfDe6y",

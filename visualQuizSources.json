@@ -120,6 +120,7 @@
   "Enemies_Refraction6.json",
   "PanicInfo-a1c10p1.json",
   "PanicInfo-a1c10p2.json",
+  "PanicInfo-a1c10p3.json",
   "PanicInfo-a1c6p1.json",
   "PanicInfo-a1c6p2.json",
   "PanicInfo-a1c6p3.json",
@@ -140,8 +141,10 @@
   "PanicInfo-hidden.json",
   "PanicInfo-mowe.json",
   "PanicInfo-pilgrimage.json",
+  "PanicInfo-schema.json",
   "PanicInfo-tkt.json",
   "PanicInfo-twth.json",
+  "PanicInfo-walpu10.json",
   "PanicInfo-walpu5.json",
   "PanicInfo-x1p1c1.json",
   "PanicInfo.json"

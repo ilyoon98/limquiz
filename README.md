@@ -60,7 +60,7 @@ npx serve .     # 로컬 서버 실행 후 http://localhost:3000 접속
 
 - `visualQuizData.json`: 배포용 정답·등장 기록·힌트·출처 데이터. 수정 후 `npm run build`로 반영합니다.
 - `visualQuizCharacterReview.json`: 인물 엑셀의 이름 초안과 제외 목록. `x`·빈칸·`확인 필요`는 출제하지 않습니다. 과거·변형 표기가 붙은 이름은 기본 이름도 정답으로 인정합니다.
-- `visualQuizBossReview.json`: 사용자 검수 보스 이름과 제외 목록. `x`로 표시한 13개 파일은 제외하고 39개 보스를 출제합니다. 원본 재수집 시에도 이 검수 결과를 우선합니다.
+- `visualQuizBossReview.json`: 사용자 검수 보스 이름과 제외 목록. `x`로 표시한 13개 파일은 제외하고 42개 보스를 출제합니다. 원본 재수집 시에도 이 검수 결과를 우선합니다.
 - `images/visual-quiz/`: 로컬 WebP 이미지. 드라이브 인증이나 외부 이미지 서버 없이 동작합니다.
 - `visualQuizData.js`: `scripts/build-visual-quiz.js`의 생성 파일. `file://` 실행도 지원합니다.
 - `visualQuizImageManifest.json`, `visualQuizSources.json`: 수집에 사용한 공개 이미지 메타데이터와 원문 파일 목록.
@@ -74,6 +74,17 @@ npx serve .     # 로컬 서버 실행 후 http://localhost:3000 접속
 등장 기록의 기본 인물은 0, 장별 항목은 1~10, 별도 콘텐츠는 11 이상으로 분류합니다.
 구체적인 등장 위치는 선택적인 `location` 필드로 지정할 수 있습니다.
 한 번 제출 규칙은 별도의 v2 진행 상태를 사용하며 기존 누적 기록은 유지합니다.
+
+2026-12-29 추가분(패닉 11개, 인물 20개)은 드라이브 폴더가 열리지 않아
+[Limbus Company Wiki](https://limbuscompany.wiki.gg/)의 `Panic Effects`, `Storylog Portraits` 분류 이미지를 사용했습니다.
+이 항목들은 매니페스트 ID가 `wiki-`로 시작하고, 패닉은 `title`을 `<패닉 ID>.png`로 두어 기존 이름 조회 규칙을 그대로 씁니다.
+같은 그림이 이미 있는 항목(취수야객, 자식 잃은 것, 포레그, 바느질의 왕 등)은 추가하지 않았습니다.
+보스 아이콘은 위키에 같은 형식의 이미지가 없어, 설치한 게임의 `LimbusCompany_Data/sharedassets5.assets`에 든
+스토리 던전 보스 노드 아이콘(`DN-<노드 ID>`)을 꺼내 썼습니다. 기존에 없던 것은 8장 보스 노드 5개이며,
+그림이 같은 사씨 가문 3개(사화?, 사사정, 사이화)는 한 문제로 묶어 3개(사이화, 설반, 왕청산)를 추가했습니다.
+이 항목들은 매니페스트 ID가 `game-`으로 시작하고 `name`·`aliases`·`sourceFile`을 매니페스트에 직접 적습니다.
+보스 이름은 게임 정적 데이터(`dungeonMap`, `battle-ab`)의 노드→전투→적 번호를 `Enemies-a1c8p2.json`과 대조해 정했습니다.
+6·9·10장은 스토리 던전이 없어 보스 노드 아이콘이 없고, 거울 던전 미니보스 아이콘은 새로 추가된 것이 없습니다.
 
 `npm run check:visual-quiz`로 정답 판정, 위치 힌트, 중복 출제 방지, 이전 세션 복원과 이미지 경로를 검사합니다.
 
