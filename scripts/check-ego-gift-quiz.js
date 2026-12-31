@@ -319,7 +319,9 @@ assert(elements.dailyActivityGrid.innerHTML.includes('엔케팔린 36, 종합 �
 assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade[^>]*>ALEPH</);
 assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade[^>]*>WAW</);
 assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade unrated[^>]*>미획득</);
-assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade unrated[^>]*>–</);
+// 미참여한 날은 회수량 자리에만 –를 표시하고 등급 칸은 비운다.
+assert.match(elements.dailyActivityGrid.innerHTML, /activity-amount unrated[^>]*>–</);
+assert.match(elements.dailyActivityGrid.innerHTML, /activity-day-grade unrated[^>]*></);
 assert(elements.dailyActivityCuts.innerHTML.includes('<dt>ALEPH</dt><dd>36+</dd>'));
 assert.equal(columns[6]['aria-pressed'],'true');
 columns[5].click();
