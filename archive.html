@@ -28,39 +28,46 @@
     <section id="archive" aria-label="도감 탐색" hidden>
       <div id="modes" role="group" aria-label="도감 종류">
         <button data-mode="identity">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="10" r="2.3"/><path d="M5 16c1-4 7-4 8 0m2-6h4m-4 4h3"/></svg>
+          <img src="./images/archive-ui/identity.webp" alt="">
           인격 <span></span>
         </button>
         <button data-mode="ego">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-3 23 12 12 27 1 12Z"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3"/></svg>
+          <img src="./images/archive-ui/ego.webp" alt="">
           EGO <span></span>
         </button>
         <button data-mode="gift">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M12 7v14M12 7C2 8 4-4 12 7c8-11 10 1 0 0Z"/><rect x="2" y="7" width="20" height="4" rx="1"/></svg>
+          <img src="./images/archive-ui/gift.webp" alt="">
           EGO 기프트 <span></span>
         </button>
-        <button data-mode="schema" aria-controls="sc-archive">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+        <button data-mode="schema">
+          <img src="./images/archive-ui/schema.webp" alt="">
           도상구축
         </button>
       </div>
       <section id="sc-archive" aria-label="도상구축" hidden>
+        <p class="sc-intro">주사위를 굴려 도상을 탐사하고, 전투 보상으로 얻은 인격과 E.G.O로 편성을 갖추어 나가는 콘텐츠입니다.</p>
         <div class="tabs" role="group" aria-label="도상구축 메뉴">
-          <button data-tab="deck"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5 17q4-7 8 0m1-7h4m-4 4h3"/></svg>코스트 도감</button>
-          <button data-tab="pack"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>확률 도감</button>
-          <button data-tab="draw"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M8 16h.1M16 16h.1M12 12h.1" style="stroke-width:3"/></svg>랜덤 편성</button>
-          <button data-tab="event"><svg viewBox="0 0 24 24"><path d="M12 22V11L5 4m0 6V4h6m1 11 7-7m-6 0h6v6"/></svg>이벤트</button>
-          <button data-tab="boss"><svg viewBox="0 0 24 24"><path d="m3 5 5 4 4-6 4 6 5-4-2 12H5zM6 21h12m-6-10v3"/></svg>보스 기믹</button>
+          <button data-tab="deck"><img src="./images/archive-ui/identity.webp" alt="">인격 코스트 찾기</button>
+          <button data-tab="pack"><img src="./images/archive-ui/pack.webp" alt="">팩에서 뭐가 나올까</button>
+          <button data-tab="event"><img src="./images/archive-ui/event.webp" alt="">이벤트 선택지</button>
+          <button data-tab="boss"><img src="./images/archive-ui/boss.webp" alt="">보스 공략</button>
+          <button data-tab="draw"><img src="./images/archive-ui/dice.webp" alt="">랜덤 편성</button>
         </div>
-        <section id="sa-deck" class="stack" aria-label="코스트 도감" hidden>
-          <div class="pane deck-filters" role="group" aria-label="인격 필터">
-            <div class="control"><b class="filter-label">수감자</b><div id="sa-sinners" class="sinners"></div></div>
-            <div class="control"><b class="filter-label">키워드</b><div id="sa-keys" class="row kwrow"></div></div>
-            <div class="control"><b class="filter-label">코스트</b><div id="sa-costs" class="row costrow"></div></div>
-            <div class="deck-fields">
-              <input type="search" id="sa-search" placeholder="인격명 또는 스킬명 검색" aria-label="인격명 또는 스킬명" maxlength="80">
-              <select id="sa-aff" aria-label="소속"></select>
-              <button data-clear="filters" class="gold">필터 초기화</button>
+        <p id="sa-lead" class="sc-lead"></p>
+        <section id="sa-deck" class="stack" aria-label="인격 코스트 찾기" hidden>
+          <div class="filters" role="group" aria-label="인격 필터">
+            <div id="sa-sinners" class="emblems" role="group" aria-label="수감자"></div>
+            <div class="fields">
+              <label class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input type="search" id="sa-search" placeholder="인격명 또는 스킬명 검색" aria-label="인격명 또는 스킬명" maxlength="80">
+              </label>
+              <button data-clear="filters" class="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>초기화</button>
+            </div>
+            <div class="criteria">
+              <div class="line"><b>코스트</b><div id="sa-costs" class="choices" role="group" aria-label="코스트"></div></div>
+              <div class="line"><b>소속</b><select id="sa-aff" aria-label="소속"></select></div>
+              <div class="line term-line"><b>키워드</b><div id="sa-keys" class="choices terms" role="group" aria-label="키워드"></div></div>
             </div>
           </div>
           <div class="row between">
@@ -74,10 +81,10 @@
           <div class="tilegrid" id="sa-ids"></div>
           <div id="sa-pager"></div>
         </section>
-        <section id="sa-pack" class="stack" aria-label="확률 도감" hidden></section>
+        <section id="sa-pack" class="stack" aria-label="팩에서 뭐가 나올까" hidden></section>
         <section id="sa-draw" aria-label="랜덤 시작 편성" hidden></section>
-        <section id="sa-event" class="stack" aria-label="이벤트" hidden></section>
-        <section id="sa-boss" class="stack" aria-label="보스 기믹" hidden></section>
+        <section id="sa-event" class="stack" aria-label="이벤트 선택지" hidden></section>
+        <section id="sa-boss" class="stack" aria-label="보스 공략" hidden></section>
         <details>
           <summary>자료 기준과 계산 가정 · 2026.12.17 베타</summary>
           <p>인격·스킬·소속은 림퀴즈 도감, 코스트와 등급별 분포는 <a href="https://limbusdeck.com/ko/schemacraft" target="_blank" rel="noopener noreferrer">Limbus Deck</a>, 팩 후보는 <a href="https://www.limbuscompany.tools/schemacraft" target="_blank" rel="noopener noreferrer">Limbus Company Tools</a> 기준입니다. 도감 키워드와 다른 팩 키워드는 인격 상세에 따로 표시합니다.</p>
@@ -88,56 +95,63 @@
         </details>
       </section>
       <div id="catalog">
-      <div class="filters">
-        <div id="emblems" role="group"></div>
+      <div class="filters" id="filters">
+        <div id="emblems" class="emblems" data-filter="emblems" role="group" aria-label="수감자"></div>
         <div class="fields">
           <label class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input id="query" type="search" aria-label="도감 검색" autocomplete="off" spellcheck="false">
           </label>
-          <button id="affiliation" aria-controls="affiliations" aria-expanded="false">소속 선택</button>
-          <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>초기화</button>
+          <button id="filterToggle" aria-controls="criteria" aria-expanded="false">필터</button>
+          <button id="reset" class="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>초기화</button>
         </div>
-        <div id="affiliations" class="choices" role="group" aria-label="소속" hidden></div>
-        <div class="criteria">
-          <div class="line">
-            <div class="group"><b id="gradeLabel"></b><div class="choices" id="grade" role="group" aria-labelledby="gradeLabel"></div></div>
-            <div class="group" id="extraGroup"><b id="extraLabel"></b><div class="choices" id="extra" role="group" aria-labelledby="extraLabel"></div></div>
-            <button id="fusionOnly" aria-pressed="false" hidden>조합 기프트만</button>
+        <div id="criteria" class="criteria">
+          <div class="line"><b id="gradeLabel"></b><div class="choices" id="grade" data-filter="grade" role="group" aria-labelledby="gradeLabel"></div></div>
+          <div class="line" id="affiliationLine">
+            <b>소속</b><button id="affiliation" class="disclosure" aria-controls="affiliations" aria-expanded="false">소속 고르기</button>
           </div>
+          <div id="affiliations" hidden>
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="affiliationQuery" type="search" placeholder="소속 이름 검색" aria-label="소속 이름 검색" autocomplete="off" spellcheck="false">
+            </label>
+            <div id="affiliationGroups" data-filter="affiliations"></div>
+            <p id="affiliationEmpty" hidden>일치하는 소속이 없습니다.</p>
+          </div>
+          <div class="line term-line" id="conditionLine"><b id="conditionLabel">조건 속성</b><div class="choices sins" id="condition" data-filter="emblems" role="group" aria-labelledby="conditionLabel"></div></div>
+          <div class="line term-line" id="extraLine"><b id="extraLabel"></b><div class="choices" id="extra" data-filter="extra" role="group" aria-labelledby="extraLabel"></div></div>
+          <div class="line" id="fusionLine"><b>조합</b><button id="fusionOnly" aria-pressed="false">조합으로 만드는 기프트만</button></div>
           <div class="line term-line">
             <b id="keywordLabel"></b>
-            <div class="choices terms" id="keyword" role="group" aria-labelledby="keywordLabel"></div>
-            <button id="logic" class="toggle logic" role="switch" aria-checked="false" aria-label="선택한 키워드 모두 포함 (AND)">
-              <span>하나라도 OR</span><i aria-hidden="true"></i><span>모두 AND</span>
-            </button>
-          </div>
-        </div>
-        <section id="skillFilters" aria-label="스킬별 필터">
-          <div class="line slots">
-            <b>스킬 조건</b>
-            <div id="slots" role="group" aria-label="조건을 설정할 스킬" aria-describedby="slotHint slotHelp">
-              <button value="1">1스킬</button><button value="2">2스킬</button><button value="3">3스킬</button>
+            <div class="choices terms" id="keyword" data-filter="keyword" role="group" aria-labelledby="keywordLabel"></div>
+            <div id="logic" class="segmented logic" role="group" aria-label="고른 키워드가 여러 개일 때" hidden>
+              <button value="or">하나라도 있음</button><button value="and">모두 있음</button>
             </div>
-            <small id="slotHint" aria-live="polite"></small>
-            <small id="slotHelp"></small>
           </div>
-          <div class="line group">
-            <b>죄악 속성</b><div class="choices" id="sin" role="group" aria-label="죄악 속성"></div>
+          <div class="line" id="skillLine">
+            <b>스킬</b><button id="skillToggle" class="disclosure" aria-controls="skillFilters" aria-expanded="false">스킬 상세 조건</button>
+            <small>예: 1스킬이 분노 · 참격인 인격</small>
           </div>
-          <div class="line">
-            <b>공격 유형</b><div class="choices" id="attack" role="group" aria-label="공격 유형"></div>
-          </div>
-          <div class="line term-line">
-            <b>스킬 키워드</b>
-            <div class="choices terms" id="skillTerm" role="group" aria-label="스킬 키워드"></div>
-            <button id="skillLogic" class="toggle logic" role="switch" aria-checked="false" aria-label="선택한 스킬 키워드 모두 포함 (AND)">
-              <span>하나라도 OR</span><i aria-hidden="true"></i><span>모두 AND</span>
-            </button>
-            <small>기본 스킬 효과문 기준</small>
-          </div>
-          <div id="summary" aria-label="적용된 스킬 조건"></div>
-        </section>
+          <section id="skillFilters" aria-label="스킬 상세 조건" hidden>
+            <div class="line">
+              <b>찾을 스킬</b>
+              <div id="slots" class="segmented" role="group" aria-label="조건을 설정할 스킬" aria-describedby="slotHelp">
+                <button value="0">아무 스킬</button><button value="1">1스킬</button><button value="2">2스킬</button><button value="3">3스킬</button>
+              </div>
+              <small id="slotHelp" aria-live="polite"></small>
+            </div>
+            <div class="line term-line"><b>죄악 속성</b><div class="choices sins" id="sin" data-filter="sin" role="group" aria-label="죄악 속성"></div></div>
+            <div class="line"><b>공격 유형</b><div class="choices" id="attack" data-filter="attack" role="group" aria-label="공격 유형"></div></div>
+            <div class="line term-line">
+              <b>스킬 키워드</b>
+              <div class="choices terms" id="skillTerm" data-filter="skillTerm" role="group" aria-label="스킬 키워드"></div>
+              <div id="skillLogic" class="segmented logic" role="group" aria-label="고른 스킬 키워드가 여러 개일 때" hidden>
+                <button value="or">하나라도 있음</button><button value="and">모두 있음</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div id="summary" role="group" aria-label="적용된 소속과 스킬 조건"></div>
       </div>
       <div class="toolbar">
         <h2 id="heading" tabindex="-1" aria-live="polite"></h2>
@@ -158,9 +172,9 @@
     <div class="dialog-bar">
       <button id="giftBack" hidden>← 이전 기프트</button>
       <strong id="section"></strong>
-      <button id="previous" aria-label="이전 항목">‹</button>
+      <button id="previous" aria-label="이전 항목"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <span id="position"></span>
-      <button id="next" aria-label="다음 항목">›</button>
+      <button id="next" aria-label="다음 항목"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       <button id="close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
     <article aria-live="polite"></article>

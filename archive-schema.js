@@ -7,6 +7,10 @@ window.initSchemacraft = function initSchemacraft({
   normalize,
   setupTabs,
   updateCards,
+  groupAffiliations,
+  effectText,
+  gradeBadge,
+  chevron,
   openIdentity
 }) {
   const data = window.SCHEMACRAFT_DATA;
@@ -16,8 +20,6 @@ window.initSchemacraft = function initSchemacraft({
   const get = (id) => document.getElementById('sa-' + id);
   const levels = [1, 2, 3, 4, 5, 6];
   const risk = ['ZAYIN', 'TETH', 'HE', 'WAW'];
-  const sortNames = (items) => [...new Set(items)].sort((a, b) => a.localeCompare(b, 'ko'));
-  const affiliations = sortNames(people.flatMap((p) => p.affiliations));
   const filters = { sinners: new Set(), keys: new Set(), costs: new Set() };
   const draw = {
     total: 10,
@@ -34,12 +36,13 @@ window.initSchemacraft = function initSchemacraft({
     target: byId.get('10915') || people[0],
     browse: '',
     finding: false,
+    distribution: false,
     stage: 1,
     battle: '일반',
     recording: false
   };
   const page = { catalog: 0, candidates: 0, search: 0 };
-  let tab = 'pack',
+  let tab = 'deck',
     eventIndex = 3,
     bossIndex = 4;
   let catalog = [];
@@ -69,12 +72,12 @@ window.initSchemacraft = function initSchemacraft({
       count < 2
         ? ''
         : `<div class="pages">
-      ${button(key, index - 1, '‹', null, '', 'aria-label="이전 페이지" ' + (!index ? 'disabled' : ''))}
+      ${button(key, index - 1, chevron.previous, null, '', 'aria-label="이전 페이지" ' + (!index ? 'disabled' : ''))}
       <small>${index + 1} / ${count}</small>
       ${button(
         key,
         index + 1,
-        '›',
+        chevron.next,
         null,
         '',
         'aria-label="다음 페이지" ' + (index === count - 1 ? 'disabled' : '')
@@ -102,10 +105,21 @@ window.initSchemacraft = function initSchemacraft({
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>';
     for (const [name, options] of Object.entries({ sinners, keys: terms, costs: [0, 1, 2, 3, 4, 5, 6] })) {
       get(name).innerHTML =
-        button(name, 'all', (name === 'sinners' ? allIcon : '') + '전체', true) +
-        options.map((value) => button(name, value, symbol(value) + escape(value), false)).join('');
+        (name === 'sinners' ? button(name, 'all', allIcon + '전체', true) : '') +
+        options
+          .map((value) => button(name, value, icon(value) + escape(value), false, name === 'keys' ? value : ''))
+          .join('');
     }
-    get('aff').replaceChildren(new Option('소속 전체', ''), ...affiliations.map((name) => new Option(name, name)));
+    get('aff').innerHTML =
+      '<option value="">전체</option>' +
+      groupAffiliations(people)
+        .map(
+          ({ title, items }) =>
+            `<optgroup label="${title}">${items
+              .map(({ name, count }) => `<option value="${escape(name)}">${escape(name)} (${count})</option>`)
+              .join('')}</optgroup>`
+        )
+        .join('');
   }
   function renderCatalog(rearrange = false) {
     for (const [name, values] of Object.entries(filters)) {
@@ -158,7 +172,7 @@ window.initSchemacraft = function initSchemacraft({
     const body =
       cardArt(p, true) +
       `<span class="card-info">
-      <span class="stamp">${symbol(p.sinner)}${escape(p.sinner)}<em>${escape(p.grade)}</em></span>
+      <span class="stamp">${symbol(p.sinner)}${escape(p.sinner)}<em>${gradeBadge(p.grade)}</em></span>
       <b>${escape(title)}</b><small>${escape(p.affiliations.join(' · '))}</small></span>`;
     return `<div class="pull ${held ? 'held' : animate ? 'reveal' : ''}" style="animation-delay:${index * 45}ms">
       ${detailButton(p, body, 'draw-face')}
@@ -301,8 +315,17 @@ window.initSchemacraft = function initSchemacraft({
       .join('');
   }
   function packChooser() {
-    const category = pack.browse === '소속' ? factions : pack.browse === '수감자' ? sinners : [];
     const item = (name) => button('which', name, symbol(name) + name, pack.name === name);
+    const list =
+      pack.browse === '소속'
+        ? groupAffiliations(people)
+            .map(({ title, items }) => [title, items.filter(({ name }) => factions.includes(name))])
+            .filter(([, items]) => items.length)
+            .map(([title, items]) => `<h3>${title}</h3>${items.map(({ name }) => item(name)).join('')}`)
+            .join('')
+        : pack.browse === '수감자'
+        ? sinners.map(item).join('')
+        : '';
     const more = ['소속', '수감자']
       .map((label) =>
         button(
@@ -315,11 +338,11 @@ window.initSchemacraft = function initSchemacraft({
         )
       )
       .join('');
-    return `<div class="opick">${terms.map(item).join('')}${item(randomPack)}${more}</div>
-      ${category.length ? `<div class="olist">${category.map(item).join('')}</div>` : ''}`;
+    return `<b>팩 종류</b><div class="opick">${terms.map(item).join('')}${item(randomPack)}${more}</div>
+      ${list ? `<div class="olist">${list}</div>` : ''}`;
   }
-  function cardCount() {
-    return `<div class="onums"><small>인격 카드 수</small>
+  function cardCount(label = true) {
+    return `<div class="onums">${label ? '<small>인격 카드 수</small>' : ''}
       ${[2, 3, 5].map((n) => button('num', n, n + '장', pack.cards === n)).join('')}
     </div>`;
   }
@@ -337,11 +360,27 @@ window.initSchemacraft = function initSchemacraft({
     const rows = odds.candidates(pack.name);
     const { content, nav } = paginate('candidates', rows, 6, ({ person, chance }) => targetButton(person, chance));
     return `<section class="pane stack">
-      <div class="orow"><h2>팩 등급</h2>${choices('tier', levels, pack.tier, (n) => n + '등급')}</div>
-      <div class="omatch" aria-live="polite">${pack.tier}등급에서 가장 흔한 카드　
-        <strong>${peak(rates, groups)}코스트 인격 ${Math.max(...rates)}%</strong>
-        ${ego ? `　·　<strong class="violet">${peak(ego, risk)} E.G.O ${Math.max(...ego)}%</strong>` : ''}
+      <div class="picks">
+        ${packChooser()}
+        <b>팩 등급</b>${choices('tier', levels, pack.tier, (n) => n + '등급')}
+        <b>인격 카드 수</b>${cardCount(false)}
       </div>
+    </section>
+    <section class="pane stack">
+      <div class="opacktitle" aria-live="polite">${symbol(pack.name)}<h2>${pack.tier}등급 ${pack.name} 팩에서 나올 인격</h2><small>${
+      rows.length
+    }명</small></div>
+      ${
+        rows.length
+          ? `<small>인격 ${pack.cards}장 중 한 번 이상 보일 확률(추정)입니다. 인격을 누르면 다른 팩과 비교할 수 있어요.</small>
+        <div class="mini">${content}</div>${nav}`
+          : '<div class="estimate">이 등급에는 조건에 맞는 인격이 없어요. 다른 등급을 선택해 보세요.</div>'
+      }
+    </section>
+    <details id="sa-dist" class="olog" ${pack.distribution ? 'open' : ''}>
+      <summary>${pack.tier}등급의 코스트·E.G.O 등급별 확률 · 가장 흔한 카드는 ${peak(rates, groups)}코스트 인격 ${Math.max(...rates)}%${
+      ego ? `, ${peak(ego, risk)} E.G.O ${Math.max(...ego)}%` : ''
+    }</summary>
       <div class="odist">
         <div><div class="row between"><h3>인격 코스트</h3><small>인격 한 장 기준</small></div>
           ${distribution(
@@ -353,23 +392,7 @@ window.initSchemacraft = function initSchemacraft({
           ${distribution(risk, ego)}
         </div>
       </div>
-    </section>
-    <section class="pane stack">
-      <div class="row between"><h2>어떤 인격이 나올까?</h2><small>조건에 맞는 후보만 표시</small></div>
-      ${packChooser()}
-      <div class="row between oprompt">
-        <div class="opacktitle">${symbol(pack.name)}<b>${pack.tier}등급 ${pack.name} 팩</b><small>${
-      rows.length
-    }명</small></div>
-        ${cardCount()}
-      </div>
-      ${
-        rows.length
-          ? `<small>인격 ${pack.cards}장 중 한 번 이상 보일 확률을 추정했어요. 인격을 누르면 다른 팩과 비교할 수 있어요.</small>
-        <div class="mini">${content}</div>${nav}`
-          : '<div class="estimate">이 등급에는 조건에 맞는 인격이 없어요. 다른 등급을 선택해 보세요.</div>'
-      }
-    </section>${recordPanel()}`;
+    </details>${recordPanel()}`;
   }
   function compareTarget(odds) {
     const p = pack.target;
@@ -427,8 +450,8 @@ window.initSchemacraft = function initSchemacraft({
   function renderPack() {
     const dest = get('pack');
     const switcher = `<div class="switcher">
-      ${button('sub', 'packs', '팩에서 뭐가 나올까?', pack.view === 'packs')}
-      ${button('sub', 'ids', '이 인격은 어느 팩에?', pack.view === 'ids')}
+      ${button('sub', 'packs', '팩으로 찾기', pack.view === 'packs')}
+      ${button('sub', 'ids', '인격으로 찾기', pack.view === 'ids')}
     </div>`;
     if (pack.finding) {
       dest.innerHTML =
@@ -446,6 +469,9 @@ window.initSchemacraft = function initSchemacraft({
     const odds = model.odds(pack.tier, pack.cards);
     dest.innerHTML = switcher + (pack.view === 'ids' ? compareTarget(odds) : packOverview(odds));
     if (pack.view === 'packs') {
+      get('dist').ontoggle = (e) => {
+        if (e.target.isConnected) pack.distribution = e.target.open;
+      };
       get('notes').ontoggle = (e) => {
         if (e.target.isConnected) pack.recording = e.target.open;
       };
@@ -471,7 +497,7 @@ window.initSchemacraft = function initSchemacraft({
       .map(
         ([label, result, hp, damage], j) => `<div class="choice">
       <div class="letter">${'ABC'[j]}</div>
-      <div><h3>${label}</h3><p>${result}</p></div>
+      <div><h3>${label}</h3><p>${effectText(result)}</p></div>
       <div class="danger"><b>적 체력 +${hp}%</b><span>또는 피해 +${damage}%</span></div>
     </div>`
       )
@@ -482,7 +508,7 @@ window.initSchemacraft = function initSchemacraft({
         <div class="row between"><h2 class="event-name">${name}</h2><span class="tag">${kind}</span></div>
         <small>제${stage}도상 · 고난은 두 효과 중 하나만 적용되며 판이 끝날 때까지 누적됩니다.</small>
         <div>${rows}<div class="choice"><div class="letter">–</div><div><h3>받지 않기</h3><small>보상과 고난 모두 없음</small></div></div></div>
-        <div class="estimate">${hint}</div>
+        <div class="estimate">${effectText(hint)}</div>
         ${tier ? button('eventpack', tier, tier + '등급 팩 확률 보기 →') : ''}
       </div></div>`;
   }
@@ -504,7 +530,7 @@ window.initSchemacraft = function initSchemacraft({
         ${steps
           .map(
             ([title, desc], j) =>
-              `<div class="phase"><i>${j + 1}</i><div><h3 class="gold">${title}</h3><p>${desc}</p></div></div>`
+              `<div class="phase"><i>${j + 1}</i><div><h3 class="gold">${title}</h3><p>${effectText(desc)}</p></div></div>`
           )
           .join('')}
         <div class="estimate">${tip}</div>
@@ -517,6 +543,13 @@ window.initSchemacraft = function initSchemacraft({
     draw: renderDraw,
     event: renderEvent,
     boss: renderBoss
+  };
+  const leads = {
+    deck: '인격마다 정해진 코스트를 수감자, 소속, 키워드로 찾아봅니다.',
+    pack: '팩 종류와 등급을 고르면 나올 수 있는 인격과 확률을 보여줍니다.',
+    event: '이벤트마다 선택지의 보상과 고난을 비교합니다.',
+    boss: '보스별 권장 속성과 대처 순서를 정리했습니다.',
+    draw: '코스트 합계에 맞춰 시작 인격 4명을 무작위로 뽑아 보는 놀이입니다.'
   };
   const tabBar = root.querySelector('.tabs');
   const selectTab = setupTabs(tabBar, 'tab', get);
@@ -551,6 +584,7 @@ window.initSchemacraft = function initSchemacraft({
       pack.browse = '';
     }
     selectTab(next);
+    get('lead').textContent = leads[tab];
     if (refresh || (!hasCatalog && !hasPack)) renderers[tab]();
     alignUnderline();
   }

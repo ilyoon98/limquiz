@@ -20,9 +20,9 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-#sc-archive :is(button, select, input) { height: auto; }
-#sc-archive button { display: block; }
-#sc-archive select { appearance: auto; }
+#sc-archive :is(button, select, input):not(:where(.filters *)) { height: auto; }
+#sc-archive button:not(:where(.filters *)) { display: block; }
+#sc-archive select:not(:where(.filters *)) { appearance: auto; }
 #sc-archive details a { display: inline; background: none; padding: 0; border: none; color: var(--gold); font-size: inherit; text-decoration: underline; }
 #sc-archive .badge { letter-spacing: 0; }
 #sc-archive .mini button { justify-content: flex-start; }
@@ -30,14 +30,14 @@
 #sc-archive :is(h2,h3,p) { margin: 0; letter-spacing: -.035em; line-height: 1.4; color: inherit; }
 #sc-archive h2 { font-size: 18px; font-weight: 820; }
 #sc-archive h3 { font-size: 15px; font-weight: 750; }
-#sc-archive :is(button,select,input) { min-width: 0; min-height: 35px; color: inherit; font: inherit; font-weight: 650; font-size: 13px; border-radius: 4px; border: 1px solid var(--line); padding: 6px 11px; background: #17130f; letter-spacing: inherit; }
+#sc-archive :is(button,select,input):not(:where(.filters *)) { min-width: 0; min-height: 35px; color: inherit; font: inherit; font-weight: 650; font-size: 13px; border-radius: 4px; border: 1px solid var(--line); padding: 6px 11px; background: #17130f; letter-spacing: inherit; }
 #sc-archive :is(select,button,summary) { cursor: pointer; }
-#sc-archive :is(button,select):enabled:hover { background: #3c2d20; border-color: var(--gold); }
-#sc-archive button[aria-pressed=true] { background: var(--accent); border-color: var(--gold); color: var(--hot); box-shadow: inset 0 -2px var(--gold); }
+#sc-archive :is(button,select):enabled:hover:not(:where(.filters *)) { background: #3c2d20; border-color: var(--gold); }
+#sc-archive button[aria-pressed=true]:not(:where(.filters *)) { background: var(--accent); border-color: var(--gold); color: var(--hot); box-shadow: inset 0 -2px var(--gold); }
 #sc-archive button:disabled { opacity: .53; cursor: default; }
 #sc-archive button.primary { background: linear-gradient(#e8c98f,#ca9f5f); color: #23170f; font-weight: 850; border-color: var(--gold); }
 #sc-archive button.primary:hover { filter: brightness(1.1); background: var(--hot); }
-#sc-archive input { background: #100e0c; font-weight: 450; }
+#sc-archive input:not(:where(.filters *)) { background: #100e0c; font-weight: 450; }
 #sc-archive .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #sc-archive .between { justify-content: space-between; }
 #sc-archive .stretch { flex: 1; min-width: 0; }
@@ -47,13 +47,19 @@
 #sc-archive .sym { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 #sc-archive .sym img { display: block; width: 100%; height: 100%; object-fit: contain; }
 #sc-archive .tag .sym { width: 17px; height: 17px; }
+#sc-archive .tag .sym img:not(.keyword-icon) { filter: brightness(1.6); }
 
 /* 메뉴 */
+#sc-archive .sc-intro { margin: 16px 0 6px; font-size: 14px; color: var(--dim); }
+#sc-archive .sc-lead { margin-bottom: 14px; font-size: 14px; color: var(--fg); }
 #sc-archive .tabs {
   position: relative; scroll-margin-top: 12px;
   display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin: 0 0 14px;
-  background: var(--tab-panel); border: 1px solid var(--edge); border-top: 0; border-radius: 0 0 5px 5px;
+  border-bottom: 1px solid var(--line);
 }
+#sc-archive .tabs img { width: 24px; height: 22px; object-fit: contain; opacity: .85; }
+#sc-archive .tabs :is([data-tab=event], [data-tab=draw]) img { filter: brightness(1.8); }
+#sc-archive .tabs [aria-selected=true] img { opacity: 1; }
 #sc-archive .tabs button {
   position: relative; display: flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 51px; font-size: 15px; font-weight: 700; color: var(--dim);
@@ -67,24 +73,14 @@
 @media (hover: hover) and (pointer: fine) {
   #sc-archive .tabs button:hover:enabled { background: #e4c38a0a; color: var(--hot); }
 }
-#sc-archive svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-#sc-archive .pane { padding: 14px; border: 1px solid var(--edge); background: linear-gradient(140deg,#2d2219,#1d1814 55%); border-radius: 5px; min-width: 0; }
+#sc-archive svg:not(:where(.emblems *)) { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#sc-archive .pane { min-width: 0; }
+#sc-archive .pane + .pane { border-top: 1px solid var(--line); padding-top: 18px; }
 #sc-archive .stack { display: grid; gap: 12px; min-width: 0; }
-#sc-archive .estimate { padding: 9px 12px; background: #302518; border-left: 3px solid var(--gold); color: #e7d7ba; font-size: 13px; line-height: 1.6; }
+#sc-archive .estimate { color: #e7d7ba; font-size: 14px; line-height: 1.6; }
+#sc-archive .term { font-weight: 700; }
 
 /* 코스트 도감 */
-#sc-archive .deck-filters { display: grid; gap: 9px; }
-#sc-archive .deck-filters .row { gap: 6px; }
-#sc-archive .filter-label { width: 52px; color: var(--gold); font-size: 13px; }
-#sc-archive .deck-filters button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 39px; padding: 4px 10px; }
-#sc-archive .sinners { display: grid; grid-template-columns: repeat(13,minmax(0,1fr)); gap: 5px; flex: 1; }
-#sc-archive .sinners button { padding: 4px 0; flex-direction: column; font-size: 12px; min-width: 0; gap: 2px; }
-#sc-archive .sinners .sym { width: 27px; height: 27px; }
-#sc-archive .sinners svg { width: 25px; height: 25px; margin: 1px; }
-#sc-archive .deck-fields { display: flex; flex-wrap: wrap; gap: 7px; }
-#sc-archive .deck-fields input { flex: 1 1 160px; }
-#sc-archive .deck-fields select { max-width: 100%; }
-#sc-archive .deck-filters .control { display: flex; align-items: center; gap: 7px; }
 #sc-archive .tilegrid { display: grid; gap: var(--gap); grid-template-columns: repeat(5,minmax(0,1fr)); }
 #sc-archive .idcard { background: #241b14; border: 1px solid #644e38; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 #sc-archive .idcard .info { position: relative; text-align: left; flex: 1; border: none; padding: 0; border-radius: 0; display: flex; flex-direction: column; width: 100%; }
@@ -97,7 +93,7 @@
 #sc-archive .card-info b { font-size: 14px; }
 #sc-archive .card-info small { margin-top: auto; font-weight: 500; }
 #sc-archive .pages { display: flex; gap: 14px; align-items: center; justify-content: center; }
-#sc-archive .pages button { font-size: 16px; min-width: 40px; }
+#sc-archive .pages button { display: grid; place-items: center; width: 40px; height: 38px; padding: 0; }
 
 /* 확률과 후보 목록 */
 #sc-archive .types { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -116,7 +112,7 @@
 #sc-archive .mini small { display: block; color: var(--gold); margin-top: 4px; }
 
 /* 이벤트와 보스 */
-#sc-archive .side { display: grid; grid-template-columns: minmax(190px,1fr) 2.5fr; gap: 12px; align-items: start; }
+#sc-archive .side { display: grid; grid-template-columns: minmax(190px,1fr) 2.5fr; gap: 28px; align-items: start; }
 #sc-archive .side-list { display: grid; gap: 6px; }
 #sc-archive .side-list button { display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 5px; min-height: 45px; }
 #sc-archive .choice { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: start; }
@@ -135,10 +131,6 @@
 #sc-archive .empty { padding: 22px; text-align: center; color: var(--dim); grid-column: 1/-1; }
 @container (max-width:840px) {
   #sc-archive .tilegrid { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  #sc-archive .deck-filters button { padding: 5px 7px; }
-  #sc-archive .sinners button { font-size: 11px; padding: 4px 0; }
-  #sc-archive .sinners { grid-template-columns: repeat(7,minmax(0,1fr)); }
-  #sc-archive .sinners button:first-child { grid-row: span 2; }
   #sc-archive .mini { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @container (max-width:660px) {
@@ -146,11 +138,8 @@
   #sc-archive .side { grid-template-columns: 1fr; }
   #sc-archive .side-list { grid-template-columns: 1fr 1fr; }
   #sc-archive .side-list button { font-size: 12px; display: grid; gap: 2px; padding: 6px 8px; }
-  #sc-archive .deck-filters .control { display: block; }
-  #sc-archive .filter-label { display: block; margin-bottom: 6px; }
   #sc-archive .tabs button { flex-direction: column; font-size: 13px; gap: 4px; padding: 7px 0; }
   #sc-archive .tabs { gap: 4px; }
-  #sc-archive .pane { padding: 10px; }
   #sc-archive .prob { grid-template-columns: 1fr 82px 61px; }
   #sc-archive .prob .track { display: none; }
   #sc-archive .choice { grid-template-columns: 28px 1fr; }
@@ -160,16 +149,6 @@
 @container (max-width:490px) {
   #sc-archive .tilegrid { grid-template-columns: 1fr 1fr; gap: 6px; }
   #sc-archive h2 { font-size: 16px; }
-  #sc-archive .sinners { gap: 4px; grid-template-columns: .8fr repeat(4,minmax(0,1fr)); }
-  #sc-archive .sinners button:first-child { grid-row: span 3; }
-  #sc-archive .sinners .sym { width: 21px; height: 21px; }
-  #sc-archive .deck-filters .row { gap: 4px; }
-  #sc-archive .deck-filters button { font-size: 12px; min-width: 0; gap: 3px; }
-  #sc-archive .sinners button { padding: 3px 0; gap: 1px; font-size: min(12px,3.5cqi); }
-  #sc-archive .deck-filters .costrow { display: grid; grid-template-columns: 1.5fr repeat(7,minmax(0,1fr)); }
-  #sc-archive .deck-filters .costrow button { padding: 4px 0; }
-  #sc-archive .deck-filters .kwrow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
-  #sc-archive .deck-filters .kwrow button { padding: 4px 1px; }
   #sc-archive .mini { grid-template-columns: 1fr; }
   #sc-archive .types { gap: 3px; }
   #sc-archive .types button { font-size: 12px; padding: 4px 0; }
@@ -178,16 +157,11 @@
   #sc-archive .prob small { font-size: 11px; }
   #sc-archive .prob strong { font-size: 14px; }
   #sc-archive .types .sym { width: 15px; height: 15px; }
-  #sc-archive .deck-fields { display: grid; grid-template-columns: minmax(0,1fr) auto; }
-  #sc-archive .deck-fields input { grid-column: 1/-1; width: 100%; }
-  #sc-archive .deck-fields select { width: 100%; }
-  #sc-archive .deck-filters .deck-fields select { font-size: 14px; }
   #sc-archive .tabs button { font-size: 12px; }
   #sc-archive .side-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
 /* 랜덤 편성 */
-#sc-archive .drawbox { padding: 18px; background: radial-gradient(ellipse at center,#3a2a1b,#211a15 80%); border: 1px solid var(--edge); border-radius: 6px; }
 #sc-archive .drawbox h2 { font-size: 20px; color: var(--gold); }
 #sc-archive .drawbox .types button { min-width: 44px; font-size: 15px; }
 #sc-archive .drawbox .types { gap: 5px; }
@@ -203,7 +177,8 @@
 #sc-archive .draw-face .card-info b { font-size: 15px; }
 #sc-archive .draw-face .card-info small { line-height: 1.5; }
 #sc-archive .draw-face .stamp { display: flex; align-items: center; gap: 6px; color: var(--gold); font-size: 13px; }
-#sc-archive .draw-face .stamp em { margin-left: auto; font-size: 11px; font-style: normal; letter-spacing: .08em; color: #ffc951; }
+#sc-archive .draw-face .stamp em { margin-left: auto; font-style: normal; }
+#sc-archive .stamp .rank { height: 17px; display: block; }
 #sc-archive .hold { border-radius: 0; border-width: 1px 0 0; display: flex; align-items: center; justify-content: center; gap: 5px; background: #2d231a; color: var(--dim); height: 39px; }
 #sc-archive .hold svg { width: 15px; height: 15px; }
 #sc-archive .drawbar { border-top: 1px solid var(--line); padding-top: 14px; }
@@ -214,7 +189,6 @@
 #sc-archive .drawbox select { max-width: 100%; }
 @container (max-width:780px) {
   #sc-archive .tabs button { font-size: 13px; padding: 5px 2px; gap: 4px; }
-  #sc-archive .drawbox { padding: 12px; }
   #sc-archive .hands { gap: 7px; }
   #sc-archive .draw-face .card-info { padding: 8px; }
   #sc-archive .draw-face .card-info b { font-size: 13px; }
@@ -234,7 +208,6 @@
 @container (max-width:390px) {
   #sc-archive .tabs { grid-template-columns: 1.12fr 1fr 1fr .87fr 1fr; gap: 3px; }
   #sc-archive .tabs button { font-size: 11px; line-height: 1.2; min-height: 56px; }
-  #sc-archive .drawbox { padding: 8px; }
   #sc-archive .drawbox h2 { font-size: 17px; }
   #sc-archive .draw-face .stamp em { display: none; }
   #sc-archive .draw-face .card-info { padding: 6px; }
@@ -261,7 +234,11 @@
 #sc-archive .omatch { font-size: 15px; line-height: 1.6; color: #efdfc5; }
 #sc-archive .omatch strong { color: var(--hot); }
 #sc-archive .omatch .violet { color: #dbc4fc; }
-#sc-archive .odist { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; border-top: 1px solid var(--line); padding-top: 13px; }
+#sc-archive .odist { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 12px; }
+#sc-archive .picks { display: grid; grid-template-columns: 92px minmax(0,1fr); align-items: center; gap: 12px; }
+#sc-archive .picks>b { color: var(--gold); font-size: 13px; }
+#sc-archive .picks>.olist { grid-column: 2; }
+#sc-archive .picks .types button { flex: none; min-width: 58px; }
 #sc-archive .odist .chance { grid-template-columns: 76px 1fr 60px; font-size: 14px; margin-top: 8px; gap: 8px; }
 #sc-archive .chance.zero { color: #ab9e8f; }
 #sc-archive .chance .track { height: 7px; }
@@ -272,9 +249,11 @@
 #sc-archive .onums button { min-width: 45px; }
 #sc-archive .opick { display: flex; gap: 5px; flex-wrap: wrap; }
 #sc-archive .opick button { display: flex; align-items: center; gap: 6px; padding: 5px 10px; }
-#sc-archive .olist { display: grid; grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); gap: 5px; }
+#sc-archive .olist { display: grid; grid-template-columns: repeat(auto-fill,minmax(112px,1fr)); gap: 5px; }
 #sc-archive .olist button { font-size: 13px; padding: 6px; }
 #sc-archive .olist .sym { margin-right: 4px; }
+#sc-archive .olist h3 { grid-column: 1/-1; margin-top: 6px; font-size: 12px; color: var(--dim); }
+#sc-archive .olist h3:first-child { margin-top: 0; }
 #sc-archive .ohero { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 #sc-archive .ohero img.picture { width: 120px; aspect-ratio: 16/9; object-fit: cover; border-radius: 3px; }
 #sc-archive .ohero .stretch { min-width: min(175px,100%); }
@@ -297,6 +276,9 @@
 #sc-archive .oprompt { border-top: 1px solid var(--line); padding-top: 12px; }
 @container (max-width:660px) {
   #sc-archive .odist { grid-template-columns: 1fr; gap: 18px; }
+  #sc-archive .picks { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  #sc-archive .picks>.olist { grid-column: 1; }
+  #sc-archive .picks .types button { flex: 1; min-width: 0; }
   #sc-archive .opick button { padding: 5px 7px; }
   #sc-archive .ohero img.picture { width: 90px; }
   #sc-archive .ohero .stretch { min-width: 120px; }

@@ -21,9 +21,18 @@
   // 흑운회 와카슈 로쟈의 비어 있는 세 칸만 Limbus Deck의 기본 스킬 속성으로 보완.
   const missingSins = { '10902': ['우울', '색욕', '오만'] };
   const skillGroups = ['sin', 'attack', 'skillTerm'];
-  const slotNames = ['1스킬', '2스킬', '3스킬'];
+  // 0번은 번호를 가리지 않는 조건, 1~3번은 해당 번호의 스킬에만 거는 조건이다.
+  const slotNames = ['스킬 중 하나가', '1스킬이', '2스킬이', '3스킬이'];
+  const affiliationGroups = [
+    ['림버스 컴퍼니', /^(림버스 컴퍼니|LC[A-Z])$/],
+    ['날개와 산하', /^[A-Z]사|^흑수 - |^(가씨 가문|로보토미 본사)$/],
+    ['협회', /협회$/],
+    ['손가락과 거미집', /^(엄지|검지|중지|약지|소지|거미집|점묘파|신체파|야수파|7대 패밀리)$/],
+    ['사무소와 공방', /사무소|공방$/],
+    ['그 외', /./]
+  ];
   const filters = { emblems: new Set(), grade: new Set(), keyword: new Set(), extra: new Set(), affiliations: new Set() };
-  const newSlot = () => ({ sin: new Set(), attack: new Set(), skillTerm: new Set(), logic: 'or', unbound: false });
+  const newSlot = () => ({ sin: new Set(), attack: new Set(), skillTerm: new Set(), logic: 'or' });
   let slots, current, logic;
   const dialog = $('dialog');
   const giftRecipes = window.ARCHIVE_GIFT_RECIPES || {};
@@ -47,6 +56,23 @@
   function escape(value) {
     return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  }
+
+  const chevron = {
+    previous: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
+  };
+
+  // 소속을 종류별로 묶고, 묶음 안에서는 인격이 많은 순서로 정렬한다.
+  function groupAffiliations(items) {
+    const counts = new Map();
+    for (const name of items.flatMap(item => item.affiliations)) counts.set(name, (counts.get(name) || 0) + 1);
+    const groups = affiliationGroups.map(([title]) => ({ title, items: [] }));
+    for (const [name, count] of counts) {
+      groups[affiliationGroups.findIndex(([, pattern]) => pattern.test(name))].items.push({ name, count });
+    }
+    for (const group of groups) group.items.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko'));
+    return groups.filter(group => group.items.length);
   }
 
   const normalize = value => value.toLowerCase().replace(/[\s.·]/g, '');
@@ -83,8 +109,24 @@
     return `<img src="./images/${file}.webp" alt="">`;
   }
 
+  // 효과 설명에 나오는 키워드, 속성, 공격 유형을 어느 화면에서나 같은 아이콘으로 표시한다.
+  // 과다출혈과 탐식극은 이름만 겹치는 다른 효과다.
+  const effectTerms = new RegExp([
+    '파괴 불가 코인', ...[...terms, ...Object.keys(sins), ...attacks].map(word =>
+      word === '출혈' ? '(?<!과다)출혈' : word === '탐식' ? '탐식(?!극)' : word)
+  ].join('|'), 'g');
+  function effectText(text) {
+    return escape(text)
+      .replace(/^(\[[^\]]+\])/gm, '<b class="timing">$1</b>')
+      .replace(effectTerms, word => `<span class="term">${icon(word)}${word}</span>`)
+      .replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>');
+  }
+
   function gradeBadge(grade) {
-    return mode === 'ego' && modes.ego.grades.includes(grade)
+    if (/^★+$/.test(grade)) {
+      return `<img class="rank" src="./images/archive-ui/rank${grade.length}.webp" alt="${grade.length}성">`;
+    }
+    return modes.ego.grades.includes(grade)
       ? `<img class="ego-grade" src="./images/archive-ego/${grade}.webp" alt="${grade}">`
       : escape(grade);
   }
@@ -145,6 +187,7 @@
       schema ??= window.initSchemacraft({
         identities: data[modes.identity.file].map(entry),
         terms, icon, art, escape, normalize, setupTabs, updateCards,
+        groupAffiliations, effectText, gradeBadge, chevron,
         openIdentity(list, index) {
           results = list;
           show(index);
@@ -157,27 +200,31 @@
     const gift = key === 'gift';
     const identity = key === 'identity';
     if (gift) giftsById = new Map(rows.map(item => [Number(item.row.ID), item]));
-    $('#fusionOnly').hidden = !gift;
     $('#query').placeholder = info.hint;
     $('#awaken').hidden = !identity;
     $('#formulaKey').hidden = !identity;
     $('#cards').className = key;
-    $('#emblems').classList.toggle('sins', gift);
-    $('#emblems').setAttribute('aria-label', gift ? '조건 속성 (모든 강화 단계)' : '수감자');
-    $('#emblems').innerHTML = `<button value=""><svg viewBox="0 0 24 24" aria-hidden="true">
+    $('#emblems').hidden = gift;
+    $('#emblems').innerHTML = gift ? '' : `<button value=""><svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>전체</button>` +
-      Object.keys(gift ? sins : sinners).map(name => `<button value="${name}">${icon(name)}${name}</button>`).join('');
+      Object.keys(sinners).map(name => `<button value="${name}">${icon(name)}${name}</button>`).join('');
+    choices('condition', gift ? Object.keys(sins) : [], true);
     $('#gradeLabel').textContent = identity ? '성급' : '등급';
     choices('grade', info.grades.filter(g => rows.some(item => item.grade === g)));
-    $('#keywordLabel').textContent = identity ? '인격 키워드' : '키워드';
+    $('#keywordLabel').textContent = '키워드';
     choices('keyword', gift ? [...terms, ...attacks] : terms, true);
-    $('#logic').hidden = gift; // 기프트는 항목마다 키워드가 한 개 이하
-    $('#skillFilters').hidden = $('#affiliation').hidden = !identity;
-    $('#extraGroup').hidden = identity;
+    $('#skillLine').hidden = $('#affiliationLine').hidden = !identity;
+    $('#conditionLine').hidden = $('#fusionLine').hidden = !gift;
+    $('#extraLine').hidden = identity;
+    $('#extra').classList.toggle('sins', !gift);
+    $('#extraLine').classList.toggle('term-line', !gift);
     $('#extraLabel').textContent = gift ? '강화' : '속성';
     choices('extra', gift ? ['강화 가능', '강화 불가'] : Object.keys(sins), !gift);
     if (identity) {
-      choices('affiliations', [...new Set(rows.flatMap(item => item.affiliations))].sort((a, b) => a.localeCompare(b, 'ko')));
+      $('#affiliationGroups').innerHTML = groupAffiliations(rows).map(({ title, items }) => `<section>
+        <h3>${title}</h3><div class="choices">${items.map(({ name, count }) =>
+          `<button value="${escape(name)}">${escape(name)}<small>${count}</small></button>`).join('')}</div>
+      </section>`).join('');
       choices('sin', Object.keys(sins), true);
       choices('attack', attacks, true);
       choices('skillTerm', terms, true);
@@ -191,11 +238,10 @@
     $('#query').value = '';
     fusionOnly = false;
     Object.values(filters).forEach(set => set.clear());
-    $('#affiliations').hidden = true;
-    $('#affiliation').setAttribute('aria-expanded', 'false');
+    toggleAffiliations(false);
+    toggleSkills(false);
     slots = slotNames.map(newSlot);
     current = 0;
-    slots[current].unbound = true;
     logic = 'or';
     filter(rearrange);
   }
@@ -213,62 +259,90 @@
       && matchesTerms(skill.terms, condition.skillTerm, condition.logic);
   }
 
-  function selectSlot(number) {
-    const next = number - 1;
-    const editing = slots[current];
-    const reassign = editing.unbound && next !== current && !active(slots[next]);
-    // 번호 없이 고른 조합은 빈 번호로 옮긴다. 이미 지정된 조합은 각각 유지한다.
-    if (reassign) {
-      slots[next] = editing;
-      slots[current] = newSlot();
+  function toggleAffiliations(open) {
+    $('#affiliations').hidden = !open;
+    $('#affiliation').setAttribute('aria-expanded', open);
+    if (open) return;
+    $('#affiliationQuery').value = '';
+    searchAffiliations();
+  }
+
+  function toggleSkills(open) {
+    $('#skillFilters').hidden = !open;
+    $('#skillToggle').setAttribute('aria-expanded', open);
+  }
+
+  function searchAffiliations() {
+    const query = normalize($('#affiliationQuery').value);
+    let found = false;
+    for (const section of $('#affiliationGroups').children) {
+      const buttons = [...section.querySelectorAll('button')];
+      for (const button of buttons) button.hidden = !normalize(button.value).includes(query);
+      section.hidden = buttons.every(button => button.hidden);
+      found ||= !section.hidden;
     }
-    const wasUnbound = slots[next].unbound;
-    slots[next].unbound = next === current && !wasUnbound;
+    $('#affiliationEmpty').hidden = found;
+  }
+
+  function selectSlot(next) {
+    if (next === current) return;
+    // 조건이 하나뿐이면 '아무 스킬'과 특정 번호 사이에서 그대로 옮긴다.
+    // 번호끼리 오갈 때는 스킬마다 다른 조건을 더할 수 있도록 각각 유지한다.
+    const move = active(slots[current]) && slots.filter(active).length === 1 && (!current || !next);
+    if (move) [slots[current], slots[next]] = [slots[next], slots[current]];
     current = next;
-    if (wasUnbound !== slots[next].unbound && active(slots[next])) filter();
+    if (move) filter();
     else syncControls();
   }
 
+  function slotLabel(slot, i) {
+    const words = [...slot.skillTerm];
+    const parts = [[...slot.sin].join(' 또는 '), [...slot.attack].join(' 또는 '),
+      words.length ? words.join(slot.logic === 'and' ? '+' : ' 또는 ') + ' 키워드' : ''];
+    return slotNames[i] + ' ' + parts.filter(Boolean).join(' · ');
+  }
+
+  function addSummary(label, onRemove) {
+    const button = document.createElement('button');
+    button.innerHTML = escape(label) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+    button.setAttribute('aria-label', label + ' 조건 삭제');
+    button.onclick = () => {
+      onRemove();
+      filter();
+      ($('#summary button') || $('#query')).focus({ preventScroll: true });
+    };
+    $('#summary').append(button);
+  }
+
   function syncControls() {
+    const slot = slots[current];
     $('#fusionOnly').setAttribute('aria-pressed', fusionOnly);
-    $('#logic').setAttribute('aria-checked', logic === 'and');
-    $('#skillLogic').setAttribute('aria-checked', slots[current].logic === 'and');
-    const unbound = slots[current].unbound;
-    const hint = unbound ? '번호 무관' : '다시 눌러 해제';
-    if ($('#slotHint').textContent !== hint) {
-      $('#slotHint').textContent = hint;
-      $('#slotHelp').textContent = unbound ? '한 스킬 안에서 조건을 조합합니다.' : '번호별로 지정한 조건을 모두 충족해야 합니다.';
+    // 키워드를 둘 이상 골랐을 때만 묶는 방식을 묻는다. 기프트의 키워드는 항목마다 한 개 이하라 필요 없다.
+    $('#logic').hidden = mode === 'gift' || filters.keyword.size < 2;
+    $('#skillLogic').hidden = slot.skillTerm.size < 2;
+    for (const [id, value] of [['logic', logic], ['skillLogic', slot.logic], ['slots', String(current)]]) {
+      for (const button of $('#' + id).children) button.setAttribute('aria-pressed', button.value === value);
     }
-    const groups = { ...filters, slots: new Set(unbound ? [] : [String(current + 1)]) };
-    for (const key of skillGroups) groups[key] = slots[current][key];
-    for (const [id, values] of Object.entries(groups)) {
-      for (const button of $('#' + id).children) {
+    const help = current ? '번호마다 다른 조건을 걸 수 있어요.' : '1·2·3스킬 중 하나라도 맞으면 찾아요.';
+    if ($('#slotHelp').textContent !== help) $('#slotHelp').textContent = help;
+    const groups = { ...filters, sin: slot.sin, attack: slot.attack, skillTerm: slot.skillTerm };
+    for (const container of $('#filters').querySelectorAll('[data-filter]')) {
+      const values = groups[container.dataset.filter];
+      for (const button of container.querySelectorAll('button')) {
         button.setAttribute('aria-pressed', button.value ? values.has(button.value) : !values.size);
       }
     }
-    const count = filters.affiliations.size;
-    $('#affiliation').textContent = count ? '소속 ' + count + '개' : '소속 선택';
-    $('#affiliation').classList.toggle('chosen', Boolean(count));
+    slots.forEach((item, i) => $('#slots').children[i].classList.toggle('chosen', active(item)));
+
     $('#summary').replaceChildren();
-    slots.forEach((slot, i) => {
-      $('#slots').children[i].classList.toggle('chosen', active(slot) && !slot.unbound);
-      if (!active(slot)) return;
-      const parts = skillGroups.map(group => [...slot[group]].join(
-        group === 'skillTerm' && slot.logic === 'and' ? ' + ' : ' / '
-      )).filter(Boolean);
-      const remove = document.createElement('button');
-      const label = (slot.unbound ? '번호 무관' : slotNames[i]) + '　' + parts.join(' · ');
-      remove.textContent = label + '　×';
-      remove.setAttribute('aria-label', label + ' 조건 삭제');
-      remove.onclick = () => {
-        slots[i] = newSlot();
-        slots[i].unbound = slot.unbound;
-        filter();
-        if (slot.unbound) $('#sin button').focus();
-        else $('#slots').children[i].focus();
-      };
-      $('#summary').append(remove);
+    for (const name of filters.affiliations) addSummary(name, () => filters.affiliations.delete(name));
+    slots.forEach((item, i) => {
+      if (active(item)) addSummary(slotLabel(item, i), () => { slots[i] = newSlot(); });
     });
+    const count = Object.entries(filters).reduce((sum, [key, set]) =>
+      sum + (key === 'emblems' && mode !== 'gift' ? 0 : set.size), 0) + slots.filter(active).length + Number(fusionOnly);
+    $('#filterToggle').textContent = count ? '필터 ' + count : '필터';
+    $('#filterToggle').classList.toggle('chosen', count > 0);
   }
 
   function filter(rearrange = true) {
@@ -281,9 +355,9 @@
       if (!matchesTerms(keywords, filters.keyword, logic)) return false;
       if (mode === 'identity') {
         if (!matchesTerms(affiliations, filters.affiliations, 'or')) return false;
-        if (!slots.every((slot, i) => !active(slot) || (slot.unbound
-          ? skills.some(skill => matchesSkill(skill, slot))
-          : matchesSkill(skills[i], slot)))) return false;
+        if (!slots.every((slot, i) => !active(slot) || (i
+          ? matchesSkill(skills[i - 1], slot)
+          : skills.some(skill => matchesSkill(skill, slot))))) return false;
       } else {
         const extra = mode === 'ego' ? row.속성 : (effects.length > 1 ? '강화 가능' : '강화 불가');
         if (!accepts(filters.extra, extra)) return false;
@@ -318,8 +392,7 @@
   }
 
   function highlighted(skill) {
-    return slots.some((slot, i) => active(slot) && (slot.unbound
-      ? matchesSkill(skill, slot) : skill.number === i + 1));
+    return slots.some((slot, i) => active(slot) && (i ? skill.number === i : matchesSkill(skill, slot)));
   }
 
   function emblem(skill) {
@@ -476,7 +549,7 @@
     const first = Math.max(1, Math.min(page - 2, total - 4));
     function add(number, label, ariaLabel) {
       const button = document.createElement('button');
-      button.textContent = label;
+      button.innerHTML = label;
       button.setAttribute('aria-label', ariaLabel);
       if (number === page) button.setAttribute('aria-current', 'page');
       button.disabled = number < 1 || number > total;
@@ -488,9 +561,9 @@
       };
       pages.append(button);
     }
-    add(page - 1, '‹', '이전 페이지');
+    add(page - 1, chevron.previous, '이전 페이지');
     for (let i = first; i <= Math.min(first + 4, total); i++) add(i, i, i + '페이지');
-    add(page + 1, '›', '다음 페이지');
+    add(page + 1, chevron.next, '다음 페이지');
   }
 
   function giftLinks(title, ids, ingredients) {
@@ -511,7 +584,7 @@
   }
 
   function giftEffect(effects, level) {
-    if (effects.length === 1) return `<h3>효과</h3><p>${escape(effects[0])}</p>`;
+    if (effects.length === 1) return `<h3>효과</h3><div class="effect-text"><p>${effectText(effects[0])}</p></div>`;
     const labels = ['기본', '+', '++'];
     return `<section class="gift-effect">
       <h3>효과</h3>
@@ -520,7 +593,7 @@
           aria-label="${i ? i + '단계 강화' : '기본'}">${labels[i]}</button>`).join('')}
       </div>
       <div class="effect-text">${effects.map((text, i) =>
-        `<p aria-hidden="${i !== level}">${escape(text).replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>')}</p>`
+        `<p aria-hidden="${i !== level}">${effectText(text)}</p>`
       ).join('')}</div>
     </section>`;
   }
@@ -548,15 +621,7 @@
     </div>`;
   }
 
-  const effectTerms = new RegExp([...terms, '파괴 불가 코인'].join('|'), 'g');
-  function effectLines(lines) {
-    return lines.map(line => {
-      const text = escape(line)
-        .replace(/^(\[[^\]]+\])/, '<b>$1</b>')
-        .replace(effectTerms, word => `<span>${icon(word)}${word}</span>`);
-      return `<p>${text}</p>`;
-    }).join('');
-  }
+  const effectLines = lines => lines.map(line => `<p>${effectText(line)}</p>`).join('');
 
   function egoEffects(effect) {
     const common = [];
@@ -716,19 +781,23 @@
     if (key !== 'schema') button.querySelector('span').textContent = data[modes[key].file].length;
     button.onclick = () => { if (key !== mode) switchMode(key); };
   }
-  $('#affiliation').onclick = () => {
-    $('#affiliations').hidden = !$('#affiliations').hidden;
-    $('#affiliation').setAttribute('aria-expanded', !$('#affiliations').hidden);
+  $('#affiliation').onclick = () => toggleAffiliations($('#affiliations').hidden);
+  $('#affiliationQuery').oninput = searchAffiliations;
+  $('#skillToggle').onclick = () => toggleSkills($('#skillFilters').hidden);
+  $('#filterToggle').onclick = () => {
+    const open = $('#criteria').classList.toggle('open');
+    $('#filterToggle').setAttribute('aria-expanded', open);
   };
-  $('.filters').addEventListener('click', event => {
+  $('#filters').addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const key = button.parentElement?.id;
-    const value = button.value;
-    if (key === 'slots') return selectSlot(Number(value));
-    if (button.id === 'logic') logic = logic === 'or' ? 'and' : 'or';
-    else if (button.id === 'skillLogic') slots[current].logic = slots[current].logic === 'or' ? 'and' : 'or';
+    const { value } = button;
+    const group = button.parentElement?.id; // 조건 삭제 버튼은 이미 화면에서 빠져 있다.
+    if (group === 'slots') return selectSlot(Number(value));
+    if (group === 'logic') logic = value;
+    else if (group === 'skillLogic') slots[current].logic = value;
     else {
+      const key = button.closest('[data-filter]')?.dataset.filter;
       const set = skillGroups.includes(key) ? slots[current][key] : filters[key];
       if (!set) return;
       if (!value) set.clear();
